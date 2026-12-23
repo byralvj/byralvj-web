@@ -1,0 +1,430 @@
+# BYRAL — MÓDULOS COMPLEMENTARIOS PARA UNA WEB TOP, PREMIUM Y PROFESIONAL
+
+> Complemento de `byral-5-prompts-premium.md`. Aquí hay **prompts-módulo**: piezas que se pegan **después** del prompt principal (o en la fase que corresponda) para añadir los detalles que separan una web "bonita" de una web que parece de una empresa de nivel mundial.
+
+---
+
+## CÓMO USAR ESTE DOCUMENTO
+
+1. Primero define tu dirección (Prompt 1 a 5 del documento anterior + Anexo A).
+2. Luego añade módulos según el nivel que busques:
+   - **Nivel S — Obligatorios:** sin esto la web no se ve profesional. Úsalos siempre.
+   - **Nivel A — Muy recomendados:** marcan la diferencia visible.
+   - **Nivel B — Extras de deleite:** para el último 10 % de pulido.
+3. Cada módulo es **independiente**: copia su bloque "PROMPT" y pégalo en tu herramienta de IA junto con una línea de contexto: *"Aplícalo al sitio de byral con la dirección artística ya definida (Prompt N)."*
+4. Cada módulo trae su **criterio de aceptación**. No pases al siguiente hasta cumplirlo.
+5. Respeta siempre la regla de honestidad: **nada inventado** (clientes, cifras, fechas, socios) y estados correctos para NEXO, byle y BYOS.
+
+### Mapa de módulos
+
+| Nivel | Módulo | Qué aporta |
+|-------|--------|-----------|
+| S | M01 Sistema de diseño y tokens | Consistencia total |
+| S | M02 Tipografía avanzada y microtipografía | Aspecto "caro" |
+| S | M03 Scroll suave y progreso | Sensación fluida |
+| S | M04 Transiciones de página | Continuidad cinematográfica |
+| S | M05 Microinteracciones y estados | Calidad percibida |
+| S | M06 Rendimiento adaptativo | Fluidez en cualquier equipo |
+| S | M07 Accesibilidad avanzada | Profesionalismo real |
+| S | M08 SEO técnico y Open Graph dinámico | Visibilidad y vista previa al compartir |
+| S | M09 Formularios premium y envío real | Conversión |
+| S | M10 Legal, cookies y privacidad elegantes | Confianza |
+| S | M11 Calidad visual (pixel polish) | Detalle fino |
+| A | M12 Preloader / intro de marca | Primera impresión |
+| A | M13 Cursor premium | Personalidad (solo desktop) |
+| A | M14 Logo animado y favicon dinámico | Identidad viva |
+| A | M15 Iconografía e ilustración propia | Adiós a lo genérico |
+| A | M16 Pipeline de vídeo | Vídeo ligero y nítido |
+| A | M17 Pipeline 3D | Escenas 3D rápidas |
+| A | M18 Modo claro/oscuro premium | Adaptación al usuario |
+| A | M19 Command palette y búsqueda | Navegación "de producto" |
+| A | M20 Journal / contenido editorial | Autoridad |
+| A | M21 Galería y lightbox | Presentación de medios |
+| A | M22 Footer premium | Cierre de calidad |
+| A | M23 404, estados vacíos y errores | Detalle que casi nadie cuida |
+| A | M24 Copywriting y voz de marca | Textos que venden sin exagerar |
+| A | M25 Prueba social honesta | Credibilidad sin inventar |
+| A | M26 Internacionalización ES/EN | Alcance internacional |
+| A | M27 QA automatizado y revisión visual | Cero regresiones |
+| A | M28 Seguridad web | Confianza técnica |
+| A | M29 Despliegue, dominio y CI | Llevarlo a producción |
+| B | M30 Sonido de interfaz opcional | Deleite (apagado por defecto) |
+| B | M31 Easter eggs y detalles de deleite | Memorabilidad |
+| B | M32 Press kit y página de marca | Prensa, inversionistas |
+| B | M33 PWA y modo offline ligero | Experiencia de app |
+| B | M34 Analítica respetuosa | Medir sin invadir |
+| B | M35 Estilos de impresión y compartir | Detalles finales |
+| — | Auditoría final "nivel mundial" | Revisión de cierre |
+
+---
+
+# NIVEL S — OBLIGATORIOS
+
+---
+
+## M01 — SISTEMA DE DISEÑO Y TOKENS
+
+> **PROMPT**
+> Construye el sistema de diseño de byral como fuente única de verdad antes de maquetar páginas. Define y documenta: (1) tokens de color (primitivos y semánticos: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-accent`, `--color-success/warning/danger`), (2) escala tipográfica fluida con `clamp()` (mínimo 9 niveles), (3) escala de espaciado base 4/8 px, (4) radios, (5) sombras y elevaciones, (6) duraciones y curvas de animación, (7) breakpoints (360, 390, 768, 1024, 1280, 1440, 1920), (8) z-index con capas nombradas, (9) tamaños de iconos. Implementa los tokens como variables CSS y mapéalos al tema de Tailwind. Crea una página interna `/design` (con `noindex`) que muestre todos los componentes con sus variantes y estados. Ningún valor "mágico" suelto en los componentes: todo sale de tokens.
+
+**Detalles que deben existir**
+- Tokens semánticos separados de los primitivos (permiten cambiar tema sin tocar componentes).
+- Componentes base: Button (primary/secondary/ghost/link, tamaños, `loading`, `disabled`), Input, Textarea, Select, Checkbox, Radio, Switch, Tabs, Accordion, Dialog, Drawer, Tooltip, Toast, Badge (`StatusBadge`), Card, Tag, Breadcrumb, Pagination, Skeleton.
+- Documentación de uso (cuándo sí / cuándo no) en cada componente.
+
+**Aceptación:** cambiar un token cambia toda la web de forma coherente; `/design` muestra todos los estados; no hay colores hexadecimales sueltos en los componentes.
+
+---
+
+## M02 — TIPOGRAFÍA AVANZADA Y MICROTIPOGRAFÍA
+
+> **PROMPT**
+> Eleva la tipografía de byral al nivel de una marca premium. Implementa: fuentes autoalojadas con `next/font` y subconjuntos; `font-display: swap` con métricas de respaldo ajustadas (`size-adjust`) para eliminar saltos de layout; `font-optical-sizing: auto`; `text-wrap: balance` en titulares y `text-wrap: pretty` en párrafos; `font-variant-numeric: tabular-nums` en datos; ligaduras activadas solo donde convenga; tracking negativo progresivo en titulares grandes (−0.02 a −0.045 em); interlineado distinto por nivel (1.0–1.1 en display, 1.5–1.65 en lectura); longitud de línea de 60–72 caracteres en texto largo; jerarquía clara con máximo 3 pesos por familia. Crea animaciones de texto: revelado por líneas con máscara, revelado por palabras con desenfoque a nitidez, contador numérico solo para valores reales y verificados. Evita viudas y huérfanas en titulares. Implementa un componente `<Heading>` que aplique todo esto automáticamente.
+
+**Reglas**
+- Máximo 2 familias (una sans y una mono) + opcionalmente 1 serif de acento.
+- Los cuerpos de texto nunca bajan de 16 px en móvil; las etiquetas mono nunca bajan de 12 px.
+- Comillas tipográficas, rayas largas y espacios no separables correctos en español (`«»`, `—`, `&nbsp;` antes de unidades).
+
+**Aceptación:** CLS por fuentes = 0; ningún titular con una sola palabra huérfana; texto largo cómodo de leer en móvil.
+
+---
+
+## M03 — SCROLL SUAVE, PROGRESO Y ANCLAS
+
+> **PROMPT**
+> Implementa una experiencia de scroll refinada para byral. Usa **Lenis** (o scroll nativo con `scroll-behavior: smooth` si el rendimiento lo exige) integrado con GSAP ScrollTrigger mediante un único *ticker*; desactívalo cuando el usuario prefiera movimiento reducido o en dispositivos de gama baja. Añade: barra de progreso de lectura fina en la parte superior (solo en Journal y páginas largas), navegación por anclas con compensación del header sticky (`scroll-margin-top`), scroll-spy en subnavegaciones, restauración de posición al volver atrás, y `scroll-snap` suave solo en carruseles (nunca en toda la página). Asegura que `Tab`, `Space`, `PageDown`, `Home/End` y la rueda funcionen de forma natural. Detén el scroll suave dentro de modales y menús abiertos. Cuida el *overscroll* y el comportamiento en iOS Safari (barra de direcciones que cambia el viewport: usar `svh/dvh`).
+
+**Aceptación:** el scroll nunca "pelea" con el usuario; no hay saltos al cargar; los anclajes aterrizan exactamente bajo el header; funciona bien con teclado y rueda.
+
+---
+
+## M04 — TRANSICIONES DE PÁGINA
+
+> **PROMPT**
+> Diseña transiciones de página con identidad de byral. Usa la **View Transitions API** (con respaldo a Motion `AnimatePresence`) para: (1) fundido con desplazamiento sutil entre páginas comunes (≤ 450 ms), (2) transición compartida de elementos entre listado y detalle (tarjeta de Journal → artículo, tarjeta de proyecto → página del proyecto) usando `view-transition-name` únicos, (3) una transición "de marca" más expresiva para entrar a las páginas de producto (NEXO, byle, BYOS) con cambio de color de fondo y revelado del título. Mantén el header persistente (no se reanima). Gestiona el foco: tras cada navegación, mueve el foco al `h1` o al contenedor `main` y anuncia el cambio de página con una región `aria-live`. Precarga rutas al hacer hover/focus en enlaces (`prefetch`). Respeta `prefers-reduced-motion` (solo fundido corto o cambio instantáneo).
+
+**Aceptación:** sin parpadeos blancos ni saltos de scroll; el foco y el lector de pantalla siguen la navegación; las transiciones compartidas no rompen en móvil.
+
+---
+
+## M05 — MICROINTERACCIONES Y ESTADOS
+
+> **PROMPT**
+> Diseña un catálogo de microinteracciones coherentes para byral, con tiempos y curvas definidos en tokens. Incluye: botones con feedback táctil (escala 0.97 al presionar, flecha que se desplaza, brillo que sigue al cursor en el primario, efecto magnético ≤ 8 px solo en desktop), enlaces con subrayado animado que crece desde el punto de entrada del cursor, tarjetas con elevación de 2–4 px y borde luminoso que sigue al cursor, campos de formulario con etiqueta flotante y línea de foco animada, interruptores con *spring*, acordeones con altura animada sin saltos, tooltips con retardo de 300 ms, *toasts* apilables con barra de progreso y cierre por teclado, *skeletons* con shimmer que respetan el layout final, y estados de carga en todos los botones de envío. Cada control debe tener los estados: default, hover, focus-visible, active, disabled, loading, success y error. Ninguna microinteracción debe durar más de 300 ms (salvo transiciones de layout) ni bloquear la interacción.
+
+**Aceptación:** cualquier control reacciona de forma inmediata e inequívoca; todos los estados existen y son consistentes; ninguna animación estorba al teclado o al lector de pantalla.
+
+---
+
+## M06 — RENDIMIENTO ADAPTATIVO (PERFORMANCE GOVERNOR)
+
+> **PROMPT**
+> Implementa un "gobernador de rendimiento" que ajuste automáticamente la calidad visual de byral según el dispositivo. Detecta: `navigator.hardwareConcurrency`, `navigator.deviceMemory`, `navigator.connection` (`saveData`, `effectiveType`), `prefers-reduced-motion`, `prefers-reduced-data`, batería baja (si hay API), tamaño de pantalla y DPR. Mide FPS reales durante los primeros 2 segundos del 3D. Define tres niveles: **Alto** (post-procesado, sombras, DPR hasta 2), **Medio** (sin post-procesado, DPR 1.5, menos partículas) y **Bajo** (poster estático/vídeo corto, sin WebGL, animaciones mínimas). Cambia de nivel dinámicamente si el FPS cae por debajo de 40 durante 1,5 s. Expón el nivel en un contexto React (`useQuality()`) que usen todos los componentes pesados. Pausa render y vídeo cuando no estén visibles (`IntersectionObserver`) o la pestaña esté oculta (`visibilitychange`). Mantén un **presupuesto**: JS inicial < 170 KB gzip por ruta, imágenes críticas < 200 KB, escena 3D inicial < 2,5 MB desktop / < 900 KB móvil.
+
+**Aceptación:** en un móvil de gama baja la web sigue siendo fluida y bonita (nivel Bajo); Lighthouse móvil ≥ 90; sin tirones al hacer scroll.
+
+---
+
+## M07 — ACCESIBILIDAD AVANZADA (WCAG 2.2 AA)
+
+> **PROMPT**
+> Audita e implementa accesibilidad profunda en todo el sitio de byral. Incluye: *skip links* ("Saltar al contenido", "Saltar a navegación"); jerarquía de encabezados sin saltos; landmarks (`header`, `nav`, `main`, `aside`, `footer`) con `aria-label` cuando haya más de uno; focus visible con anillo de 2 px y offset en todos los elementos interactivos; **focus trap** y retorno de foco en modales, drawers y menú móvil; cierre con `Esc`; menús y mega menús con patrón ARIA correcto; carruseles con botones de pausa y anuncios `aria-live="polite"`; formularios con `label` real, `aria-describedby` para ayudas y errores, `aria-invalid`, y resumen de errores enfocable; imágenes con `alt` útil (o `alt=""` si son decorativas); vídeos con subtítulos y sin autoplay con sonido; canvas 3D con descripción textual alternativa y sin captura de teclado; objetivos táctiles ≥ 44×44 px (WCAG 2.5.8 mínimo 24 px); contraste AA (AAA en texto principal) **verificado también sobre gradientes e imágenes**; soporte a zoom 200 % y texto ampliado sin pérdida de contenido; `prefers-contrast` y `forced-colors` mínimamente soportados; `lang` correcto por página y por fragmento (`lang="en"` en frases en inglés). Añade pruebas automáticas con **axe-core** en CI y una lista de verificación manual con lector de pantalla (NVDA/VoiceOver) y solo teclado.
+
+**Aceptación:** 0 errores críticos en axe; recorrido completo del sitio solo con teclado; el lector de pantalla entiende la estructura y los estados.
+
+---
+
+## M08 — SEO TÉCNICO Y OPEN GRAPH DINÁMICO
+
+> **PROMPT**
+> Implementa SEO técnico completo para byral. Metadatos únicos por ruta con `generateMetadata` (title ≤ 60 caracteres, description ≤ 155, canonical, `alternates.languages`). **Imágenes Open Graph dinámicas** por página y por artículo usando `next/og` (`ImageResponse`) con la identidad visual de byral (fondo, símbolo, título, etiqueta de sección) a 1200×630. Datos estructurados JSON-LD: `Organization` (nombre byral, ubicación Cochabamba, Bolivia), `WebSite`, `BreadcrumbList` en todas las páginas internas, `Article`/`BlogPosting` en cada artículo del Journal, `SoftwareApplication` **solo** para NEXO cuando esté realmente disponible (mientras esté en desarrollo, no usar un esquema que implique disponibilidad). `sitemap.xml` y `robots.txt` generados; feed RSS del Journal; `manifest.webmanifest`; favicon en varios formatos (SVG, ICO, Apple touch icon 180 px, maskable 512 px). Encabezados semánticos, enlaces internos descriptivos, imágenes con `alt`, URLs limpias y estables, redirecciones 301 para cualquier cambio de ruta, página 404 con código HTTP real 404.
+
+**Aceptación:** Lighthouse SEO 100; las vistas previas al compartir (WhatsApp, LinkedIn, X, Slack) muestran imagen y texto correctos; Rich Results Test sin errores.
+
+---
+
+## M09 — FORMULARIOS PREMIUM Y ENVÍO REAL
+
+> **PROMPT**
+> Construye los formularios de byral (contacto, interés en NEXO / lista de espera, careers, newsletter) con calidad de producto. Stack: React Hook Form + Zod, validación en cliente **y** servidor, mensajes de error en español claros y amables, estados *idle / validating / submitting / success / error*, protección contra spam (honeypot + límite de frecuencia por IP + opcional Cloudflare Turnstile), envío mediante *Server Action* o ruta API conectada a un proveedor intercambiable (Resend, Postmark o Formspree), correo de confirmación al remitente y notificación a byral, sin perder el texto escrito si falla el envío, `autocomplete` correcto, `inputmode` adecuado, y casilla de consentimiento con enlace a la política de privacidad. Diseño: etiquetas flotantes o superiores, ayudas bajo el campo, foco animado, botón con estado de carga y confirmación animada tras el envío (check dibujado con SVG). Guarda en un `.env.example` las variables necesarias y documenta cómo configurarlas. **Nunca** simules un envío exitoso si no se envió.
+
+**Aceptación:** el formulario envía de verdad en producción; errores accesibles; spam bloqueado; sin pérdida de datos ante errores.
+
+---
+
+## M10 — LEGAL, COOKIES Y PRIVACIDAD ELEGANTES
+
+> **PROMPT**
+> Crea las páginas `/privacy` y `/terms` (y `/cookies` si se usan cookies no esenciales) con diseño editorial limpio, tabla de contenidos lateral y fecha de última actualización `[POR COMPLETAR]`. Redáctalas en lenguaje claro y marca visiblemente que son **borradores que deben ser revisados por un profesional legal**. Si la analítica no usa cookies (ver M34), **evita el banner de cookies**; si se necesitan, crea un aviso discreto (no un muro) con opciones "Aceptar", "Rechazar" y "Configurar" con igual prominencia visual, guarda la preferencia localmente y no cargues scripts no esenciales antes del consentimiento. Añade en el footer enlaces a privacidad, términos y gestión de preferencias.
+
+**Aceptación:** ningún script de seguimiento se ejecuta sin consentimiento; páginas legales accesibles y legibles; el aviso no tapa contenido importante ni rompe el foco.
+
+---
+
+## M11 — CALIDAD VISUAL (PIXEL POLISH)
+
+> **PROMPT**
+> Realiza una pasada de pulido visual sobre todo el sitio de byral y corrige cada defecto. Revisa y ajusta: alineación a la retícula, espaciados consistentes (todo múltiplo de la base), **corrección óptica** (iconos y símbolos centrados ópticamente, no solo geométricamente), alineación de líneas base entre columnas, radios coherentes en elementos anidados (radio exterior = interior + padding), bordes de 1 px nítidos en pantallas de alta densidad, ausencia de *banding* en degradados oscuros (añadir ruido sutil del 2–3 %), sombras sin cortes (`overflow` y `clip` revisados), imágenes sin pixelado ni compresión visible, texto sin desbordes en ningún idioma ni ancho, estados de hover sin saltos de layout, scrollbars estilizadas (`scrollbar-gutter: stable`), selección de texto con color de marca (`::selection`), `accent-color` en controles nativos, y `color-scheme` correcto. Comprueba en 360, 390, 768, 1280, 1440 y 1920 px, y en Chrome, Safari (iOS y macOS) y Firefox. Entrega una lista de lo corregido.
+
+**Aceptación:** ninguna pieza "casi alineada"; el sitio se ve idéntico de bien en los tres navegadores principales; sin saltos de layout al interactuar.
+
+---
+
+# NIVEL A — MUY RECOMENDADOS
+
+---
+
+## M12 — PRELOADER / INTRO DE MARCA
+
+> **PROMPT**
+> Diseña una intro de marca para byral que dure **máximo 1,8 s en la primera visita** y se omita en visitas posteriores de la misma sesión. Concepto: el símbolo (esfera, luna, nave) se traza con líneas finas sobre el fondo, la nave cruza brevemente y el símbolo se asienta; después la intro se desvanece revelando el hero. Debe cargar mientras se precargan los recursos críticos del hero (fuentes, texturas iniciales) sin retrasar el LCP más de lo necesario: **nunca** bloquear el contenido real si la carga es rápida (si la página está lista antes de 600 ms, saltar la intro). Incluye botón "Saltar" accesible, `aria-live` para lectores, versión sin movimiento (solo un fundido del símbolo) y cierre garantizado a los 3 s aunque falle un recurso. Nada de porcentajes falsos de carga.
+
+**Aceptación:** la intro nunca frustra; se puede saltar; no empeora Core Web Vitals; funciona sin JavaScript (el contenido se muestra igualmente).
+
+---
+
+## M13 — CURSOR PREMIUM (SOLO DESKTOP CON PUNTERO FINO)
+
+> **PROMPT**
+> Implementa un cursor personalizado opcional para byral **solo** cuando `(hover: hover) and (pointer: fine)`. Debe ser un punto pequeño con un anillo que lo sigue con inercia (`lerp` 0.15–0.2); el anillo crece sobre enlaces y botones, se transforma en la etiqueta "Ver" / "Arrastrar" sobre carruseles y galerías, y cambia a una barra vertical sobre texto seleccionable. Usa `mix-blend-mode: difference` con moderación. **Nunca** ocultes el cursor nativo en campos de texto ni en elementos de formulario. Desactívalo con `prefers-reduced-motion`. Optimiza con `transform` y un único `requestAnimationFrame`. Debe poder desactivarse con una tecla o ajuste.
+
+**Aceptación:** el cursor no introduce latencia, no rompe la accesibilidad y desaparece por completo en táctil.
+
+---
+
+## M14 — LOGO ANIMADO Y FAVICON DINÁMICO
+
+> **PROMPT**
+> Crea el sistema de marca animada de byral: (1) logo en SVG limpio con variantes (completo, símbolo, monocromo, claro/oscuro), (2) animación de entrada del símbolo (trazo progresivo), (3) microanimación en hover del logo del header (la nave se desplaza unos píxeles y la luna orbita levemente), (4) favicon SVG que se adapta al tema del navegador (`prefers-color-scheme` dentro del SVG), (5) variantes de favicon para pestañas con notificación (opcional), (6) `apple-touch-icon` y icono *maskable*. Entrega los SVG optimizados (SVGO), con `viewBox` correcto, `<title>` accesible y sin dependencias externas. No deformar ni recolorear el logo fuera de las variantes definidas.
+
+**Aceptación:** el logo es nítido en todos los tamaños (16 px a 512 px), y el favicon se ve bien en pestañas claras y oscuras.
+
+---
+
+## M15 — ICONOGRAFÍA E ILUSTRACIÓN PROPIA
+
+> **PROMPT**
+> Define un lenguaje de iconografía e ilustración **propio** para byral. Iconos: set coherente de línea (grosor 1.5 px, esquinas con el mismo radio, grid de 24 px) con variantes personalizadas para NEXO (conexión/nodos), byle (capas/bajo nivel), BYOS (objeto 3D/ventana) y valores (personas, seres vivos, planeta). Ilustración: composiciones abstractas basadas en formas geométricas y las órbitas del símbolo de marca, nunca clip-art, cerebros, robots ni circuitos genéricos. Todo en SVG optimizado con `currentColor` para heredar color. Crea además 6–8 **patrones de fondo** reutilizables (retícula, puntos, órbitas, líneas topográficas sutiles) con opacidad baja. Entrega un `icons/` y un `illustrations/` con nombres consistentes y un componente `<Icon name=…/>` tipado.
+
+**Aceptación:** nadie podría confundir las ilustraciones con las de otra marca; todos los iconos comparten estilo; ninguna dependencia externa de iconos "de stock" sin licencia.
+
+---
+
+## M16 — PIPELINE DE VÍDEO
+
+> **PROMPT**
+> Establece un flujo para vídeos de calidad y ligeros. Formato: MP4 (H.264, perfil High) y WebM (VP9 o AV1) con `<source>` ordenados; poster en AVIF/WebP del primer fotograma; resolución máxima 1920×1080 (1280×720 en móvil mediante `media`); tasa de bits objetivo 1.5–3 Mbps en hero; `muted`, `loop`, `playsinline`, `preload="metadata"`; **sin audio** en fondos. Comando de referencia con ffmpeg:
+> `ffmpeg -i input.mov -c:v libx264 -preset slow -crf 23 -profile:v high -pix_fmt yuv420p -movflags +faststart -an -vf "scale=1920:-2" out.mp4`
+> `ffmpeg -i input.mov -c:v libvpx-vp9 -b:v 0 -crf 33 -an -vf "scale=1920:-2" out.webm`
+> Reproducción solo cuando el vídeo es visible (`IntersectionObserver`), pausa al salir de vista y con `prefers-reduced-motion`/`saveData` mostrar solo el poster. Para vídeos con sonido: controles visibles, subtítulos `.vtt` y sin autoplay. Duración de loops de fondo 6–12 s, con inicio y fin que enlacen sin salto. Ningún vídeo de fondo detrás de texto sin capa de contraste.
+
+**Aceptación:** el vídeo hero pesa < 3 MB en móvil, no afecta al LCP (el poster es el LCP) y se pausa fuera de vista.
+
+---
+
+## M17 — PIPELINE 3D
+
+> **PROMPT**
+> Define el flujo de assets 3D de byral. Modelos en **glTF/GLB** optimizados con `gltf-transform` (Draco o Meshopt, deduplicación, *prune*, `weld`), polígonos objetivo: nave < 30k tris, objetos de BYOS < 15k tris cada uno, planeta como esfera procedimental con normal map. Texturas en **KTX2 (Basis Universal)** con *mipmaps*; fallback WebP; resolución máxima 2048 px (1024 px móvil); mapas combinados (ORM) para reducir lecturas. Iluminación basada en HDRI pequeño (≤ 256 KB, 1k) con `<Environment>`. Carga con `<Suspense>` y un fallback visual (poster) para evitar pantallas vacías. Usa `useGLTF.preload` solo para lo que se verá en el primer scroll. Un único `<Canvas>` persistente cuando sea posible, con `frameloop="demand"` para escenas estáticas, `dpr={[1, 1.5]}` en móvil, `powerPreference: "high-performance"` y liberación de recursos (`dispose`) al salir de la ruta. Documenta peso final y recuento de draw calls por escena.
+
+**Aceptación:** escena inicial cumple el presupuesto de M06; sin *memory leaks* al navegar entre rutas; 60 FPS estables en equipos medios.
+
+---
+
+## M18 — MODO CLARO/OSCURO PREMIUM
+
+> **PROMPT**
+> Implementa un sistema de temas en byral. Respeta `prefers-color-scheme` por defecto, ofrece conmutador (claro / oscuro / sistema) con persistencia en `localStorage` y **sin parpadeo inicial** (script mínimo en `<head>` que aplique el tema antes del primer pintado). El tema se define con tokens semánticos (M01), nunca con colores sueltos. Diseña el modo alternativo con el mismo cuidado que el principal: sombras que se convierten en bordes/luces, imágenes con variantes, gradientes recalibrados, contraste AA verificado en ambos. Transición de tema suave (≤ 250 ms) usando View Transitions con círculo expansivo desde el botón. En propuestas donde el diseño es intrínsecamente oscuro (Prompts 1, 3 y 4), mantén el oscuro como identidad y ofrece un modo claro **refinado** solo si no compromete la dirección artística (si la compromete, bloquear el conmutador y documentarlo).
+
+**Aceptación:** sin destello blanco al cargar; ambos temas pasan contraste AA; el cambio de tema es fluido.
+
+---
+
+## M19 — COMMAND PALETTE Y BÚSQUEDA
+
+> **PROMPT**
+> Añade una paleta de comandos (`⌘K` / `Ctrl+K`) a byral con la biblioteca `cmdk` o equivalente. Debe: abrirse con atajo y con botón en el header, buscar en páginas, proyectos, artículos del Journal y secciones (índice generado en build), mostrar grupos (Navegación, Proyectos, Artículos, Acciones), resaltar coincidencias, soportar navegación con flechas/`Enter`/`Esc`, recordar los últimos resultados visitados y ofrecer acciones rápidas (cambiar tema, cambiar idioma, copiar correo de contacto). Accesible: rol `dialog`, foco atrapado, anuncios `aria-live` del número de resultados. En móvil se abre como hoja inferior (*bottom sheet*) desde un icono de búsqueda. Sin dependencias de servicios externos; el índice es local.
+
+**Aceptación:** encontrar cualquier página en < 3 pulsaciones; accesible por teclado y lector de pantalla.
+
+---
+
+## M20 — JOURNAL / CONTENIDO EDITORIAL DE ALTO NIVEL
+
+> **PROMPT**
+> Diseña la experiencia editorial del Journal de byral. Contenido en **MDX** con *frontmatter* tipado (título, resumen, categoría, autor `[POR COMPLETAR]`, fecha real o `[POR COMPLETAR]`, imagen de portada, tiempo de lectura calculado). Plantilla de artículo con: encabezado amplio, tabla de contenidos sticky con scroll-spy, barra de progreso de lectura, tipografía de lectura excelente (ancho 68ch, interlineado 1.65), componentes MDX personalizados (cita destacada, nota, imagen con pie, bloque de código con botón copiar y rótulo "Ilustrativo", callout de estado de proyecto, galería), enlaces de compartir (copiar enlace, LinkedIn, X, WhatsApp), artículos relacionados, navegación anterior/siguiente y suscripción. Listado con filtros por categoría, búsqueda y paginación o "cargar más". RSS, `sitemap`, OG dinámico y JSON-LD `BlogPosting`. Redacta 5 artículos semilla de calidad (ver Prompt 1, sección 4) con tono honesto: sin cifras ni logros inventados, indicando siempre qué está en desarrollo.
+
+**Aceptación:** lectura cómoda en móvil y desktop; cada artículo se comparte con vista previa correcta; no hay datos inventados.
+
+---
+
+## M21 — GALERÍA Y LIGHTBOX
+
+> **PROMPT**
+> Crea una galería premium y un lightbox accesible. Galería: *masonry* o rejilla asimétrica con proporciones reales de las imágenes (sin recortes bruscos), carga diferida con *blur-up* (`placeholder="blur"`), animación de entrada escalonada, filtros por categoría con transición de layout (Motion `layout`). Lightbox: apertura con transición compartida desde la miniatura, navegación con flechas, teclado, *swipe* y zoom con pellizco/doble toque, descarga opcional, pie de foto, contador, cierre con `Esc`/clic fuera/gesto hacia abajo, foco atrapado y retorno de foco. Admite imágenes y vídeos. `alt` obligatorio para cada medio. Precarga la imagen siguiente y anterior.
+
+**Aceptación:** 60 FPS al abrir/cerrar; accesible por teclado; imágenes nunca se ven pixeladas ni deformadas.
+
+---
+
+## M22 — FOOTER PREMIUM
+
+> **PROMPT**
+> Diseña un footer amplio y elegante para byral. Estructura: símbolo grande de marca con frase breve de misión, columnas de navegación (Empresa, Ecosistema, Recursos, Legal), **estado de los proyectos** (NEXO · En desarrollo, byle · En desarrollo, BYOS · Visión futura) con puntos de estado, ubicación "Cochabamba, Bolivia" `[POR COMPLETAR dirección si se desea]`, selector de idioma y de tema, formulario de newsletter compacto, enlaces a redes `[POR COMPLETAR]`, aviso de derechos con año dinámico, y un detalle de marca final (por ejemplo, el wordmark gigante recortado en la parte inferior con degradado). Debe adaptarse a móvil con acordeones por columna. Incluye un botón "Volver arriba" con anillo de progreso de scroll. Todos los enlaces del footer deben llevar a páginas reales.
+
+**Aceptación:** footer coherente con la dirección artística elegida, útil (no solo decorativo), con enlaces verificados.
+
+---
+
+## M23 — PÁGINA 404, ESTADOS VACÍOS Y ERRORES
+
+> **PROMPT**
+> Diseña con identidad de marca los estados "especiales" de byral: **404** (ilustración propia: la nave "perdida" en el espacio, mensaje amable, buscador integrado/paleta de comandos y enlaces a las rutas principales), **500/error global** (`error.tsx` con opción de reintentar y de contactar), **sin conexión**, **sin resultados** (en Journal y búsqueda), **cargando** (skeletons coherentes con cada layout), **JavaScript desactivado** (`<noscript>` con contenido útil y enlaces) y **página en construcción** con etiquetas de estado. Cada estado debe ofrecer una acción clara de salida. Las páginas de error devuelven el código HTTP correcto. Sin humor forzado ni jerga técnica.
+
+**Aceptación:** ningún callejón sin salida; cada estado es reconocible como byral y accesible.
+
+---
+
+## M24 — COPYWRITING Y VOZ DE MARCA
+
+> **PROMPT**
+> Actúa como redactor senior de marcas tecnológicas. Define la guía de voz de byral y reescribe todo el contenido del sitio con ella. Voz: clara, humana, segura, curiosa y honesta; frases cortas; verbos concretos; cero superlativos vacíos ("revolucionario", "el mejor", "líder"); cero promesas que no se puedan cumplir; coherencia con la filosofía (personas, seres vivos, planeta, progreso). Entrega: (1) principios de voz con ejemplos "sí / no", (2) lema y 5 variantes de titular por página, (3) descripción de cada proyecto en 3 longitudes (1 línea, 1 párrafo, 1 página), (4) microcopy de botones, errores, estados vacíos, confirmaciones, formularios y *toasts*, (5) textos alt, (6) textos para SEO y OG, (7) guía de estilo ES/EN (mayúsculas, números, fechas, términos: byral, NEXO, byle, BYOS siempre igual). Cada texto debe indicar el estado real del proyecto al que se refiere. **Prohibido inventar logros, cifras o clientes.**
+
+**Aceptación:** ningún texto suena genérico ni exagerado; todo es verificable o se presenta como visión.
+
+---
+
+## M25 — PRUEBA SOCIAL HONESTA (SIN INVENTAR)
+
+> **PROMPT**
+> Diseña formas de generar credibilidad en byral **sin falsear nada**. Alternativas legítimas: (1) **Roadmap público** por proyecto con estados y sin fechas inventadas, (2) **Changelog / "En qué estamos trabajando"** con entradas reales y fecha real, (3) **Principios y decisiones de diseño** explicados con transparencia, (4) **Notas técnicas** y artículos sobre el proceso de construcción, (5) **Lista de interés** con contador **solo si es real y verificable** (si no, no mostrar contador), (6) **Origen y personas** (fundador, perfiles reales, con consentimiento) en `/about`, (7) espacio para **colaboraciones futuras** que solo se activa cuando exista un acuerdo real, (8) menciones, charlas o participaciones reales (por ejemplo, hackatones o eventos) con su enlace de verificación. Prohibido: logos de empresas sin acuerdo, testimonios ficticios, cifras de usuarios, "confían en nosotros".
+
+**Aceptación:** toda afirmación de credibilidad tiene respaldo real; si no hay prueba social todavía, el diseño comunica transparencia y construcción en público.
+
+---
+
+## M26 — INTERNACIONALIZACIÓN ES/EN
+
+> **PROMPT**
+> Implementa i18n en byral con `next-intl` (o solución equivalente) para **español (por defecto)** e **inglés**. Rutas `/es/...` y `/en/...` con redirección según `Accept-Language` solo en la primera visita y respeto a la elección posterior (cookie). `hreflang` en todas las páginas, selector de idioma accesible, metadatos y OG por idioma, textos en archivos de diccionario tipados (sin cadenas literales en componentes), formateo de fechas y números por *locale*, longitud de textos tolerante (alemán/inglés pueden ser más largos), y contenido del Journal con traducciones enlazadas entre sí. Las URLs de producto (`/products/nexo`, `/projects/byle`, `/vision/byos`) se mantienen iguales en ambos idiomas. Entrega la traducción completa EN con tono nativo (no literal).
+
+**Aceptación:** cambiar de idioma conserva la página; sin textos sin traducir; SEO internacional correcto.
+
+---
+
+## M27 — QA AUTOMATIZADO Y REVISIÓN VISUAL
+
+> **PROMPT**
+> Monta un sistema de calidad para byral. Pruebas end-to-end con **Playwright**: navegación por todas las rutas, menú móvil, mega menú, command palette, formularios (válido e inválido), cambio de idioma y de tema, 404, descarga de sitemap y robots. **Capturas de regresión visual** en 360, 390, 768, 1280, 1440 y 1920 px en Chromium, WebKit y Firefox. **Lighthouse CI** con umbrales (Rendimiento ≥ 90, Accesibilidad ≥ 95, Buenas prácticas ≥ 95, SEO ≥ 95) en móvil y desktop. **axe-core** integrado en Playwright. Comprobador de enlaces rotos. *Linting* (ESLint, Prettier, `tsc --noEmit`) como paso previo. Todo en un *workflow* de GitHub Actions que bloquee el despliegue si falla.
+
+**Aceptación:** una subida con errores no llega a producción; informe legible con capturas.
+
+---
+
+## M28 — SEGURIDAD WEB
+
+> **PROMPT**
+> Endurece la seguridad de byral. Cabeceras: `Content-Security-Policy` estricta (con *nonces* para scripts inline necesarios), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restringiendo cámara, micrófono y geolocalización, `Cross-Origin-Opener-Policy`. Formularios: validación en servidor, saneamiento de entrada, *rate limiting*, protección CSRF en acciones, honeypot/Turnstile. Dependencias: auditoría con `npm audit`, *Dependabot* o Renovate, y bloqueo de versiones. Secretos solo en variables de entorno, nunca en el cliente (`NEXT_PUBLIC_` solo para lo público). Enlaces externos con `rel="noopener noreferrer"`. Sin `dangerouslySetInnerHTML` salvo contenido MDX saneado. Imágenes remotas limitadas a dominios permitidos. Archivo `/.well-known/security.txt` con contacto `[POR COMPLETAR]`.
+
+**Aceptación:** A+ en securityheaders.com (o equivalente); sin secretos expuestos; formularios resistentes a abuso.
+
+---
+
+## M29 — DESPLIEGUE, DOMINIO Y CI/CD
+
+> **PROMPT**
+> Prepara el despliegue profesional de byral. Plataforma recomendada: Vercel o Cloudflare Pages (con *preview deployments* por cada *pull request*). Pasos: repositorio con ramas `main` (producción) y `develop`, protección de `main`, variables de entorno por entorno (`.env.example` documentado), dominio propio con HTTPS y redirección `www` ↔ raíz, DNS con SPF/DKIM/DMARC para que los correos del formulario no caigan en spam, caché y cabeceras `Cache-Control` adecuadas (assets inmutables con *hash*), compresión Brotli, CDN de imágenes, monitorización de errores (Sentry u otra, con datos mínimos) y alertas de caída (UptimeRobot o similar). Entrega un `README.md` con: requisitos, instalación, scripts, variables, estructura, convenciones, cómo añadir una página, un artículo y un idioma, y cómo desplegar. Documenta un plan de reversión (*rollback*).
+
+**Aceptación:** un `git push` a `main` publica una versión verificada; cualquier PR tiene su vista previa; el correo del formulario llega a bandeja de entrada.
+
+---
+
+# NIVEL B — EXTRAS DE DELEITE
+
+---
+
+## M30 — SONIDO DE INTERFAZ OPCIONAL
+
+> **PROMPT**
+> Añade a byral una capa sonora **opcional y apagada por defecto**. Un botón discreto "Sonido: off/on" en el header (con `aria-pressed`) que, al activarse, reproduce sonidos cortos (< 300 ms, volumen bajo, baja frecuencia suave) en: apertura de menús, selección de proyecto, envío de formulario, y una atmósfera muy sutil en la escena 3D (si procede). Carga los audios de forma diferida (formato `.webm`/`.m4a`, < 20 KB cada uno) solo tras activar el sonido. Nunca autoplay; respeta el volumen del sistema; recuerda la preferencia. Los sonidos deben ser originales o con licencia clara documentada en `CREDITS.md`.
+
+**Aceptación:** sin sonido hasta que el usuario lo active; nunca estorba ni se repite de forma molesta.
+
+---
+
+## M31 — EASTER EGGS Y DETALLES DE DELEITE
+
+> **PROMPT**
+> Incluye 4–6 detalles de deleite discretos en byral que premien la exploración sin estorbar: (1) tras escribir "byle" (o el código Konami) con el teclado, la nave cruza la pantalla, (2) clic prolongado en el símbolo del footer hace que la luna orbite más rápido, (3) mensaje curioso en la consola del navegador con la filosofía de byral y un enlace a `/careers`, (4) comentario HTML en el *source* con saludo, (5) texto alternativo ingenioso pero útil en elementos decorativos clave, (6) título de la pestaña que cambia al perder foco ("La nave sigue aquí 🚀" **sin emojis si la marca los evita**). Todos los efectos deben ser accesibles, desactivables con `prefers-reduced-motion` y no alterar la funcionalidad.
+
+**Aceptación:** los detalles se descubren por casualidad, nunca interfieren con la experiencia principal.
+
+---
+
+## M32 — PRESS KIT Y PÁGINA DE MARCA
+
+> **PROMPT**
+> Crea `/brand` (o `/press`) con un press kit profesional de byral: logo en SVG/PNG (variantes claro/oscuro/monocromo y símbolo), zona de respeto y tamaños mínimos, paleta con valores HEX/RGB/HSL y botón de copiar, tipografías con enlaces de licencia, ejemplos de uso correcto e incorrecto, descripción corta y larga de la empresa (ES/EN), descripciones de NEXO, byle y BYOS con su **estado real**, capturas y mockups oficiales (renders propios), datos de contacto de prensa `[POR COMPLETAR]` y botón "Descargar press kit (.zip)". Sin cifras, clientes ni hitos no verificados.
+
+**Aceptación:** un periodista o inversionista puede obtener todo lo necesario en menos de un minuto.
+
+---
+
+## M33 — PWA Y MODO OFFLINE LIGERO
+
+> **PROMPT**
+> Convierte byral en una PWA ligera: `manifest.webmanifest` completo (nombre, `short_name`, colores, iconos *maskable*, `display: standalone`), *service worker* con estrategia *stale-while-revalidate* para páginas y *cache-first* para assets estáticos, página offline propia con identidad de marca, y actualización silenciosa con aviso discreto "Hay una versión nueva · Actualizar". Excluye de la caché el 3D pesado y los vídeos. Prueba que el service worker no rompa las actualizaciones ni la navegación. Opcional: botón "Instalar byral" solo cuando el navegador lo permita.
+
+**Aceptación:** la web se instala y muestra una página offline decente; las actualizaciones no se quedan "pegadas".
+
+---
+
+## M34 — ANALÍTICA RESPETUOSA
+
+> **PROMPT**
+> Integra analítica de bajo impacto y respetuosa con la privacidad (Plausible, Umami o similar, **sin cookies**, auto-alojada si es posible). Eventos útiles: clics en CTA principales, envío de formularios, interacción con selectores de proyecto, apertura de la paleta de comandos y lectura completa de artículos. Sin huellas digitales, sin datos personales, sin scripts de terceros que carguen más de 3 KB. Documenta qué se mide y por qué en `/privacy`. Panel simple con 5 métricas clave: visitas, fuentes, páginas más vistas, conversiones de formulario y rendimiento por país.
+
+**Aceptación:** no hay banner de cookies necesario; la analítica no afecta al rendimiento ni a la privacidad.
+
+---
+
+## M35 — ESTILOS DE IMPRESIÓN Y COMPARTIR
+
+> **PROMPT**
+> Añade detalles finales de calidad: hoja de estilos de impresión (`@media print`) para Journal, About y páginas legales (sin navegación, colores en escala de grises o fondo blanco, URLs visibles tras los enlaces, saltos de página controlados); botón "Copiar enlace" con *toast*; *share sheet* nativo en móvil (`navigator.share`) con respaldo; tarjetas OG revisadas en cada red; `theme-color` por tema; `<meta name="color-scheme">`; `apple-mobile-web-app-*` básicos; y lectura en modo lector sin errores.
+
+**Aceptación:** una página impresa o compartida sigue luciendo profesional.
+
+---
+
+# AUDITORÍA FINAL "NIVEL MUNDIAL"
+
+> **PROMPT (pegar cuando el sitio esté terminado)**
+> Actúa como un comité de revisión formado por un director creativo, un ingeniero de rendimiento, un especialista en accesibilidad, un editor y un experto en SEO. Audita el sitio de byral página por página y entrega un informe con: (1) **Primera impresión** (¿qué transmite en 5 segundos?), (2) **Coherencia visual** (tokens, tipografía, espaciado, iconos), (3) **Calidad de movimiento** (intención, fluidez, exceso), (4) **Contenido** (honestidad, claridad, tono, estados de proyecto correctos), (5) **Responsive** (1920, 1440, 1280, 768, 390, 360), (6) **Rendimiento** (LCP, INP, CLS, peso por ruta, comportamiento en gama baja), (7) **Accesibilidad** (teclado, lector, contraste, reduced-motion), (8) **SEO** (metadatos, OG, estructurados, sitemap), (9) **Seguridad** (cabeceras, formularios, dependencias), (10) **Detalles** (404, estados, favicon, impresión, enlaces). Para cada hallazgo indica: gravedad (crítico / alto / medio / bajo), ruta afectada, evidencia y corrección concreta. Termina con una puntuación de 0 a 100 por categoría y una lista priorizada de las 10 mejoras de mayor impacto. **Corrige los hallazgos críticos y altos directamente** y vuelve a auditar.
+
+---
+
+# PAQUETES RÁPIDOS (QUÉ PEGAR SEGÚN TU OBJETIVO)
+
+| Objetivo | Módulos recomendados |
+|----------|----------------------|
+| **Mínimo para verse profesional** | M01, M02, M05, M07, M08, M09, M10, M11, M23 |
+| **Verse "top mundial" en diseño y movimiento** | Mínimo + M03, M04, M06, M12, M13, M14, M15, M18, M22 |
+| **Presentarlo a inversionistas / prensa** | Mínimo + M20, M24, M25, M26, M32 |
+| **Máxima calidad técnica** | M06, M16, M17, M27, M28, M29, M34 |
+| **Todo** | Todos los módulos + auditoría final |
+
+### Orden sugerido de aplicación
+
+1. **Fundaciones:** M01 → M02 → M18 → M14 → M15
+2. **Experiencia:** M03 → M04 → M05 → M12 → M13 → M19
+3. **Contenido:** M24 → M20 → M21 → M22 → M23 → M25 → M26
+4. **Calidad:** M06 → M16 → M17 → M07 → M11
+5. **Producción:** M08 → M09 → M10 → M28 → M27 → M29 → M34
+6. **Extras:** M30 → M31 → M32 → M33 → M35
+7. **Cierre:** Auditoría final
+
+### Regla de oro para cualquier módulo
+
+> *Si un efecto no tiene un propósito (guiar, explicar, dar feedback o crear identidad), se elimina. Si un detalle no es accesible, no está terminado. Si un dato no es real, no se publica.*

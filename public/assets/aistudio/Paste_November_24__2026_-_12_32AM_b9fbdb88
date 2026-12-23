@@ -1,0 +1,680 @@
+# BYRAL — 5 PROMPTS PREMIUM PARA DISEÑAR Y DESARROLLAR EL SITIO CORPORATIVO
+
+> Versión ampliada y profesionalizada. Cada propuesta es un sitio corporativo **completo, multipágina, responsive y con personalidad propia**. No son cinco variaciones de una misma landing.
+
+---
+
+## CÓMO USAR ESTE DOCUMENTO
+
+1. Elige **una** propuesta (Prompt 1 a 5). Cada una es independiente.
+2. Pega el prompt elegido **junto con el Anexo A (Base común obligatoria)** que está al final de este documento. Los prompts ya hacen referencia a él.
+3. Las herramientas de IA tienen límites de salida. **No pidas todo en un solo mensaje.** Usa el **Anexo B (Plan de entrega por fases)**: primero plan y sistema de diseño, luego Home, luego páginas, luego pulido.
+4. Usa el **Anexo C (Checklist de aceptación)** para auditar el resultado antes de darlo por terminado.
+5. Reemplaza los textos marcados `[POR COMPLETAR]` con información real tuya (correo de contacto, redes, etc.).
+
+### Resumen de las cinco direcciones
+
+| # | Nombre | Inspiración (solo referencia, no copiar) | Fondo dominante | Rasgo distintivo |
+|---|--------|------------------------------------------|-----------------|------------------|
+| 1 | Cinematic Technology Experience | Apple | Negro espacial | Escena 3D (Tierra, luna, nave) con scrollytelling de cámara |
+| 2 | Next Generation Technology Ecosystem | Stripe | Claro + secciones oscuras | Gradientes aurora, bento grids, arquitectura modular |
+| 3 | Future of Digital Thinking | Linear | Negro minimalista | Precisión, mockups de interfaz reales en HTML, teclado primero |
+| 4 | Digital Infrastructure of Tomorrow | Vercel | Negro azulado con retícula | Diagramas, terminal, código, nodos conectados |
+| 5 | Interactive World of Ideas | Figma | Mixto claro/oscuro, color vivo | Canvas interactivo, tarjetas expandibles, exploración |
+
+### Reglas que valen para las cinco (resumen)
+
+- **Inspiración ≠ copia.** Se toma el nivel de calidad y la lógica de composición, nunca la identidad, tipografías propietarias, textos ni layouts exactos de otra marca.
+- **Honestidad de estado.** Ningún proyecto se presenta como producto terminado si no lo es. Se usa siempre la etiqueta de estado del Anexo A.
+- **Nada inventado.** Sin clientes, socios, premios, usuarios, ingresos, estadísticas, fechas de lanzamiento ni casos de éxito.
+- **Todo funciona.** Todas las rutas existen, todos los botones hacen algo real, ningún enlace apunta a la misma página por relleno.
+
+---
+
+# PROMPT 1 — BYRAL: THE CINEMATIC TECHNOLOGY EXPERIENCE
+
+### Inspiración: Apple (narrativa cinematográfica, minimalismo extremo, producto como protagonista, 3D guiado por scroll)
+
+**Rol.** Actúa como un equipo integrado por: director creativo digital de nivel internacional, diseñador UX/UI senior, motion designer, artista 3D técnico, arquitecto frontend y especialista en rendimiento web. Tu misión es diseñar **y desarrollar** el sitio corporativo oficial de **byral** con una calidad comparable a las mejores webs tecnológicas del mundo.
+
+**Qué NO quiero.** Una landing convencional, una plantilla con gradientes, un planeta clip-art, una nave exagerada, efectos de videojuego, ni todo moviéndose a la vez. Cada animación debe tener una intención narrativa.
+
+**Qué SÍ quiero.** Una plataforma corporativa multipágina con navegación avanzada, momentos visuales memorables, contenido bien organizado y una identidad capaz de representar a una compañía tecnológica con ambición internacional. Debe producir una primera impresión inolvidable.
+
+## 1. Identidad de byral (contenido base)
+
+- byral es una empresa tecnológica nacida en **Cochabamba, Bolivia**, con visión de crecimiento internacional.
+- **Filosofía:** desarrollar tecnología que tenga como centro a las personas, la humanidad, los seres vivos y el planeta. La marca no debe transmitir que prioriza el dinero por encima de las personas y el entorno.
+- **Ecosistema propio:**
+  - **NEXO** — plataforma de conexión entre personas y empresas. Entornos *Consumer* y *Business*, perfiles, mensajería, actividades, mapa vivo y herramientas de interacción empresarial. **Estado: En desarrollo.**
+  - **byle** — lenguaje de programación de bajo nivel. **Estado: En desarrollo / investigación.**
+  - **BYOS** — visión futura de sistema operativo con un concepto de interacción distinto, incluyendo objetos tridimensionales funcionales. **Estado: Visión futura.**
+- **Símbolo de marca:** composición espacial minimalista con una esfera (Tierra), una pequeña luna y una nave espacial central. Debe transmitir exploración, descubrimiento, tecnología y futuro. El logotipo conserva su personalidad: **no se convierte en una ilustración genérica**. Si no se proporciona el archivo del logo, crear una versión vectorial (SVG) minimalista y marcarla como provisional.
+- Nombre en minúsculas: **byral** (en titulares y logotipo). Los proyectos se escriben NEXO, byle, BYOS.
+
+## 2. Dirección artística
+
+**Concepto rector:** *"Un objeto precioso en el vacío."* Pocos elementos, materiales creíbles, luz como protagonista.
+
+**Paleta (usar como variables CSS / tokens de Tailwind):**
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--bg-void` | `#050609` | Fondo principal |
+| `--bg-carbon` | `#101217` | Superficies secundarias |
+| `--fg-pure` | `#FFFFFF` | Titulares |
+| `--fg-silver` | `#B8BEC8` | Texto secundario |
+| `--fg-dim` | `#6B7280` | Metadatos |
+| `--accent-ice` | `#9FD8FF` (muy discreto, <3 % de la superficie) | Detalles, foco, estados activos |
+| `--line` | `rgba(255,255,255,0.08)` | Divisores |
+
+Gradientes oscuros y reflejos metálicos **controlados**. Prohibido añadir más colores. La calidad proviene de composición, materiales, iluminación, tipografía y movimiento.
+
+**Tipografía (usar fuentes con licencia abierta; no usar fuentes propietarias de Apple):**
+- Titulares: *Inter Tight* o *Geist* (peso 600, tracking −0.03 em) o *Instrument Sans*. Titulares enormes (`clamp(3rem, 9vw, 9rem)`).
+- Texto: *Inter* o *Geist* 400/500, interlineado 1.5–1.65, líneas de 60–72 caracteres.
+- Mono (metadatos y etiquetas de estado): *Geist Mono* o *JetBrains Mono*.
+- Escala modular 1.250 con 8 niveles definidos como tokens.
+
+**Espaciado y retícula:** unidad base de 8 px; retícula de 12 columnas en desktop (máx. 1440 px de contenido con márgenes laterales amplios), 8 en tablet y 4 en móvil. Secciones con padding vertical `clamp(96px, 14vh, 200px)`. Mucho espacio negativo.
+
+**Materiales:** superficies con ligero `backdrop-filter: blur`, bordes de 1 px translúcidos, grano sutil (noise 2–3 % de opacidad) para evitar el banding en degradados oscuros.
+
+## 3. Hero cinematográfico (Home)
+
+Ocupa prácticamente toda la primera pantalla (`100svh`). Escena 3D real con **React Three Fiber + drei** (o Three.js puro):
+
+- **Planeta tipo Tierra:** esfera de alta calidad con mapa difuso, mapa nocturno de luces de ciudades, mapa de relieve y especular; capa de nubes independiente con rotación ligeramente distinta; **atmósfera con shader de Fresnel** (halo azul hielo) y dispersión sutil en el limbo. Terminador día/noche suave.
+- **Luna pequeña:** posición equilibrada visualmente (regla de tercios), con rotación casi imperceptible y textura propia.
+- **Nave espacial:** elegante, relativamente pequeña, ángulo cinematográfico, modelo GLB optimizado (< 400 KB, comprimido con Draco/Meshopt), materiales metálicos con `envMap` HDRI de estudio. Luces de posición mínimas. **No debe competir con el planeta.**
+- **Iluminación:** luz solar direccional fuerte lateral, luz de relleno azul frío muy baja, *rim light* trasero para crear la **silueta luminosa** alrededor de los cuerpos celestes.
+- **Fondo:** negro profundo con campo de estrellas mínimo (≤ 600 puntos, tamaños y brillos variados, sin parpadeo exagerado).
+- **Post-procesado** (solo desktop): *bloom* muy sutil, viñeta ligera, aberración cromática casi nula, tone mapping ACES.
+- **Texto:** wordmark **byral** y mensaje principal de máximo dos líneas. Mensaje conceptual: **"Technology should move humanity forward."** Versión en español para el contenido inicial: *"La tecnología debe hacer avanzar a la humanidad."* Debajo, una descripción breve (≤ 30 palabras) sobre construir tecnología que conecte personas, ideas y posibilidades.
+- **Dos CTA:** "Explorar el ecosistema" (primario, → `/ecosystem`) y "Conocer byral" (secundario, → `/about`).
+- Indicador de scroll discreto.
+
+### Coreografía de scroll (scrollytelling)
+
+Usar **GSAP ScrollTrigger** con la escena `<canvas>` fija (*pinned*) y una *timeline* controlada por progreso de scroll (`scrub: 1`). Capítulos:
+
+| Progreso | Qué ocurre | Intención |
+|----------|-----------|-----------|
+| 0–10 % | Escena estable; solo respira (rotación mínima). Texto del hero visible. | Impacto inicial |
+| 10–30 % | El texto del hero se desvanece hacia arriba; la cámara se aproxima lentamente al planeta (dolly-in). | Invitar a entrar |
+| 30–45 % | La nave describe un arco suave y controlado frente al planeta. Cambia ligeramente la iluminación (el sol rota unos grados). | Vida sin exceso |
+| 45–60 % | Aparece el primer bloque de texto: filosofía ("personas, seres vivos, planeta") con revelado por líneas. | Narrativa |
+| 60–80 % | La cámara se desplaza hacia la luna/nave; el planeta queda parcialmente fuera de cuadro. Surgen las tres tarjetas del ecosistema (NEXO, byle, BYOS) con estados de desarrollo. | Descubrir el ecosistema |
+| 80–100 % | Transición de salida: el planeta se oscurece y desvía a fondo; la composición se transforma en el siguiente bloque (fondo `--bg-carbon`). | Continuidad |
+
+Reglas: **nunca más de dos elementos animándose a la vez**; easing `power3.out` / `expo.out`; ningún salto brusco; parallax moderado (≤ 12 % de desplazamiento diferencial).
+
+## 4. Arquitectura multipágina (todas las rutas son obligatorias)
+
+Cada ruta con su propio diseño, contenido, metadatos SEO y navegación funcional.
+
+- **`/` Home** — Hero 3D; filosofía; ecosistema (3 proyectos con estado); capacidades tecnológicas; visión; fragmento de Journal; CTA final.
+- **`/about`** — Historia y origen en Cochabamba; misión; filosofía; principios (personas, seres vivos, planeta, honestidad, construcción abierta); cultura; visión internacional; timeline de hitos **solo con hechos verificables** (usar marcadores `[POR COMPLETAR]` si faltan fechas).
+- **`/ecosystem`** — Experiencia visual que explique cómo se relacionan NEXO, byle y BYOS: tres cuerpos orbitales (NEXO como planeta central, byle como luna/infraestructura, BYOS como nave/horizonte), con líneas de relación y panel lateral que cambia al seleccionar cada uno.
+- **`/products/nexo`** — Hero con mockup del producto; Consumer vs Business (selector); mensajería; mapa vivo; actividades; perfiles; herramientas empresariales; mockups conceptuales construidos en HTML/SVG con etiqueta **"Concepto de interfaz"**; sección "Estado del producto" honesta; CTA de interés/contacto.
+- **`/projects/byle`** — Visión y propósito del lenguaje; por qué bajo nivel; investigación; dirección de desarrollo; evolución. Cualquier fragmento de código es **pseudo-código ilustrativo** etiquetado como tal (**no inventar sintaxis ni características definitivas**).
+- **`/vision/byos`** — Experiencia futurista: escena 3D con objetos funcionales conceptuales (un objeto que representa "archivos", otro "comunicación", otro "mapa"); interacción por selección; texto claro: *"Visión futura. No es un producto disponible."*
+- **`/technology`** — Arquitectura tecnológica, software, inteligencia artificial, interfaces, experimentación e innovación, con diagramas editoriales; sin afirmar capacidades no existentes.
+- **`/journal`** — Listado con filtros por categoría y tarjetas limpias. **`/journal/[slug]`** — Artículo con tabla de contenidos sticky, tiempo de lectura, artículos relacionados, compartir.
+- **`/careers`** — Cultura de construcción; tipos de perfiles que byral busca (diseño, ingeniería, 3D, investigación); formulario de interés; sin ofertas inventadas.
+- **`/contact`** — Formulario minimalista y funcional (nombre, correo, motivo, mensaje) con validación accesible, estado de envío y confirmación; datos de contacto `[POR COMPLETAR]`.
+- Páginas utilitarias: `404` con identidad propia, `/privacy`, `/terms` (borradores), `sitemap.xml`, `robots.txt`.
+
+**Artículos semilla del Journal** (contenido editorial honesto, sin fechas ni logros inventados): *Por qué construimos tecnología desde Cochabamba · Qué es NEXO y qué todavía no es · byle: por qué pensar un lenguaje de bajo nivel · BYOS: imaginar un sistema operativo sin apps separadas · Diseñar con las personas en el centro.*
+
+## 5. Componentes especiales
+
+- **Header** transparente que cambia a fondo blur/sólido tras ~80 px de scroll; se oculta al bajar y reaparece al subir.
+- **Mega menú** de "Ecosistema" con previsualizaciones animadas (miniatura 3D/imagen) de NEXO, byle y BYOS, con descripción y etiqueta de estado.
+- **Navegación móvil** a pantalla completa, con enlaces grandes, animación escalonada y cierre con `Esc`/gesto.
+- **Transiciones de página** cinematográficas (View Transitions API o Framer Motion `AnimatePresence`): fundido a negro con el símbolo de byral, ≤ 600 ms.
+- **Secciones sticky**, **galerías audiovisuales**, **carruseles de proyectos** (con teclado y *swipe*), **timeline animado**, **acordeones**, **cards con revelado al entrar** (`IntersectionObserver`), **CTA con microinteracciones** (magnetismo sutil, flecha que se desplaza), **footer amplio** con mapa del sitio, estado de los proyectos, idioma y redes.
+- **Cursor** personalizado opcional solo en desktop (nunca obligatorio, nunca afecta accesibilidad).
+
+## 6. Sistema de animación
+
+| Token | Valor |
+|-------|-------|
+| Duración micro | 150–200 ms |
+| Duración estándar | 400–600 ms |
+| Duración cinematográfica | 900–1400 ms |
+| Easing de entrada | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| Easing de salida | `cubic-bezier(0.7, 0, 0.84, 0)` |
+| Stagger de texto | 60–90 ms por línea |
+
+Titulares se revelan por líneas con máscara (`overflow: hidden` + translateY). Solo animar `transform` y `opacity` salvo en shaders. Usar **Lenis** (o scroll nativo) para suavizar el scroll **solo** si no afecta a accesibilidad ni rendimiento.
+
+## 7. Responsive y rendimiento 3D
+
+- **Desktop primero**, luego adaptación inteligente a laptop (1280), tablet (768) y móvil (390 y 360). Nada de simple reducción de columnas.
+- **Móvil:** escena 3D simplificada (esfera con texturas de menor resolución, sin post-procesado, sin nubes, DPR máx. 1.5) **o** secuencia pregrabada (vídeo WebM/MP4 H.264 + poster WebP) controlada por scroll. Detectar capacidad con `navigator.hardwareConcurrency`, `deviceMemory`, `prefers-reduced-data` y una prueba de FPS inicial; si baja de 40 FPS durante 1,5 s, degradar automáticamente a **poster estático**.
+- Carga diferida (`next/dynamic`, `ssr: false`) de la escena; el LCP debe ser el **texto del hero**, no el canvas. Texturas en **KTX2/Basis** o WebP optimizado; modelos Draco/Meshopt; presupuesto total de la escena inicial: **< 2,5 MB desktop / < 900 KB móvil**.
+- Pausar el render (`frameloop="demand"` o `invalidate`) cuando la escena no está visible.
+
+## 8. Accesibilidad
+
+Navegación completa con teclado, *skip link*, contraste AA mínimo (AAA en texto principal), focus visible con anillo `--accent-ice`, `prefers-reduced-motion` (sustituir scrollytelling por secciones estáticas con imágenes fijas), textos alternativos descriptivos del canvas (`aria-label` + resumen textual de la escena), HTML semántico, formularios con etiquetas y errores asociados.
+
+## 9. Entregables y criterio de aceptación
+
+Antes de codificar entregar: dirección artística, sistema de color, tipografías, espaciado, componentes, arquitectura de navegación, sitemap, diseño de cada página y sistema de animaciones. Después implementar todas las páginas y verificar interacciones. **Aceptación:** la web debe sentirse como la de una compañía que construye algo verdaderamente importante, con una primera impresión inolvidable, identidad consistente, multipágina real, escena 3D fluida y degradación elegante en móvil.
+
+> Incluir al final el **Anexo A — Base común obligatoria**.
+
+---
+
+# PROMPT 2 — BYRAL: THE NEXT GENERATION TECHNOLOGY ECOSYSTEM
+
+### Inspiración: Stripe (gradientes sofisticados, elegancia corporativa, arquitectura modular, bento grids)
+
+**Rol.** Actúa como un equipo de diseño digital de una compañía tecnológica internacional: director de arte, diseñador de producto, diseñador de sistemas de diseño, ingeniero frontend senior, especialista en visualización de datos y copywriter técnico. Construye la web corporativa de **byral** con una dirección moderna, sofisticada, dinámica y comercialmente convincente.
+
+**Objetivo.** Presentar **múltiples productos y proyectos sin generar confusión**, con una arquitectura visual modular preparada para crecer durante años.
+
+**Qué NO quiero.** Una landing; gradientes infantiles tipo "arcoíris"; ilustraciones genéricas de inteligencia artificial (cerebros, circuitos azules, robots); estadísticas ficticias.
+
+## 1. Personalidad y voz de marca
+
+byral es una compañía tecnológica nacida en **Cochabamba, Bolivia**, con aspiración internacional. Su filosofía se centra en la humanidad, los seres vivos, la conexión y el progreso.
+
+Ecosistema (con estado real): **NEXO** (red de conexión entre personas y empresas · *En desarrollo*), **byle** (lenguaje de programación de bajo nivel · *En desarrollo*), **BYOS** (visión de un sistema operativo de nueva generación · *Visión futura*).
+
+**Voz:** clara, segura, humana, sin jerga vacía. Frases cortas. Verbos concretos (*conectar, construir, explorar*). Evitar superlativos ("el mejor", "revolucionario"). Cada sección responde a una pregunta del visitante: *¿qué es? ¿por qué existe? ¿cómo se conecta? ¿en qué estado está?*
+
+## 2. Dirección visual
+
+A diferencia del Prompt 1, **el fondo base es claro**; el negro aparece solo como contraste en secciones puntuales.
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--white` | `#FFFFFF` | Superficie principal |
+| `--mist` | `#F7F9FC` | Fondo alterno |
+| `--navy` | `#101B36` | Texto principal y secciones oscuras |
+| `--electric` | `#465BFF` | Acción primaria, enlaces |
+| `--violet` | `#8156FF` | Acento / gradiente |
+| `--cyan` | `#63D7F2` | Acento / datos |
+| `--coral` | `#FF8E9E` | Acento cálido (uso mínimo) |
+| `--cloud` | `#E8ECF3` | Bordes y divisores |
+| `--slate` | `#5B6478` | Texto secundario |
+
+**Gradientes:** mallas tipo aurora (mesh gradients), degradados radiales y capas translúcidas con `mix-blend-mode`. Regla: **máximo 3 colores por gradiente**, saturación controlada, nunca detrás de texto largo sin capa de legibilidad. Implementación recomendada: shader WebGL ligero (o `<canvas>` 2D con blobs animados) con alternativa CSS (`radial-gradient` apilados) y versión estática para `prefers-reduced-motion`.
+
+**Tipografía:** titulares *Inter Tight* / *Geist* / *Plus Jakarta Sans* (600–700); texto *Inter*; mono *Geist Mono* para datos y código. Grandes bloques tipográficos con espacio generoso. Cifras con `font-variant-numeric: tabular-nums`.
+
+**Forma:** radios 12/20/28 px; sombras en capas suaves (`0 1px 2px`, `0 12px 32px -12px` con tinte navy al 12 %); bordes luminosos con degradado de 1 px en tarjetas destacadas; retícula de 12 columnas con módulos de bento.
+
+## 3. Hero de impacto
+
+Ocupa entre 85 % y 100 % de la altura inicial.
+
+- **Fondo:** composición de gradientes animados (aurora) con capas luminosas y formas abstractas que representan conexiones.
+- **Titular central:** *"Building technology for a more connected future."* (español: *"Construimos tecnología para un futuro más conectado."*).
+- Explicación breve de la misión (≤ 35 palabras) y **dos CTA diferenciados**: "Explorar el ecosistema" (primario, relleno) y "Ver NEXO" (secundario, contorno).
+- **Composición 3D abstracta** a la derecha (o de fondo en móvil): pequeñas esferas conectadas, anillos orbitales, nodos luminosos y módulos flotantes que representan NEXO (esfera central), byle (anillo/estructura) y BYOS (módulo flotante). Elegante, **no una ilustración genérica de IA**. Implementar con R3F o con SVG/CSS 3D si el rendimiento lo exige.
+
+**Animación del hero:** gradientes con cambio lento (ciclo de 18–30 s); flotación casi imperceptible (±6 px); líneas conectoras que se dibujan (`stroke-dashoffset`); tarjetas que aparecen con profundidad (translateZ + blur → nítido); **elementos que reaccionan al cursor** (parallax de 4–8 px y brillo local con `radial-gradient` que sigue el puntero); transiciones fluidas entre fondos claros y oscuros ligadas al scroll.
+
+## 4. Estructura de la Home (secciones con composición propia)
+
+1. **Hero.**
+2. **Our philosophy / Nuestra filosofía:** sección editorial, frase grande, 3–4 principios con numeración.
+3. **Our ecosystem:** tarjetas grandes de NEXO, byle y BYOS con etiqueta de estado, mini-visual propio y enlace a su página.
+4. **Technology and innovation:** bento grid con capacidades y áreas de investigación (sin afirmar logros).
+5. **Connected vision:** diagrama interactivo SVG; al pasar sobre un nodo se resalta su relación con los otros y aparece un panel explicativo.
+6. **Featured developments:** avances reales o hitos de desarrollo; si no hay, mostrar "Qué estamos construyendo ahora" con estados. **Sin estadísticas ni logros no verificados.**
+7. **Join the journey:** invitación a colaboradores, desarrolladores, diseñadores y curiosos.
+8. **Final CTA:** contacto, sección oscura con gradiente aurora.
+
+## 5. Arquitectura de páginas (todas obligatorias)
+
+- `/` Home · `/about` historia, misión, visión, filosofía · `/ecosystem` presentación general con **product switcher** · `/products/nexo` profunda · `/projects/byle` · `/vision/byos` · `/technology` áreas, investigación y desarrollo · `/journal` · `/journal/[slug]` artículos completos · `/careers` · `/contact`.
+- Más: `404`, `/privacy`, `/terms`, `sitemap.xml`, `robots.txt`, metadatos Open Graph por ruta.
+- Cada página con diseño propio dentro del mismo sistema: distinta composición de hero, ritmo de secciones y componentes protagonistas.
+
+## 6. Componentes de alto nivel (con variantes y estados)
+
+- **Mega menú** con categorías, descripciones, iconos y previsualizaciones; accesible por teclado (`aria-expanded`, `aria-controls`, flechas y `Esc`).
+- **Product switcher:** selector interactivo (NEXO · byle · BYOS) que cambia visual, texto y CTA con transición cruzada.
+- **Bento grid:** tarjetas de tamaños distintos (1×1, 2×1, 2×2, 1×2) con contenido variado (visual, métrica conceptual, cita, mini-demo).
+- **Interactive tabs** en NEXO: *Consumer · Business · Mensajería · Mapa vivo · Actividades*, con indicador deslizante y contenido que cambia.
+- **Data visualization abstracta:** grafos de conexiones, flujos y sistemas; **datos claramente simbólicos**, rotulados "Ilustración conceptual".
+- **Feature cards** con borde luminoso que sigue el cursor, elevación y gradiente al hover.
+- **Timeline** de evolución de la visión tecnológica (hitos verificables o marcados `[POR COMPLETAR]`).
+- **Logo showcase:** espacio reservado y discreto para colaboradores reales futuros (invisible o con texto "Próximamente colaboraciones" — **sin inventar alianzas**).
+- **Newsletter** con validación visual, estados *idle / loading / success / error* y consentimiento.
+- **Formulario de contacto** con validación en vivo y mensajes accesibles.
+- Estados completos: hover, focus-visible, active, disabled, loading, empty, error.
+
+## 7. Diseño de páginas de proyecto
+
+- **NEXO:** visual y comercialmente atractiva; mockups de escritorio y móvil (dispositivos dibujados en CSS/SVG, sin fotos de stock); diagramas Consumer ↔ Business; mapa conceptual (tiles estilizados con puntos de actividad); demostración conceptual de mensajería y actividades con microanimación; sección "Estado del producto" y llamada a unirse a la lista de interés.
+- **byle:** estética de ingeniería; tipografía mono; bloques de código **rotulados como pseudo-código ilustrativo**; esquema de capas (hardware → byle → sistemas); visualizaciones técnicas de bajo nivel (registros, memoria, compilación) como ilustración conceptual; visión y hoja de ruta sin fechas inventadas.
+- **BYOS:** interfaces conceptuales 3D, ventanas flotantes con profundidad, objetos tridimensionales que representan la visión; aviso permanente "Visión futura".
+
+## 8. Experiencia de usuario y navegación
+
+Menú principal sencillo: **Inicio · Nosotros · Ecosistema · Tecnología · Journal · Contacto**. *Ecosistema* abre mega menú con NEXO, byle y BYOS. Desktop, tablet y móvil: el menú móvil ocupa bien la pantalla, usa acordeones para subnavegación y permite navegar con una mano. Estados hover/focus/active/loading y transiciones de página (≤ 450 ms, fundido + desplazamiento de 12 px).
+
+## 9. Animación, rendimiento y accesibilidad
+
+- Motion/Framer Motion para componentes; GSAP ScrollTrigger solo para transiciones claro↔oscuro y secciones sincronizadas con scroll.
+- Gradientes animados con `will-change: transform` limitado; pausar fuera de pantalla; alternativa estática en reduced-motion/ahorro de datos.
+- Contraste AA verificado **también sobre gradientes** (usar capas de scrim).
+- Tamaños táctiles ≥ 44 px, `focus-visible` consistente, semántica correcta.
+
+## 10. Entregables y aceptación
+
+Entregar primero sistema de diseño (tokens, componentes, sitemap, wireframes por página); luego implementar todas las rutas. **Aceptación:** parece una compañía sólida con múltiples iniciativas y una infraestructura de marca preparada para crecer; Home con ocho secciones de composición distinta; todas las rutas operativas; ningún dato inventado.
+
+> Incluir al final el **Anexo A — Base común obligatoria**.
+
+---
+
+# PROMPT 3 — BYRAL: THE FUTURE OF DIGITAL THINKING
+
+### Inspiración: Linear (minimalismo oscuro, precisión, interfaces reales, refinamiento, teclado primero)
+
+**Rol.** Actúa como diseñador de producto principal y director de diseño de una empresa de software de élite, con un ingeniero frontend obsesionado por el detalle. Diseña y desarrolla el sitio corporativo de **byral** con una dirección extremadamente refinada, minimalista, oscura y moderna.
+
+**Principio:** *cada píxel parece decidido.* Pocos elementos, tipografía de calidad, interfaces reales y composiciones perfectamente equilibradas. **No** una página sobrecargada de efectos; **no** una sucesión monótona de tarjetas.
+
+## 1. Identidad
+
+byral desarrolla tecnología que contribuye a la conexión entre personas, la humanidad y los seres vivos. Raíces en **Cochabamba, Bolivia**, visión internacional.
+
+- **NEXO:** plataforma Consumer + Business para conectar personas y empresas · *En desarrollo*.
+- **byle:** lenguaje de programación de bajo nivel · *En desarrollo*.
+- **BYOS:** concepto futuro de sistema operativo con objetos 3D funcionales · *Visión futura*.
+
+## 2. Sistema visual
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--bg` | `#08090B` | Fondo principal |
+| `--surface` | `#101216` | Superficies |
+| `--card` | `#191D24` | Tarjetas |
+| `--border` | `#282D37` | Bordes |
+| `--text` | `#F4F5F7` | Texto principal |
+| `--text-2` | `#979EAA` | Texto secundario |
+| `--violet` | `#8C7CFF` | Acento principal |
+| `--mint` | `#7AD8C8` | Acento secundario / estados correctos |
+
+- Bordes de 1 px sutiles; sombras discretas (principalmente *inner glow* superior `inset 0 1px 0 rgba(255,255,255,0.04)`).
+- **Contraste entre superficies, espacio negativo y tipografía**, no entre tarjetas.
+- Tipografía: sans contemporánea (*Geist*, *Inter Display* o *Instrument Sans*), titulares 500–600 con tracking negativo; **mono** (*Geist Mono* / *JetBrains Mono*) para información técnica, etiquetas, versiones y estados.
+- Radios pequeños y consistentes (6 / 10 / 14 px). Iconografía de línea de 1.5 px, un único set (p. ej. Lucide) con ajustes personalizados.
+- Brillo violeta **muy sutil** detrás del contenido principal (`radial-gradient` 6–10 % de opacidad) y retícula de puntos apenas perceptible.
+
+## 3. Home: precisión visual
+
+- Fondo negro profundo, **gran titular tipográfico**: *"Beyond technology. Towards possibility."* (español: *"Más allá de la tecnología. Hacia lo posible."*).
+- Composición **asimétrica pero equilibrada**: titular a la izquierda en 7 columnas, texto breve y CTA en las 5 restantes, alineados a una línea base común.
+- En una sección inferior de la primera pantalla (o ligeramente asomando), **visualización conceptual del ecosistema:** una tarjeta principal de **NEXO** (más grande) y dos secundarias para **byle** y **BYOS**.
+- **Las tarjetas contienen mockups de interfaz reales construidos en HTML/CSS/SVG (no imágenes ni iconos decorativos):** la de NEXO muestra panel de mensajería + mapa; la de byle un editor conceptual con numeración de líneas y pseudo-código rotulado; la de BYOS una composición de ventanas/objetos con perspectiva.
+- Brillo violeta sutil detrás. **No convertir el hero en un dashboard**: debe sentirse corporativo y editorial.
+
+## 4. Sistema de microinteracciones
+
+- Titulares: aparición con desplazamiento mínimo (8–12 px) y fundido, 450 ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+- Opacidad progresiva por elemento (stagger 40–60 ms).
+- Bordes que cambian de `--border` a `rgba(140,124,255,0.45)` en hover (120 ms).
+- Botones con estados completos: default / hover / active (escala 0.98) / focus-visible / disabled / loading.
+- Cards que se elevan **solo 2–4 px**.
+- Transiciones de página discretas (fundido de 200–300 ms).
+- **Secciones sticky** que presentan información mientras el mockup de producto cambia de estado al hacer scroll (patrón "panel sticky + pasos").
+- **Command palette (⌘K / Ctrl+K)** para navegar por todo el sitio, con búsqueda y atajos (G luego H para Home, etc.), incluyendo ayuda de atajos (`?`).
+- Movimiento rápido, natural y preciso. **Prohibidos** zooms gigantes y desplazamientos violentos.
+
+## 5. Páginas (todas obligatorias)
+
+1. `/` Home · 2. `/about` · 3. `/ecosystem` · 4. `/products/nexo` · 5. `/projects/byle` · 6. `/vision/byos` · 7. `/technology` · 8. `/journal` · 9. `/journal/[slug]` · 10. `/careers` · 11. `/contact`, más `404`, `/privacy`, `/terms`, `sitemap.xml`, `robots.txt`.
+
+## 6. Diseño específico por sección
+
+- **Home:** gran presentación tipográfica; proyectos destacados; filosofía en 3 frases grandes; resumen de capacidades en lista con numeración mono; CTA final sobrio.
+- **About:** diseño editorial, frases grandes alternadas con texto pequeño, narrativa temporal vertical con línea fina, valores y principios.
+- **Ecosystem:** tarjetas de proyectos **conectadas visualmente** con líneas SVG finas; etiquetas de estado (*En desarrollo / En investigación / Visión futura*) en mono con punto de color.
+- **NEXO:** simulación de interfaz Consumer y Business mediante **paneles superpuestos** (capas con perspectiva ligera); mensajería, mapa vivo, actividades, perfiles y gestión empresarial; conmutador Consumer/Business que reordena los paneles.
+- **byle:** estética de ingeniería: editor conceptual, pestañas de archivo, barra de estado, esquemas de funcionamiento. **No inventar sintaxis ni características definitivas**; todo fragmento va rotulado "Ilustrativo".
+- **BYOS:** composición oscura de objetos 3D, ventanas, controles y elementos del sistema futuro; interacción por arrastre/rotación ligera.
+- **Technology:** áreas tecnológicas mediante mezcla de diagramas y componentes editoriales; índice lateral sticky.
+- **Journal:** tarjetas limpias, filtros por categoría, fechas, búsqueda, páginas de artículo con tabla de contenidos y tipografía de lectura excelente.
+- **Careers:** cultura de construcción, colaboración y exploración; principios de trabajo; formulario de interés.
+- **Contact:** formulario minimalista de gran calidad con estados y validación; alternativa por correo.
+
+## 7. Biblioteca de componentes (sistema consistente)
+
+Header sticky · mega menú compacto · breadcrumbs · subnavegación por secciones (scroll-spy) · bento grids · tarjetas de proyecto · product previews · tabs · acordeones · timeline · carruseles discretos · bloques de código con resaltado y botón copiar · formularios · CTAs · footer de varias columnas · command palette · badges de estado · tooltips · toasts. **Cada control con todos sus estados** y documentado en una página interna `/design` (opcional, `noindex`) como catálogo.
+
+## 8. Responsive
+
+Desktop aprovecha grandes pantallas (hasta 1920+ con contenedor máximo y márgenes); móvil mantiene **la misma sensación premium**: las composiciones complejas pasan a estructuras verticales pensadas (no solo menos columnas), mockups recortados con intención, tipografía fluida. Menú móvil elegante, rápido y accesible, con barra inferior opcional de acciones. **Alternativa estática** para cualquier componente 3D en dispositivos de poca capacidad.
+
+## 9. Rendimiento y accesibilidad
+
+Cero librerías pesadas innecesarias (este diseño depende más de CSS y SVG que de WebGL); la escena 3D de BYOS carga diferida. Lighthouse objetivo ≥ 95 en rendimiento, accesibilidad, buenas prácticas y SEO. Foco visible en todos los elementos, atajos de teclado documentados y desactivables, reduced-motion respetado.
+
+## 10. Aceptación
+
+byral parece una empresa con cultura de diseño excepcional, ingeniería sólida y visión tecnológica sofisticada; ninguna sección parece "plantilla"; los mockups son HTML real; todo el sitio es navegable con teclado.
+
+> Incluir al final el **Anexo A — Base común obligatoria**.
+
+---
+
+# PROMPT 4 — BYRAL: THE DIGITAL INFRASTRUCTURE OF TOMORROW
+
+### Inspiración: Vercel (retículas, sistemas, diagramas, terminales, infraestructura, demostraciones interactivas)
+
+**Rol.** Actúa como director de diseño y arquitecto de plataforma especializado en infraestructura digital, herramientas para desarrolladores y tecnología avanzada. Diseña y desarrolla el sitio oficial de **byral** con un lenguaje visual técnico, futurista, oscuro y arquitectónico: el visitante debe sentir que entra en una compañía que **construye tecnología desde sus fundamentos**. No copiar la identidad de Vercel; crear un lenguaje propio de byral.
+
+**Equilibrio clave:** sensación de ingeniería, pero **comprensible para personas que no programan**. Cada elemento técnico lleva una frase en lenguaje claro que explica qué significa.
+
+## 1. Contexto
+
+byral nace en **Cochabamba, Bolivia**, con visión internacional. Filosofía: humanidad, seres vivos, conexión y progreso. Se comunica como compañía que construye productos, investiga, experimenta y desarrolla su propio ecosistema:
+
+- **NEXO** — plataforma que conecta consumidores y empresas · *En desarrollo*.
+- **byle** — lenguaje de programación de bajo nivel · *En desarrollo*.
+- **BYOS** — visión de sistema operativo con nuevas formas de interacción y objetos 3D funcionales · *Visión futura* (no presentarlo como disponible).
+
+## 2. Dirección visual
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--black` | `#000000` | Fondo base |
+| `--ink` | `#080B12` | Superficies |
+| `--graphite` | `#151922` | Paneles |
+| `--white` | `#FFFFFF` | Titulares |
+| `--steel` | `#A6ADBB` | Texto secundario |
+| `--blue` | `#368BFF` | Acento principal |
+| `--cyan` | `#40D9F2` | Datos / flujos |
+| `--violet` | `#855EFF` | Acento terciario |
+| `--grid-line` | `rgba(255,255,255,0.06)` | Líneas de retícula |
+
+- **Retícula visible:** líneas finas de columnas con intersecciones marcadas con pequeñas cruces `+`, patrones de puntos, marcas de medición y etiquetas de coordenadas en mono (`x:12 y:04`).
+- Diagramas vectoriales, nodos, conectores, esquemas de arquitectura; gradientes lineales **muy discretos** en fondos.
+- Tipografía: *Geist* (titulares y texto) + *Geist Mono* (etiquetas, terminales, código). Mayúsculas pequeñas con tracking amplio para etiquetas de sección (`01 — ECOSISTEMA`).
+- Esquinas casi rectas (2–6 px), bordes de 1 px, paneles con encabezado tipo ventana (barra de título con tres puntos neutros).
+
+## 3. Hero principal
+
+- Frase: **"Build what comes next."** (español: *"Construye lo que viene."*), con texto corto sobre la misión.
+- **Composición visual de gran impacto:** sistema de retícula técnica en perspectiva; nodos interconectados; líneas de flujo con partículas que viajan; módulos digitales (rectángulos con etiquetas); **un objeto central 3D** que represente el ecosistema (por ejemplo, una estructura geométrica de tres elementos entrelazados que simbolicen NEXO, byle y BYOS); profundidad construida por capas (parallax de 3–5 niveles).
+- **Interactiva con propósito:** al mover el cursor, los nodos cercanos se iluminan y muestran su nombre y relación; al hacer clic en un nodo se abre un panel con su descripción y enlace. El gráfico **no es decoración sin función**: cada nodo enlaza a una página real.
+- Botones: "Explorar el ecosistema" y "Ver la arquitectura".
+
+## 4. Secciones animadas (reaccionan al scroll)
+
+- **Architecture reveal:** diagrama SVG de arquitectura que se construye progresivamente al bajar (capas: Personas → NEXO → byle → BYOS/hardware), con `stroke-dashoffset` y aparición escalonada de etiquetas. Cada capa lleva su estado.
+- **Connected systems:** nodos que aparecen y se conectan con líneas animadas; paquetes de datos simbólicos recorren las conexiones.
+- **Terminal animation:** terminal con escritura progresiva y mensajes **conceptuales** de construcción (por ejemplo, `$ byral build ecosystem` → "resolviendo dependencias… construyendo NEXO (en desarrollo)…"). Rotulada como simulación. No afirmar comandos reales inexistentes.
+- **Code showcase:** bloques con resaltado sintáctico y **pestañas** (p. ej., "Concepto byle", "Esquema NEXO", "Flujo BYOS"); botón de copiar; **todo rotulado como ilustrativo**.
+- **Product ecosystem:** composición que conecta NEXO, byle y BYOS con selector de proyecto.
+- **Interactive infrastructure:** esquema navegable (pan/zoom suave limitado, o selección por pasos) de los elementos tecnológicos de byral.
+- **Todas funcionan sin movimiento** con `prefers-reduced-motion`: se muestran en su estado final completo, con la misma información.
+
+## 5. Estructura multipágina (obligatoria)
+
+`/` · `/about` historia y filosofía · `/ecosystem` arquitectura del ecosistema · `/products/nexo` · `/projects/byle` · `/vision/byos` · `/technology` · `/journal` artículos y documentación divulgativa · `/journal/[slug]` publicaciones · `/careers` talento · `/contact`; más `/privacy`, `/terms`, `404`, `sitemap.xml`, `robots.txt`.
+
+## 6. Particularidades de los productos
+
+**NEXO** — experiencia visual semejante a una plataforma digital real: Consumer, Business, mensajería, mapa vivo, actividades, perfiles y conexión consumidores↔empresas. Demostraciones **conceptuales** de interfaz, componentes interactivos (cambiar de entorno, abrir un chat de ejemplo, activar capas del mapa) con datos ficticios rotulados "Datos de ejemplo".
+
+**byle** — estética muy ligada a la ingeniería de software: presentación tipográfica, editor de código conceptual, bloques de código, diagramas de bajo nivel (capas, memoria, pipeline de compilación como esquema), visualizaciones de arquitectura, visión del lenguaje. **No inventar sintaxis, benchmarks ni funciones definitivas.**
+
+**BYOS** — experiencia futurista con objetos 3D, interfaces flotantes, capas de interacción y representaciones del sistema operativo conceptual (escena R3F con objetos seleccionables y panel de explicación). Mensaje permanente: *no es un sistema disponible*.
+
+## 7. Navegación y componentes
+
+- **Header:** *Company · Ecosystem · Technology · Resources · Contact*. *Ecosystem* abre un mega menú estructurado por proyecto (con mini-diagrama de cada uno). *Resources* agrupa Journal, Careers y Documentación divulgativa.
+- Navegación sticky con **indicadores de sección** (scroll-spy con números), terminales interactivas, diagramas de nodos, cards técnicas, selector de proyectos, tabs de código, timeline, secciones sticky, carrusel de imágenes, formularios y **footer técnico** (mapa del sitio en columnas, "estado del sistema" = estado de cada proyecto, versión del sitio, idioma).
+- **Command palette (⌘K).**
+- Etiquetas de estado como *badges* tipo "status" (punto + texto mono).
+
+## 8. Responsive
+
+El lenguaje visual se mantiene en todas las resoluciones. En móvil los diagramas complejos se convierten en **secuencias verticales o tarjetas conectadas** con líneas laterales; el código **nunca se vuelve ilegible** (scroll horizontal controlado, tamaño mínimo 13 px, números de línea opcionales); menú utilizable con **una sola mano** (acciones en la mitad inferior de la pantalla). Escena 3D reducida o poster estático en dispositivos de poca capacidad.
+
+## 9. Rendimiento y accesibilidad
+
+SVG y canvas 2D para la mayoría de los efectos (ligeros); WebGL solo para el objeto central y BYOS, con carga diferida. Animaciones por `transform/opacity`, `requestAnimationFrame` compartido, pausa fuera de pantalla. Terminal y código accesibles (`role="img"` con descripción o texto real seleccionable), contrastes verificados, foco visible, reduced-motion.
+
+## 10. Aceptación
+
+Posiciona a byral como compañía de **construcción e innovación**, con personalidad en ingeniería, arquitectura de software, sistemas y productos propios; el visitante no técnico entiende qué hace cada pieza; diagramas y terminal interactivos funcionan; todas las rutas completas.
+
+> Incluir al final el **Anexo A — Base común obligatoria**.
+
+---
+
+# PROMPT 5 — BYRAL: AN INTERACTIVE WORLD OF IDEAS
+
+### Inspiración: Figma (diseño modular, creatividad, color, interactividad, productos como herramientas que se exploran)
+
+**Rol.** Actúa como un estudio creativo integrado por director de arte, diseñador de interacción, ilustrador/3D generalista, ingeniero creativo (WebGL + UI) y redactor. Diseña y desarrolla la web oficial de **byral** como un **espacio tecnológico vivo, creativo, modular e interactivo**: no algo que el visitante solo lee, sino algo que **explora**. Sitio corporativo multipágina, no una landing.
+
+**Equilibrio clave:** color y juego **sin caer en lo infantil**. Marca tecnológica creativa, sofisticada y premium; la interacción debe tener propósito informativo.
+
+## 1. Identidad y filosofía
+
+byral es una compañía tecnológica con origen en **Cochabamba, Bolivia** y ambición internacional. Pone a las personas, la humanidad, los seres vivos y el planeta en el centro del desarrollo tecnológico. Ecosistema: **NEXO** (conexión Consumer y Business · *En desarrollo*), **byle** (lenguaje de bajo nivel · *En desarrollo*), **BYOS** (visión de sistema operativo con objetos 3D funcionales · *Visión futura*). **Metáfora rectora: un ecosistema en crecimiento** (nodos, brotes, órbitas, conexiones).
+
+## 2. Dirección artística
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--white` | `#FFFFFF` | Fondo claro |
+| `--paper` | `#F4F5F9` | Fondo alterno |
+| `--ink` | `#13131B` | Texto y secciones oscuras |
+| `--blue` | `#425BFF` | Primario |
+| `--violet` | `#9272FF` | Secundario |
+| `--coral` | `#FF8F83` | Acento cálido |
+| `--sun` | `#FFE38E` | Acento (post-it, resaltados) |
+| `--cyan` | `#87E5E6` | Acento frío |
+
+- **Combinar fondos claros con grandes secciones oscuras** (alternancia con transición animada de color de fondo ligada al scroll).
+- Gradientes suaves, esquinas moderadamente redondeadas (14–24 px), sombras elegantes en capas, tarjetas con profundidad real (translateZ, parallax interno).
+- **Regla anti-infantil:** colores vivos solo como *acentos* sobre bases neutras; formas geométricas precisas (no blobs caricaturescos); tipografía seria y bien tensada; sin emojis ni mascotas.
+- Tipografía: titulares *Instrument Sans* / *Plus Jakarta Sans* / *Bricolage Grotesque* (con carácter, peso 600–700) + texto *Inter*; mono *Geist Mono* para etiquetas. Opcional: un acento serif cursivo (*Instrument Serif*) en una palabra clave por titular.
+
+## 3. Hero interactivo
+
+- Titular: **"A universe of possibilities. Connected by technology."** (español: *"Un universo de posibilidades. Conectado por la tecnología."*).
+- Composición central con **elementos flotantes** que representan el ecosistema: esferas, tarjetas de interfaz, elementos geométricos, pequeños objetos 3D y componentes conectados con líneas. Incorporar el **símbolo espacial de byral** (Tierra, luna, nave) como elemento principal de identidad.
+- **Interacción:** el visitante puede arrastrar ligeramente los elementos (física suave con inercia), pasar el cursor para ver etiquetas y hacer clic para abrir un mini-panel con información (NEXO, byle, BYOS, filosofía). En táctil: tocar y arrastrar.
+- Cursores con etiqueta tipo "colaboración" (puntero con nombre) como recurso estético, **claramente decorativos** y sin implicar usuarios reales.
+- Movimiento intuitivo, elegante, con inercia y *spring* (`stiffness 120–180, damping 18–24`).
+
+## 4. Interacciones especiales (no habituales en webs corporativas)
+
+- **Interactive canvas:** zona tipo lienzo digital (pan y zoom limitados) donde los proyectos aparecen como "frames" conectados; seleccionar un proyecto cambia el panel de contenido lateral. Alternativa accesible: lista navegable por teclado con el mismo contenido.
+- **Expandable cards:** tarjetas con información mínima que se expanden (layout animation) para revelar detalle, mockup y enlace; una sola abierta a la vez; cerrables con `Esc`.
+- **Interactive ecosystem:** visualización de conexiones entre NEXO, byle y BYOS; al activar un nodo se iluminan las relaciones.
+- **Interactive tabs:** perspectivas de cada proyecto (visión · cómo funciona · estado) con transiciones suaves.
+- **Scroll storytelling:** durante el scroll los componentes cambian de posición, tamaño o composición para construir la narrativa (GSAP ScrollTrigger con pin y morph entre composiciones: de elementos dispersos → ecosistema ordenado → mapa de proyectos).
+- **Product mockups:** demostraciones interactivas de interfaces conceptuales de NEXO y BYOS.
+- **Image storytelling:** galerías en las que imágenes y vídeos (composiciones originales, renders conceptuales) se organizan dinámicamente (masonry animado, filtros).
+- Opcional pero valioso: *easter egg* discreto en el símbolo espacial (la nave sigue el cursor).
+
+## 5. Home multipropósito (cada sección con composición distinta)
+
+1. Hero interactivo · 2. Filosofía (texto grande con palabras que se resaltan con color al hacer scroll) · 3. Visualización interactiva del ecosistema · 4. Tarjetas expandibles de NEXO, byle y BYOS · 5. Tecnología (bento irregular) · 6. Galería de conceptos y desarrollos · 7. Timeline horizontal arrastrable · 8. Journal (carrusel editorial) · 9. Invitación a colaborar · 10. CTA final con símbolo espacial animado.
+
+**Regla:** **no repetir la misma estructura de tarjetas** una y otra vez; alternar texto monumental, lienzo, galería, timeline horizontal, secciones oscuras y claras.
+
+## 6. Arquitectura de páginas (obligatoria; cada ruta con contenido, jerarquía y composición propios)
+
+`/` · `/about` · `/ecosystem` · `/products/nexo` · `/projects/byle` · `/vision/byos` · `/technology` · `/journal` · `/journal/[slug]` · `/careers` · `/contact`; más `/privacy`, `/terms`, `404`, `sitemap.xml`, `robots.txt`.
+
+## 7. Diseño específico por proyecto
+
+- **NEXO:** composición que recuerda a un producto colaborativo. Muestra perfiles, red de personas (grafo), entorno empresarial, mensajería, mapa vivo, actividades, interfaces Consumer y Business. **Pequeñas demostraciones navegables** (cambiar de Consumer a Business, abrir un perfil, filtrar actividades en el mapa) con datos de ejemplo rotulados.
+- **byle:** composición que combina creatividad y tecnología: bloques de código (**ilustrativos**), diagramas, estructuras de programación, esquemas conceptuales; "tarjetas de concepto" que explican bajo nivel con analogías visuales. Sin inventar sintaxis ni capacidades.
+- **BYOS (la más experimental):** escena R3F con **objetos 3D funcionales conceptualmente** (cada objeto representa una función del sistema), ventanas flotantes, elementos seleccionables, arrastrables y componentes que simulan una nueva forma de interactuar con un sistema operativo. Aviso claro: *Visión futura*.
+
+## 8. Biblioteca de componentes y sistema de diseño
+
+Header responsive · mega menú · navegación móvil · cards expandibles · bento grids · tabs · acordeones · carruseles · galerías · video backgrounds (silenciados, con poster y pausa fuera de vista) · componentes 3D · timeline interactivo · gráficos de conexiones · formularios · bloques editoriales · CTA · footer. **Variantes visuales** (claro/oscuro, compacto/amplio, con/sin imagen) y **estados de interacción** bien definidos (hover, focus-visible, pressed, dragging, expanded, selected, disabled, loading).
+
+## 9. Navegación
+
+Menú principal sencillo: **Company · Ecosystem · Technology · Journal · Careers · Contact** (en español: *Empresa · Ecosistema · Tecnología · Journal · Carreras · Contacto*). *Ecosistema* permite acceso rápido a los tres proyectos mediante mega menú con previsualización viva. Navegación consistente en desktop y móvil (menú de pantalla completa con tarjetas grandes de proyecto).
+
+## 10. Rendimiento, accesibilidad y alternativas
+
+- Cada interacción compleja tiene una **versión accesible y sin movimiento** (lista, botones, texto) con el mismo contenido.
+- Arrastre y física con `pointer events`; alternativa por teclado (flechas para mover foco entre nodos, `Enter` para abrir).
+- Vídeos: formatos WebM/MP4 optimizados, `preload="metadata"`, carga diferida, `playsinline`, sin audio.
+- 3D y física cargados bajo demanda; degradación en móvil (menos objetos, sin sombras, DPR limitado).
+
+## 11. Aceptación
+
+Una web diferente, creativa, visualmente estimulante e interactiva, que transmita que byral explora nuevas posibilidades y construye un ecosistema propio; cada sección con composición distinta; todas las interacciones funcionan en ratón, táctil y teclado; sin elementos infantiles ni datos inventados.
+
+> Incluir al final el **Anexo A — Base común obligatoria**.
+
+---
+
+# ANEXO A — BASE COMÚN OBLIGATORIA (pegar al final de cualquiera de los 5 prompts)
+
+## A1. No quiero solo una portada
+
+Implementa **todas las rutas** indicadas en el prompt elegido. Cada página tiene contenido propio, secciones completas, navegación funcional y elementos visuales específicos. **Prohibido:** botones decorativos sin acción, enlaces que apunten todos a la misma página, secciones "lorem ipsum", imágenes rotas o placeholders sin marcar.
+
+## A2. Stack tecnológico (cuando el entorno permita elegir)
+
+- **Next.js (App Router) + React + TypeScript + Tailwind CSS.**
+- **Motion (Framer Motion)** para animaciones de componentes y transiciones de página.
+- **GSAP + ScrollTrigger** solo donde haya scrollytelling real.
+- **Three.js / React Three Fiber + drei** solo para experiencias 3D.
+- Contenido del Journal en **MDX** o archivos tipados con `generateStaticParams` para `/journal/[slug]`.
+- Formularios con **React Hook Form + Zod** y *Server Action* o endpoint de API (con *honeypot* y limitación de envíos); si no hay backend, dejar el envío preparado con adaptador intercambiable (Resend, Formspree, etc.).
+- Iconos de un único set; fuentes con `next/font` (autoalojadas).
+- **No añadir librerías indiscriminadamente.** Justifica cada dependencia con el efecto que habilita.
+- Estructura sugerida:
+  ```
+  /app            rutas (App Router)
+  /components     ui/, layout/, sections/, 3d/, motion/
+  /content        journal/*.mdx, site.es.ts, site.en.ts
+  /lib            utils, hooks, constantes de estado, SEO
+  /public         media optimizada, modelos GLB, texturas
+  /styles         tokens y globales
+  ```
+
+## A3. Idioma e internacionalización
+
+Contenido inicial en **español**. Preparar la estructura para incorporar **inglés** (diccionarios por idioma, rutas `/es` y `/en` o `next-intl`, `hreflang`, selector de idioma). Los titulares en inglés sugeridos pueden usarse como variante EN.
+
+## A4. Honestidad de contenido (regla crítica)
+
+**No inventar:** clientes, socios, alianzas, premios, número de usuarios, ingresos, estadísticas, fechas de lanzamiento, casos de éxito, testimonios, miembros del equipo ni citas.
+
+**Etiquetas de estado obligatorias** (componente reutilizable `StatusBadge`):
+
+| Etiqueta | Significado |
+|----------|-------------|
+| **En desarrollo** | Se está construyendo activamente; no disponible públicamente |
+| **En investigación** | Exploración técnica o conceptual |
+| **Visión futura** | Idea de largo plazo, aún no en construcción formal |
+| **Concepto** | Diseño ilustrativo, no es una funcionalidad existente |
+
+Todo mockup, pseudo-código, diagrama o dato de ejemplo lleva su rótulo ("Concepto de interfaz", "Ilustrativo", "Datos de ejemplo"). Donde falte información real, usar `[POR COMPLETAR]` visible solo en el entorno de desarrollo, nunca texto inventado.
+
+## A5. Medios y originalidad
+
+Imágenes, vídeos, mockups, ilustraciones y renders **originales y diseñados para byral** (SVG, CSS, renders 3D, composiciones propias). **Evitar:** fotos genéricas de oficinas, personas mirando pantallas, apretones de manos, cerebros/circuitos clip-art. Si se necesitan imágenes externas, indicar origen y licencia en un archivo `CREDITS.md`.
+
+## A6. Responsive real
+
+Crear y **verificar** a: 1440+ px (desktop), 1280 px (laptop), 768 px (tablet), 390 px y 360 px (móvil). El móvil es una **adaptación inteligente** (composición rediseñada, tipografía fluida con `clamp()`, áreas táctiles ≥ 44 px, `100svh`/`dvh`), nunca la versión desktop encogida. Sin desbordamiento horizontal. Soporte de notch/safe areas.
+
+## A7. Rendimiento (Core Web Vitals)
+
+Objetivos: **LCP < 2,5 s, INP < 200 ms, CLS < 0,1**; Lighthouse ≥ 90 en móvil. Implementar: `next/image` con AVIF/WebP, `loading="lazy"`, vídeos optimizados con poster, carga diferida de 3D (`next/dynamic`), *code splitting* por ruta, `preconnect`/`preload` solo para recursos críticos, fuentes con `display: swap` y subconjuntos, animaciones solo con `transform/opacity`, `will-change` limitado, pausa de animaciones/render fuera de pantalla, **degradación automática** por capacidad del dispositivo, evitar bloquear el hilo principal (Web Workers o `requestIdleCallback` para tareas pesadas).
+
+## A8. Accesibilidad (WCAG 2.2 AA como mínimo)
+
+Navegación completa con teclado; *skip link*; HTML semántico (`header`, `nav`, `main`, `section`, `footer`, jerarquía `h1–h6` correcta); contraste adecuado; textos alternativos; **focus visible** consistente; `prefers-reduced-motion` y `prefers-reduced-data` respetados; formularios con `label`, `aria-describedby` y mensajes de error asociados; menús con `aria-expanded`/`aria-controls`; carruseles con controles de pausa; contenido 3D con alternativa textual. **Las animaciones nunca deben impedir leer, navegar o usar los componentes.**
+
+## A9. SEO y metadatos
+
+Metadatos únicos por ruta (`generateMetadata`), Open Graph y Twitter cards con imágenes propias, datos estructurados JSON-LD (`Organization`, `WebSite`, `Article` en el Journal, `BreadcrumbList`), `sitemap.xml`, `robots.txt`, URLs canónicas, `hreflang` preparado, favicon y *manifest*.
+
+## A10. Calidad de código
+
+TypeScript estricto, componentes reutilizables y tipados, tokens de diseño centralizados (CSS variables + Tailwind theme), sin estilos duplicados, ESLint + Prettier, nombres claros, comentarios solo donde aporten. Sin `any` injustificado. Tests ligeros opcionales (Playwright para navegación y formularios).
+
+---
+
+# ANEXO B — PLAN DE ENTREGA POR FASES (usar en este orden con la herramienta de IA)
+
+> Pega el prompt elegido + Anexo A **en la Fase 0**. En las siguientes fases solo indica la fase y recuerda el contexto.
+
+**Fase 0 — Plan y dirección (sin código).** Entrega: dirección artística, sistema de color (tokens), tipografías y escala, espaciado, inventario de componentes, arquitectura de navegación, **sitemap completo**, descripción de cada página (secciones y componentes), sistema de animaciones y plan de rendimiento/degradación. Espera mi aprobación.
+
+**Fase 1 — Fundaciones.** Proyecto Next.js + TS + Tailwind, tokens, fuentes, layout, header (con mega menú), footer, navegación móvil, `StatusBadge`, botones, formularios base, transiciones de página, estructura i18n, SEO base.
+
+**Fase 2 — Home.** Hero completo (con su 3D/gráfico y alternativa móvil y reduced-motion) y todas las secciones de la Home.
+
+**Fase 3 — Ecosistema y productos.** `/ecosystem`, `/products/nexo`, `/projects/byle`, `/vision/byos`.
+
+**Fase 4 — Empresa y contenido.** `/about`, `/technology`, `/careers`, `/journal` + `/journal/[slug]` con 5 artículos semilla, `/contact` funcional, `404`, legales.
+
+**Fase 5 — Pulido y verificación.** Revisión responsive en 1440/1280/768/390/360, rendimiento (Lighthouse), accesibilidad (teclado, lector de pantalla, contraste), reduced-motion, enlaces rotos, metadatos, limpieza. Entrega informe con lo verificado y lo pendiente.
+
+**Instrucción de continuidad (útil entre fases):**
+> "Continúa con la Fase N manteniendo exactamente los tokens, componentes y reglas del Anexo A ya definidos. No rehagas lo aprobado. Al terminar, lista qué quedó completo y qué falta."
+
+---
+
+# ANEXO C — CHECKLIST DE ACEPTACIÓN (marcar antes de publicar)
+
+**Contenido y honestidad**
+- [ ] Todas las rutas existen y tienen contenido propio.
+- [ ] Ningún cliente, socio, premio, cifra, fecha o testimonio inventado.
+- [ ] NEXO, byle y BYOS muestran su estado correcto (BYOS = visión futura).
+- [ ] Mockups, código y datos rotulados como conceptuales/ilustrativos.
+
+**Diseño**
+- [ ] Identidad coherente y distinta de las otras cuatro propuestas.
+- [ ] Cada sección de la Home tiene composición distinta (sin repetición monótona).
+- [ ] Logo/símbolo de byral respetado, sin deformaciones.
+- [ ] Estados completos en todos los controles (hover, focus, active, disabled, loading, error).
+
+**Responsive**
+- [ ] Sin desbordes a 1440, 1280, 768, 390 y 360 px.
+- [ ] Menú móvil usable con una mano; áreas táctiles ≥ 44 px.
+- [ ] Composiciones móviles rediseñadas, no encogidas.
+
+**Rendimiento**
+- [ ] LCP < 2,5 s · INP < 200 ms · CLS < 0,1 en móvil.
+- [ ] 3D/vídeo con carga diferida y alternativa estática.
+- [ ] Peso inicial de la escena dentro del presupuesto.
+
+**Accesibilidad**
+- [ ] Todo operable con teclado; focus visible.
+- [ ] `prefers-reduced-motion` respetado (sin pérdida de contenido).
+- [ ] Contraste AA (incluido sobre gradientes e imágenes).
+- [ ] Formularios con etiquetas y errores accesibles.
+
+**SEO y técnica**
+- [ ] Metadatos, Open Graph, JSON-LD, sitemap y robots correctos.
+- [ ] Estructura i18n lista para inglés.
+- [ ] Sin errores de consola, sin enlaces rotos, build de producción limpio.
+
+---
+
+# ANEXO D — PROMPT DE SELECCIÓN Y COMBINACIÓN (opcional)
+
+Si quieres decidir cuál desarrollar primero o crear un híbrido:
+
+> "Con los 5 prompts de byral, compárame las cinco direcciones por: impacto de primera impresión, coherencia con la filosofía de byral (personas, seres vivos, planeta), dificultad técnica, riesgo de rendimiento en móvil, facilidad de mantener, y adecuación para presentar a inversionistas, clientes y talento. Recomienda una dirección principal y, si procede, qué elementos de otra propuesta incorporar sin romper la coherencia (por ejemplo, el hero 3D del Prompt 1 con el sistema de componentes del Prompt 3). Entrégalo en una tabla y una recomendación argumentada."
+
+**Recomendación orientativa de orden de construcción:** Prompt 3 (más rápido de lograr con calidad alta y menor riesgo de rendimiento) → Prompt 1 (mayor impacto visual, más trabajo 3D) → Prompt 4 → Prompt 2 → Prompt 5 (más experimental e interactivo).
