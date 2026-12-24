@@ -483,6 +483,22 @@ export function HeroArchitecturePanel({
               </span>
             </motion.div>
           </AnimatePresence>
+
+          {/* Botón de acción directa sobre la fotografía: abre la ficha técnica completa */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              playCue('tap');
+              onOpenTechnicalModal(project.id);
+            }}
+            aria-label={t('Abrir ficha técnica completa', 'Open full technical brief')}
+            className="group/img-cta hidden sm:inline-flex items-center gap-2 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 px-4 py-2.5 rounded-full border border-white/25 bg-black/55 backdrop-blur-md text-white text-[12px] font-medium tracking-[-0.01em] opacity-0 invisible scale-95 group-hover/stage:opacity-100 group-hover/stage:visible group-hover/stage:scale-100 focus-visible:opacity-100 focus-visible:visible focus-visible:scale-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--violet)] hover:border-[var(--violet-bright)] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)] cursor-pointer"
+          >
+            <Maximize2 className="w-3.5 h-3.5 transition-transform duration-200 group-hover/img-cta:scale-110" aria-hidden="true" />
+            <span>{t('Ver ficha completa', 'View full brief')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/img-cta:translate-x-0.5 group-hover/img-cta:-translate-y-0.5" aria-hidden="true" />
+          </button>
         </motion.div>
 
         {/* Segunda toma interactiva en primer plano con paralaje acentuado e intercambio táctil */}

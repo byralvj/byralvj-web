@@ -22,6 +22,7 @@ export function JournalPreviewSection() {
       <div className="max-w-[1340px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <StaggerGroup
           stagger={0.08}
+          replay
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8"
         >
           <div className="max-w-2xl space-y-2.5">
@@ -85,17 +86,25 @@ export function JournalPreviewSection() {
                     data-cursor="photo"
                     className="group block space-y-4"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[var(--bg-inset)] border border-[var(--border)]">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[var(--bg-inset)] border border-[var(--border)] transition-[border-color,box-shadow] duration-300 group-hover:border-[var(--violet)]/45 group-hover:shadow-[0_24px_56px_-28px_rgba(98,70,234,0.5)]">
                       <img
                         src={featured.coverImage}
                         alt={featured.coverAlt[locale]}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/78 via-black/15 to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/18 to-transparent group-hover:from-black/88 transition-colors duration-300"
                       />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/13 to-transparent -skew-x-12 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
+                      />
+                      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/50 backdrop-blur-md px-3.5 py-2 text-[11.5px] font-medium text-white opacity-0 scale-95 translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-[-50%]">
+                        {t('Leer ensayo', 'Read essay')}
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
                       <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 font-mono text-[11px] text-white/95">
                         <span>{featured.stageLabel[locale]}</span>
                         <span>{featured.readTime[locale]}</span>
@@ -143,11 +152,17 @@ export function JournalPreviewSection() {
                       }
                     }}
                     onFocus={() => setActiveSlug(article.slug)}
-                    className={`group relative py-5 flex items-start justify-between gap-4 block px-3 -mx-3 rounded-[10px] transition-colors ${
+                    className={`group relative py-5 flex items-start justify-between gap-4 block px-3 -mx-3 rounded-[10px] overflow-hidden transition-colors ${
                       isSelected ? 'bg-[var(--violet)]/[0.045]' : 'hover:bg-[var(--surface)]/45'
                     }`}
                   >
-                    <div className="space-y-1.5 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute left-0 top-3 bottom-3 w-[2px] origin-top rounded-full bg-[var(--violet)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isSelected ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'
+                      }`}
+                    />
+                    <div className="space-y-1.5 min-w-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
                         <span className="tabular-nums text-[var(--violet)]">0{idx + 1}</span>
                         <span aria-hidden="true">·</span>
@@ -173,14 +188,15 @@ export function JournalPreviewSection() {
                       </p>
                     </div>
 
-                    <ArrowUpRight
-                      className={`w-4 h-4 transition-all shrink-0 mt-1 ${
+                    <span
+                      className={`inline-flex items-center justify-center w-7 h-7 rounded-full border shrink-0 mt-1 transition-all duration-300 ${
                         isSelected
-                          ? 'text-[var(--violet)] translate-x-0.5 -translate-y-0.5'
-                          : 'text-[var(--text-muted)] group-hover:text-[var(--violet)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'border-[var(--violet)]/50 bg-[var(--violet)]/12 text-[var(--violet)] rotate-0'
+                          : 'border-[var(--border)] bg-[var(--surface)]/60 text-[var(--text-muted)] group-hover:border-[var(--violet)]/50 group-hover:bg-[var(--violet)] group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
                       }`}
-                      aria-hidden="true"
-                    />
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
                   </Link>
                 </motion.div>
               );

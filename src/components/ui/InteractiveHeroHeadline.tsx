@@ -144,11 +144,9 @@ export function InteractiveHeroHeadline({
 
   const renderLine = (words: string[], isAccentLine: boolean, lineDelay: number) => (
     <span className="inline-block overflow-hidden py-[0.09em] -my-[0.09em]">
-      <motion.span
-        initial={prefersReduced ? false : { opacity: 0, y: '104%', filter: 'blur(8px)' }}
-        animate={{ opacity: 1, y: '0%', filter: 'blur(0px)' }}
-        transition={{ duration: 0.78, delay: lineDelay, ease: PRECISION_EASE }}
+      <span
         className={`inline-flex flex-wrap ${align === 'center' ? 'justify-center' : 'justify-start'} gap-x-[0.22em]`}
+        style={{ perspective: '900px' }}
       >
         {words.map((word, wIdx) => (
           <span key={`${word}-${wIdx}`} className="inline-flex whitespace-nowrap">
@@ -162,9 +160,21 @@ export function InteractiveHeroHeadline({
                   }}
                   className="relative inline-block will-change-transform"
                 >
-                  <span
-                    className={`block bg-clip-text text-transparent ${isAccentLine ? 'byral-violet-flow-text' : ''}`}
+                  <motion.span
+                    initial={
+                      prefersReduced
+                        ? false
+                        : { opacity: 0, y: '0.42em', rotateX: -52, filter: 'blur(6px)' }
+                    }
+                    animate={{ opacity: 1, y: '0em', rotateX: 0, filter: 'blur(0px)' }}
+                    transition={{
+                      duration: 0.72,
+                      delay: lineDelay + gIdx * 0.012,
+                      ease: PRECISION_EASE,
+                    }}
                     style={{
+                      transformOrigin: '50% 100%',
+                      transformStyle: 'preserve-3d',
                       WebkitBackgroundClip: 'text',
                       backgroundImage: isAccentLine
                         ? isDark
@@ -174,15 +184,16 @@ export function InteractiveHeroHeadline({
                           ? 'linear-gradient(180deg, #FFFFFF 0%, #EFF1F6 74%, #D2D6E2 100%)'
                           : 'linear-gradient(180deg, #08090B 0%, #161922 72%, #313646 100%)',
                     }}
+                    className={`block bg-clip-text text-transparent ${isAccentLine ? 'byral-violet-flow-text' : ''}`}
                   >
                     {char}
-                  </span>
+                  </motion.span>
                 </span>
               );
             })}
           </span>
         ))}
-      </motion.span>
+      </span>
     </span>
   );
 

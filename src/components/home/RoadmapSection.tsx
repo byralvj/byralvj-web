@@ -37,6 +37,7 @@ export function RoadmapSection() {
       <div className="max-w-[1340px] mx-auto px-4 sm:px-8 py-14 sm:py-24">
         <StaggerGroup
           stagger={0.08}
+          replay
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8"
         >
           <div className="max-w-2xl space-y-2.5">
@@ -117,13 +118,18 @@ export function RoadmapSection() {
               <motion.div
                 layout={!prefersReduced}
                 key={item.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
                 exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, delay: idx * 0.03, ease: PRECISION_EASE }}
-                className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline hover:bg-[var(--surface)]/45 transition-colors px-2 -mx-2 rounded-[8px]"
+                transition={{ duration: 0.34, delay: idx * 0.035, ease: PRECISION_EASE }}
+                className="group relative py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline hover:bg-[var(--surface)]/55 focus-within:bg-[var(--surface)]/55 transition-colors px-2 -mx-2 rounded-[10px] overflow-hidden"
               >
-                <div className="lg:col-span-3 flex items-baseline gap-2.5 font-mono text-xs">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-2 bottom-2 w-[2px] origin-top scale-y-0 rounded-full bg-gradient-to-b from-[var(--violet-soft)] via-[var(--violet)] to-[var(--violet-deep)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                />
+                <div className="lg:col-span-3 flex items-baseline gap-2.5 font-mono text-xs transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                   <span className="text-[var(--violet)] font-medium tabular-nums">
                     0{idx + 1}
                   </span>
@@ -137,8 +143,8 @@ export function RoadmapSection() {
                   </span>
                 </div>
 
-                <div className="lg:col-span-6 space-y-1.5">
-                  <h3 className="font-display font-medium text-base sm:text-[17px] text-[var(--text)]">
+                <div className="lg:col-span-6 space-y-1.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                  <h3 className="font-display font-medium text-base sm:text-[17px] text-[var(--text)] group-hover:text-[var(--violet)] dark:group-hover:text-[var(--violet-soft)] transition-colors">
                     {item.title[locale]}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
@@ -151,10 +157,12 @@ export function RoadmapSection() {
                   <Link
                     to={routeByProject[item.projectId]}
                     onClick={() => playCue('tap')}
-                    className="group inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--violet)] transition-colors whitespace-nowrap shrink-0"
+                    className="group/link inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full border border-transparent bg-transparent text-[var(--text)] hover:text-[var(--violet)] hover:border-[var(--violet)]/35 hover:bg-[var(--violet)]/[0.07] transition-all duration-200 whitespace-nowrap shrink-0"
                   >
-                    <span>{t('Detalles', 'Details')}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <span className="font-medium">{t('Detalles', 'Details')}</span>
+                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 group-hover/link:border-[var(--violet)]/50 group-hover/link:bg-[var(--violet)] group-hover/link:text-white">
+                      <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
+                    </span>
                   </Link>
                 </div>
               </motion.div>

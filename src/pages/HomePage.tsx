@@ -73,8 +73,8 @@ function PhilosophyRow({
           onActivate(item.index);
         }
       }}
-      viewport={DEFAULT_VIEWPORT}
-      transition={{ duration: 0.45, delay: index * 0.05, ease: PRECISION_EASE }}
+      viewport={{ once: false, amount: 0.22 }}
+      transition={{ duration: 0.5, delay: index * 0.05, ease: PRECISION_EASE }}
       className={`py-10 sm:py-12 transition-opacity duration-300 space-y-3 ${
         active ? 'opacity-100' : 'opacity-45 hover:opacity-100'
       }`}
@@ -305,6 +305,7 @@ export function HomePage() {
   const glowParallaxY = useTransform(heroParallax, [0, 1], [0, 120]);
   const heroHeadlineY = useTransform(heroParallax, [0, 1], [0, -28]);
   const heroStageScale = useTransform(heroParallax, [0, 1], [1, 0.972]);
+  const heroContentOpacity = useTransform(heroParallax, [0, 0.68, 1], [1, 1, 0.38]);
   const scrollCueOpacity = useTransform(heroParallax, [0, 0.14], [1, 0]);
 
   const scrollToSection = (id: string) => {
@@ -363,6 +364,16 @@ export function HomePage() {
                 />
               </>
             )}
+            {!selected && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[var(--violet)]/[0.035] opacity-0 transition-opacity duration-200 group-hover/tab:opacity-100"
+              />
+            )}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[var(--violet)]/45 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/tab:scale-x-100"
+            />
             <div className="relative z-10 flex items-baseline gap-1.5 sm:gap-2">
               <span
                 className={`font-mono text-[10px] sm:text-[10.5px] tabular-nums transition-colors ${
@@ -379,7 +390,7 @@ export function HomePage() {
                 {item.name}
               </span>
             </div>
-            <p className="relative z-10 mt-0.5 font-mono text-[9.5px] sm:text-[10px] text-[var(--text-muted)] truncate">
+            <p className="relative z-10 mt-0.5 font-mono text-[9.5px] sm:text-[10px] text-[var(--text-muted)] group-hover/tab:text-[var(--text-2)] transition-colors truncate">
               {statusLabel}
             </p>
           </button>
@@ -418,7 +429,11 @@ export function HomePage() {
         <div className="relative z-10 flex-1 flex items-center max-w-[1340px] w-full mx-auto px-4 sm:px-8 pt-9 pb-3 sm:pt-10 sm:pb-8">
           {/* Mobile: Titular -> CTAs -> Tabs + Imagenes · Desktop: 12 cols centradas verticalmente sobre el alto total */}
           <motion.div
-            style={prefersReduced || !isDesktop ? undefined : { y: heroHeadlineY, scale: heroStageScale }}
+            style={
+              prefersReduced || !isDesktop
+                ? undefined
+                : { y: heroHeadlineY, scale: heroStageScale, opacity: heroContentOpacity }
+            }
             className="w-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] gap-y-3 sm:gap-y-4 lg:gap-y-4 lg:gap-x-12 items-start will-change-transform"
           >
             {/* Bloque 1: Origen + Titular */}
@@ -444,12 +459,24 @@ export function HomePage() {
                 className="flex items-center justify-between gap-2 sm:gap-4"
               >
                 <div className="group/origin inline-flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs text-[var(--text-2)] cursor-default min-w-0">
+                  <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                    <span
+                      className={`absolute inline-flex h-2 w-2 rounded-full bg-[var(--violet)]/35 ${
+                        prefersReduced ? 'opacity-0' : 'animate-ping'
+                      }`}
+                    />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)] shadow-[0_0_8px_var(--violet)]" />
+                  </span>
                   <ByralMark
                     size={15}
-                    className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-110"
+                    className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-110 group-hover/origin:-rotate-6"
                   />
-                  <span className="text-[var(--violet)] font-medium transition-colors group-hover/origin:text-[var(--text)]">
-                    BYRALVJ
+                  <span className="relative inline-flex items-center font-mono text-[12px] sm:text-[13px] font-medium lowercase tracking-[0.07em] text-[var(--violet)] transition-colors group-hover/origin:text-[var(--text)]">
+                    <span className="relative z-10">byralvj</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[var(--violet)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-x-100"
+                    />
                   </span>
                   <span className="text-[var(--border-strong)]" aria-hidden="true">/</span>
                   <ScrambleText
@@ -577,10 +604,10 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('live-demos')}
-                  className="inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="group/quick inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>{t('Demos interactivas', 'Live demos')}</span>
-                  <ArrowDown className="w-3 h-3" aria-hidden="true" />
+                  <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
                 </button>
 
                 <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
@@ -588,10 +615,10 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('roadmap')}
-                  className="inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="group/quick inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>{t('Hoja de ruta', 'Roadmap')}</span>
-                  <ArrowDown className="w-3 h-3" aria-hidden="true" />
+                  <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
                 </button>
 
                 <span className="hidden xl:inline text-[var(--border-strong)]" aria-hidden="true">·</span>
@@ -608,11 +635,11 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => scrollToSection('live-demos')}
-            className="inline-flex sm:hidden items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
+            className="group/quick inline-flex sm:hidden items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
           >
             <SiliconPinMicro2D className="w-3.5 h-3.5 text-[var(--violet)]" />
             <span>{t('Desliza para explorar', 'Scroll to explore')}</span>
-            <ArrowDown className="w-3 h-3" aria-hidden="true" />
+            <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
           </button>
 
           <div className="ml-auto flex items-center gap-2.5">
@@ -754,7 +781,7 @@ export function HomePage() {
       <section id="capabilities" className="bg-[var(--bg-elevated)] scroll-mt-16">
         <div className="max-w-[1340px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <StaggerGroup stagger={0.09} className="lg:col-span-4 space-y-4">
+            <StaggerGroup stagger={0.09} replay className="lg:col-span-4 space-y-4">
               <StaggerItem y={12} duration={0.44}>
                 <p className="font-mono text-xs text-[var(--violet)] inline-flex items-center gap-2">
                   <SiliconPinMicro2D className="w-3.5 h-3.5 shrink-0" />
@@ -798,30 +825,46 @@ export function HomePage() {
               {/* Hover-Synced Silicon & Interface Visual Showcase */}
               <StaggerItem y={14} duration={0.48}>
                 <div className="mt-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--bg-inset)]">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={activeCapPreview.src}
-                        src={activeCapPreview.src}
-                        alt={locale === 'es' ? activeCapPreview.altEs : activeCapPreview.altEn}
-                        referrerPolicy="no-referrer"
-                        initial={prefersReduced ? false : { opacity: 0.25, scale: 1.05 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={prefersReduced ? undefined : { opacity: 0.25 }}
-                        transition={{ duration: 0.34, ease: PRECISION_EASE }}
-                        className="w-full h-full object-cover"
-                      />
-                    </AnimatePresence>
+                  <Link
+                    to="/technology"
+                    onClick={() => playCue('tap')}
+                    data-cursor="photo"
+                    aria-label={t('Explorar área tecnológica', 'Explore technology area')}
+                    className="group/preview relative block aspect-[16/10] overflow-hidden bg-[var(--bg-inset)]"
+                  >
+                    <div className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:scale-[1.045]">
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={activeCapPreview.src}
+                          src={activeCapPreview.src}
+                          alt={locale === 'es' ? activeCapPreview.altEs : activeCapPreview.altEn}
+                          referrerPolicy="no-referrer"
+                          initial={prefersReduced ? false : { opacity: 0.25, scale: 1.05 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={prefersReduced ? undefined : { opacity: 0.25 }}
+                          transition={{ duration: 0.34, ease: PRECISION_EASE }}
+                          className="w-full h-full object-cover"
+                        />
+                      </AnimatePresence>
+                    </div>
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 group-hover/preview:from-black/88"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/16 to-transparent -skew-x-12 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:translate-x-full"
                     />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 font-mono text-[10.5px] text-white/95">
                       <span className="truncate">
                         {locale === 'es' ? activeCapPreview.tagEs : activeCapPreview.tagEn}
                       </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/35 px-2 py-0.5 text-[10px] opacity-0 translate-y-1 transition-all duration-300 group-hover/preview:opacity-100 group-hover/preview:translate-y-0 shrink-0">
+                        {t('Explorar', 'Explore')}
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </span>
                     </div>
-                  </div>
+                  </Link>
                   <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-[var(--border)]/75 bg-[var(--bg-elevated)]/70">
                     <span className="font-mono text-[10px] text-[var(--text-muted)]">
                       {t('Pasa el cursor sobre cada capacidad', 'Hover any capability row')}
@@ -856,6 +899,7 @@ export function HomePage() {
 
             <StaggerGroup
               stagger={0.07}
+              replay
               className="lg:col-span-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"
             >
               {CAPABILITIES_LIST[locale].map((cap) => {

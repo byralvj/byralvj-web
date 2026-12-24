@@ -105,7 +105,7 @@ export function DirectContactSection() {
         <div className="byral-studio-bezel rounded-[16px] sm:rounded-[18px] p-5 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left column: Invitation, direct copyable email, social & GitHub */}
-            <StaggerGroup stagger={0.08} className="lg:col-span-5 space-y-6">
+            <StaggerGroup stagger={0.08} replay className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <StaggerItem y={10} duration={0.42}>
                   <p className="font-mono text-xs text-[var(--violet)]">

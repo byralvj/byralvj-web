@@ -14,6 +14,7 @@ interface RevealProps {
   y?: number;
   duration?: number;
   className?: string;
+  replay?: boolean;
 }
 
 export function Reveal({
@@ -22,6 +23,7 @@ export function Reveal({
   y = 12,
   duration = 0.45,
   className = '',
+  replay = false,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -29,7 +31,7 @@ export function Reveal({
     <motion.div
       initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={DEFAULT_VIEWPORT}
+      viewport={replay ? { once: false, amount: 0.18 } : DEFAULT_VIEWPORT}
       transition={{
         duration: prefersReduced ? 0 : duration,
         delay: prefersReduced ? 0 : delay,
@@ -48,6 +50,7 @@ interface StaggerGroupProps {
   stagger?: number;
   delay?: number;
   immediate?: boolean;
+  replay?: boolean;
 }
 
 export function StaggerGroup({
@@ -56,6 +59,7 @@ export function StaggerGroup({
   stagger = 0.08,
   delay = 0.04,
   immediate = false,
+  replay = false,
 }: StaggerGroupProps) {
   const prefersReduced = useReducedMotion();
 
@@ -75,7 +79,7 @@ export function StaggerGroup({
       initial={prefersReduced ? 'visible' : 'hidden'}
       animate={immediate || prefersReduced ? 'visible' : undefined}
       whileInView={immediate || prefersReduced ? undefined : 'visible'}
-      viewport={DEFAULT_VIEWPORT}
+      viewport={replay ? { once: false, amount: 0.18 } : DEFAULT_VIEWPORT}
       className={className}
     >
       {children}

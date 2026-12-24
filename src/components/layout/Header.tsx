@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, Globe, Menu, Moon, Search, Sun, VolumeX, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { ECOSYSTEM_PROJECTS } from '../../content/site';
 import { useI18n } from '../../lib/i18n';
@@ -140,6 +140,8 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
   const navRailRef = useRef<HTMLElement>(null);
   const megaCloseTimerRef = useRef<number | null>(null);
   const magnetHandlers = useNavMagnet();
+  const { scrollYProgress } = useScroll();
+  const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 170, damping: 30, restDelta: 0.001 });
 
   const volumePct = Math.round(volume * 100);
   const trackActiveStart = isDark ? '#A99DFF' : '#785FF7';
@@ -257,10 +259,21 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
           <Link
             to="/"
             onMouseEnter={() => playCue('hover')}
+            onClick={() => playCue('tap')}
             data-cursor="nav"
+            aria-label={t('BYRALVJ · Inicio', 'BYRALVJ · Home')}
             className="group inline-flex items-center gap-2.5 text-[var(--text)] whitespace-nowrap shrink-0"
           >
-            <ByralMark size={20} className="text-[var(--violet)]" />
+            <span className="relative inline-flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-[var(--violet)]/0 blur-md transition-colors duration-300 group-hover:bg-[var(--violet)]/35"
+              />
+              <ByralMark
+                size={20}
+                className="relative text-[var(--violet)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-6 group-hover:scale-110"
+              />
+            </span>
             <span className="font-display font-semibold text-[16.5px] tracking-[-0.03em] transition-colors duration-200 group-hover:text-[var(--violet)]">
               BYRALVJ
             </span>
@@ -527,6 +540,15 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
           </div>
         </div>
 
+        {/* Progreso de lectura global: hilo vivo bajo el header en todas las páginas */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothScrollProgress }}
+          className={`pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-[2px] origin-left bg-gradient-to-r from-[var(--violet-deep)] via-[var(--violet-bright)] to-[var(--violet-soft)] shadow-[0_0_12px_rgba(140,124,255,0.55)] transition-opacity duration-300 ${
+            scrolled && pathname !== '/' && !megaOpen && !mobileOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
         {/* Franja editorial de avisos acoplada sin saltos al borde del header */}
         <SiteAnnouncementBar hidden={megaOpen || mobileOpen} />
 
@@ -563,7 +585,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       <Link
                         to="/ecosystem"
                         onClick={() => setMegaOpen(false)}
-                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--violet)] hover:text-[var(--text)] transition-colors"
+                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--violet)] hover:text-[var(--text)] transition-all duration-200 hover:translate-x-0.5"
                       >
                         <span>{t('Mapa del ecosistema', 'Ecosystem map')}</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -571,7 +593,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       <button
                         type="button"
                         onClick={() => navigateHomeAnchor('live-demos')}
-                        className="w-full group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer text-left"
+                        className="w-full group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-all duration-200 hover:translate-x-0.5 cursor-pointer text-left"
                       >
                         <span>{t('Demos interactivas', 'Live system demos')}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -579,7 +601,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       <button
                         type="button"
                         onClick={() => navigateHomeAnchor('roadmap')}
-                        className="w-full group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer text-left"
+                        className="w-full group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-all duration-200 hover:translate-x-0.5 cursor-pointer text-left"
                       >
                         <span>{t('Hoja de ruta', 'Stage roadmap')}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -587,7 +609,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       <Link
                         to="/technology"
                         onClick={() => setMegaOpen(false)}
-                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
+                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-all duration-200 hover:translate-x-0.5"
                       >
                         <span>{t('Áreas tecnológicas', 'Technology stack')}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -595,7 +617,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       <Link
                         to="/journal"
                         onClick={() => setMegaOpen(false)}
-                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
+                        className="group flex items-center justify-between py-1 font-mono text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-all duration-200 hover:translate-x-0.5"
                       >
                         <span>{t('Bitácora de ingeniería', 'Engineering journal')}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -766,12 +788,16 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 <Link
                   to="/"
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between py-3.5 text-lg font-display font-medium transition-colors ${
+                  className={`group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
                     pathname === '/' ? 'text-[var(--violet)]' : 'text-[var(--text)] hover:text-[var(--violet)]'
                   }`}
                 >
-                  <span>{t('Inicio', 'Home')}</span>
-                  <ArrowRight className="w-4 h-4 opacity-50" aria-hidden="true" />
+                  <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/mob:translate-x-1">
+                    {t('Inicio', 'Home')}
+                  </span>
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 group-hover/mob:border-[var(--violet)]/50 group-hover/mob:bg-[var(--violet)] group-hover/mob:text-white">
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/mob:translate-x-0.5" aria-hidden="true" />
+                  </span>
                 </Link>
 
                 {/* Opción desglosable real de Ecosistema en Mobile */}
@@ -783,13 +809,13 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                       playCue('switch');
                       setMobileEcoOpen((prev) => !prev);
                     }}
-                    className={`w-full flex items-center justify-between py-3 text-lg font-display font-medium transition-colors cursor-pointer ${
+                    className={`group/mob w-full flex items-center justify-between py-3 text-lg font-display font-medium transition-colors cursor-pointer ${
                       isActive('/ecosystem') || mobileEcoOpen
                         ? 'text-[var(--violet)]'
                         : 'text-[var(--text)] hover:text-[var(--violet)]'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-2.5">
+                    <span className="inline-flex items-center gap-2.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/mob:translate-x-1">
                       <span>{t('Ecosistema', 'Ecosystem')}</span>
                       <span className="font-mono text-[10.5px] text-[var(--text-muted)]">03</span>
                     </span>
@@ -878,12 +904,16 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                     key={link.to}
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between py-3.5 text-lg font-display font-medium transition-colors ${
+                    className={`group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
                       pathname === link.to ? 'text-[var(--violet)]' : 'text-[var(--text)] hover:text-[var(--violet)]'
                     }`}
                   >
-                    <span>{link.label}</span>
-                    <ArrowRight className="w-4 h-4 opacity-50" aria-hidden="true" />
+                    <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/mob:translate-x-1">
+                      {link.label}
+                    </span>
+                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 group-hover/mob:border-[var(--violet)]/50 group-hover/mob:bg-[var(--violet)] group-hover/mob:text-white">
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/mob:translate-x-0.5" aria-hidden="true" />
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -898,7 +928,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                     playCue('switch');
                     toggleTheme(e);
                   }}
-                  className="w-full flex items-center justify-between rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text)] cursor-pointer"
+                  className="w-full flex items-center justify-between rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text)] hover:border-[var(--violet)]/45 hover:bg-[var(--violet)]/[0.05] transition-colors cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     {isDark ? (

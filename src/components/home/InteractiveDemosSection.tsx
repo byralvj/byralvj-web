@@ -142,6 +142,7 @@ export function InteractiveDemosSection({
       <div className="max-w-[1340px] mx-auto px-4 sm:px-8 py-14 sm:py-24">
         <StaggerGroup
           stagger={0.08}
+          replay
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)]"
         >
           <div className="max-w-2xl space-y-2.5">
@@ -192,7 +193,7 @@ export function InteractiveDemosSection({
                     playCue('switch');
                     setActiveDemo(tab.id);
                   }}
-                  className={`relative flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-[9px] text-left transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`relative flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-[9px] text-left transition-[color,transform] duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap shrink-0 ${
                     selected
                       ? 'text-[var(--text)]'
                       : 'text-[var(--text-2)] hover:text-[var(--text)]'
