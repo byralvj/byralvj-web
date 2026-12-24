@@ -73,7 +73,7 @@ export function CommandPalette({
       {
         id: 'ecosystem',
         group: ecoGroup,
-        label: t('Ecosistema byral', 'byral Ecosystem'),
+        label: t('Ecosistema BYRALVJ', 'BYRALVJ Ecosystem'),
         shortcut: 'G E',
         icon: <Layers className="w-3.5 h-3.5 text-[var(--violet)]" />,
         run: () => navigate('/ecosystem'),
@@ -90,7 +90,7 @@ export function CommandPalette({
       {
         id: 'byle',
         group: ecoGroup,
-        label: 'byle',
+        label: 'BYLE',
         hint: t('En investigación', 'In research'),
         shortcut: 'G B',
         icon: <Compass className="w-3.5 h-3.5 text-[var(--violet)]" />,
@@ -395,7 +395,7 @@ export function CommandPalette({
                   { desc: t('Ir a Inicio', 'Go to Home'), keys: 'G → H' },
                   { desc: t('Ir a Ecosistema', 'Go to Ecosystem'), keys: 'G → E' },
                   { desc: t('Ir a NEXO', 'Go to NEXO'), keys: 'G → N' },
-                  { desc: t('Ir a byle', 'Go to byle'), keys: 'G → B' },
+                  { desc: t('Ir a BYLE', 'Go to BYLE'), keys: 'G → B' },
                   { desc: t('Ir a BYOS', 'Go to BYOS'), keys: 'G → Y' },
                   { desc: t('Ir a Journal', 'Go to Journal'), keys: 'G → J' },
                   { desc: t('Ir a Contacto', 'Go to Contact'), keys: 'G → C' },

@@ -64,7 +64,7 @@ export function PWAInstallButton() {
                   <div>
                     <p className="font-mono text-[11px] text-[var(--violet)]">PWA · iOS Safari</p>
                     <h3 className="font-display font-semibold text-base text-[var(--text)] mt-1">
-                      {t('Instalar byral en tu dispositivo', 'Install byral on your device')}
+                      {t('Instalar BYRALVJ en tu dispositivo', 'Install BYRALVJ on your device')}
                     </h3>
                   </div>
                   <button

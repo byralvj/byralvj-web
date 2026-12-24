@@ -59,31 +59,31 @@ const DEEP_DIVE_SPECS: Record<ProductModalId, DeepDiveContent> = {
     specs: [
       {
         label: { es: 'Etapa actual', en: 'Current stage' },
-        value: { es: 'En desarrollo activo', en: 'In active development' },
+        value: { es: 'En desarrollo', en: 'In development' },
       },
       {
         label: { es: 'Enfoque', en: 'Focus' },
-        value: { es: 'Software centrado en las personas y la vida real', en: 'Software centered on people and everyday life' },
+        value: { es: 'Conexión · Consumer + Business', en: 'Connection · Consumer + Business' },
       },
       {
-        label: { es: 'Criterio de datos', en: 'Data posture' },
-        value: { es: 'Sin inventario publicitario ni feeds opacos', en: 'No ad inventory or opaque algorithmic feeds' },
+        label: { es: 'Concepto central', en: 'Core concept' },
+        value: { es: 'Mapa Vivo: tiempo real, geografía e intención', en: 'Living Map: real time, geography, and intent' },
       },
       {
         label: { es: 'Presentación', en: 'Presentation' },
-        value: { es: 'Vistas y alcance se mostrarán al estar listo', en: 'Views and full scope unveiled when ready' },
+        value: { es: 'Sin lanzamiento público; avances demostrables', en: 'No public release; demonstrable progress only' },
       },
     ],
     pillars: {
       es: [
-        'Construcción silenciosa en Cochabamba priorizando utilidad real y calma.',
-        'Sin adelantar pantallas artificiales ni compromisos de lanzamiento prematuros.',
-        'Articulado junto al resto del ecosistema byral bajo un mismo criterio ético.',
+        'Plataforma que conecta personas, empresas, actividades, oportunidades, productos, servicios y lugares.',
+        'Dos entornos —Consumer y Business— sobre un núcleo compartido.',
+        'Una capa para que los humanos conecten, no desconecten. En desarrollo en Cochabamba.',
       ],
       en: [
-        'Quietly built in Cochabamba prioritizing genuine utility and calm interaction.',
-        'No artificial screen previews or premature release commitments.',
-        'Aligned with the rest of the byral ecosystem under a shared ethical standard.',
+        'A platform connecting people, businesses, activities, opportunities, products, services, and places.',
+        'Two environments —Consumer and Business— on a shared core.',
+        'A layer for humans to connect, not disconnect. In development in Cochabamba.',
       ],
     },
   },
@@ -92,31 +92,31 @@ const DEEP_DIVE_SPECS: Record<ProductModalId, DeepDiveContent> = {
     specs: [
       {
         label: { es: 'Categoría', en: 'Category' },
-        value: { es: 'Lenguaje de programación de bajo nivel', en: 'Low-level systems programming language' },
+        value: { es: 'Iniciativa de lenguaje de programación propio', en: 'Original programming language initiative' },
       },
       {
         label: { es: 'Foco técnico', en: 'Technical focus' },
-        value: { es: 'Memoria explícita y concurrencia determinista', en: 'Explicit memory & deterministic concurrency' },
+        value: { es: 'Sintaxis, semántica y modelo de ejecución', en: 'Syntax, semantics & execution model' },
       },
       {
-        label: { es: 'Criterio ético', en: 'Ethical stance' },
-        value: { es: 'Reducir ciclos desperdiciados y consumo energético', en: 'Lowering wasted compute cycles and energy' },
+        label: { es: 'Criterio', en: 'Criterion' },
+        value: { es: 'Evidencia antes que afirmaciones; pruebas reproducibles', en: 'Evidence before claims; reproducible tests' },
       },
       {
         label: { es: 'Estado actual', en: 'Current stage' },
-        value: { es: 'Investigación temprana · ejemplos ilustrativos', en: 'Early research · illustrative examples only' },
+        value: { es: 'En investigación · sin compilador público', en: 'In research · no public compiler' },
       },
     ],
     pillars: {
       es: [
-        'Propiedad y ciclo de vida de memoria visibles en el código sin ocultar costos reales.',
-        'Estudio de modelos semánticos limpios antes de fijar una sintaxis definitiva.',
-        'Diseñado para sostener software de larga duración con baja complejidad accidental.',
+        'Exploración de sintaxis, semántica, modelo de ejecución, compiladores y herramientas.',
+        'Sin ventajas de rendimiento, seguridad o eficiencia anunciadas sin benchmarks reproducibles.',
+        'Los ejemplos mostrados son ilustrativos y no representan un lenguaje terminado.',
       ],
       en: [
-        'Explicit memory ownership and lifetime visibility without hidden runtime overhead.',
-        'Exploring clean semantic foundations prior to freezing syntax or tooling.',
-        'Conceived to sustain long-lived software with minimal accidental complexity.',
+        'Exploring syntax, semantics, execution model, compilers, and tooling.',
+        'No performance, safety, or efficiency advantages claimed without reproducible benchmarks.',
+        'Shown examples are illustrative and do not represent a finished language.',
       ],
     },
   },
@@ -124,32 +124,32 @@ const DEEP_DIVE_SPECS: Record<ProductModalId, DeepDiveContent> = {
     accent: 'var(--violet)',
     specs: [
       {
-        label: { es: 'Paradigma', en: 'Paradigm' },
-        value: { es: 'Entorno operativo basado en objetos espaciales', en: 'Operating environment built around spatial objects' },
-      },
-      {
-        label: { es: 'Unidad central', en: 'Core unit' },
-        value: { es: 'Objetos 3D funcionales con intención propia', en: 'Functional 3D objects carrying clear intent' },
-      },
-      {
-        label: { es: 'Degradación', en: 'Degradation' },
-        value: { es: 'Escena 3D → perspectiva CSS → vista estática', en: '3D scene → CSS perspective → static fallback' },
-      },
-      {
         label: { es: 'Horizonte', en: 'Horizon' },
-        value: { es: 'Visión conceptual futura, no producto activo', en: 'Long-term conceptual vision, not an active product' },
+        value: { es: 'Sistema operativo o entorno computacional propio', en: 'An operating system or computational environment of our own' },
+      },
+      {
+        label: { es: 'Organización', en: 'Organization' },
+        value: { es: 'Alrededor de las personas y su contexto', en: 'Around people and their context' },
+      },
+      {
+        label: { es: 'Componentes', en: 'Components' },
+        value: { es: 'Espacios de trabajo y objetos digitales', en: 'Workspaces and digital objects' },
+      },
+      {
+        label: { es: 'Representación', en: 'Representation' },
+        value: { es: '2D, 2.5D y 3D cuando aportan utilidad', en: '2D, 2.5D, and 3D when useful' },
       },
     ],
     pillars: {
       es: [
-        'Sustituir la fragmentación de decenas de ventanas aisladas por continuidad espacial.',
-        'Cada objeto combina memoria compartida, contexto y acción directa en un solo lugar.',
-        'Brújula conceptual que orienta hoy la claridad de NEXO y la arquitectura de byle.',
+        'Objetos digitales con identidad, propiedades, permisos y acciones.',
+        'Conexión entre lo físico y lo digital, incluyendo hardware, sensores e interfaces materiales.',
+        'Visión futura: no es un sistema operativo terminado ni un producto disponible.',
       ],
       en: [
-        'Replacing dozens of disconnected app windows with calm spatial continuity.',
-        'Each object unifies shared memory, context, and direct action in one place.',
-        'A conceptual compass informing NEXO interface clarity and byle foundations today.',
+        'Digital objects with identity, properties, permissions, and actions.',
+        'Connection between physical and digital, including hardware, sensors, and material interfaces.',
+        'Future vision: not a finished operating system or an available product.',
       ],
     },
   },

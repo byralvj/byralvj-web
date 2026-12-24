@@ -22,10 +22,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'byral — Más allá de la tecnología',
-          short_name: 'byral',
+          name: 'BYRALVJ — Build Your Reality. Advance Life.',
+          short_name: 'BYRALVJ',
           description:
-            'Tecnología centrada en las personas, la humanidad, los seres vivos y el planeta desde Cochabamba, Bolivia.',
+            'Empresa tecnológica nacida en Cochabamba, Bolivia, con visión global. Ecosistema: NEXO, BYLE y BYOS.',
           theme_color: '#08090B',
           background_color: '#08090B',
           display: 'standalone',

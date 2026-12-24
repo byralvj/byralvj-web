@@ -56,11 +56,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         paragraphs: {
           es: [
             'Gran parte de la industria tecnológica contemporánea se diseña en burbujas desconectadas de la vida cotidiana de la mayoría del planeta. Cuando un producto nace lejos de esos centros habituales, la primera pregunta deja de ser cómo replicar tendencias y pasa a ser qué problema real merece atención.',
-            'En Cochabamba convivimos con redes comunitarias cercanas, comercios locales que sostienen barrios enteros y una relación directa con nuestro entorno natural. Esa escala humana moldea la manera en que pensamos cada proyecto en byral.',
+            'En Cochabamba convivimos con redes comunitarias cercanas, comercios locales que sostienen barrios enteros y una relación directa con nuestro entorno natural. Esa escala humana moldea la manera en que pensamos cada proyecto en BYRALVJ. Nacida en Bolivia, construida para el mundo: nuestra ambición es global sin perder las raíces.',
           ],
           en: [
             'Much of modern software is designed inside bubbles detached from everyday life across most of the world. When technology starts outside traditional hubs, the first question stops being how to copy trends and becomes which real problem deserves care.',
-            'In Cochabamba, we live alongside tight-knit communities, neighborhood businesses, and a direct relationship with our natural surroundings. That human scale shapes every decision inside byral.',
+            'In Cochabamba, we live alongside tight-knit communities, neighborhood businesses, and a direct relationship with our natural surroundings. That human scale shapes every decision inside BYRALVJ. Born in Bolivia, built for the world: our ambition is global without losing our roots.',
           ],
         },
       },
@@ -73,11 +73,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         paragraphs: {
           es: [
             'Construir desde Latinoamérica no implica bajar la exigencia de arquitectura, diseño tipográfico o precisión de ingeniería. Al contrario: exige demostrar que la claridad y el rigor pueden nacer en cualquier lugar.',
-            'Nuestro compromiso es evitar promesas vacías. Preferimos trabajar en silencio sobre cimientos sólidos y compartir cada avance con su estado real.',
+            'Nuestro compromiso es evitar promesas vacías y comunicar con honestidad de etapa: distinguimos lo que está en desarrollo, lo que investigamos y lo que imaginamos a largo plazo.',
           ],
           en: [
             'Building from Latin America never means lowering expectations for architecture, typography, or engineering precision. On the contrary, it proves that clarity and craft can emerge anywhere.',
-            'Our commitment is to avoid empty hype. We prefer working steadily on solid foundations and sharing each initiative with its honest status.',
+            'Our commitment is to avoid empty hype and communicate stage honestly: we distinguish what is in development, what we research, and what we envision long term.',
           ],
         },
       },
@@ -93,8 +93,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'What NEXO is, and what it is not yet',
     },
     excerpt: {
-      es: 'Definir los límites actuales de una plataforma en construcción es tan importante como imaginar su alcance futuro.',
-      en: 'Defining the current boundaries of a platform in progress matters just as much as imagining its future reach.',
+      es: 'NEXO busca conectar personas, empresas, actividades, oportunidades, productos, servicios y lugares. Definir sus límites actuales es tan importante como imaginar su alcance.',
+      en: 'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places. Defining its current limits matters as much as imagining its reach.',
     },
     coverImage: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
     coverAlt: {
@@ -109,17 +109,17 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       {
         id: 'criterio-en-construccion',
         heading: {
-          es: 'Construir antes de exhibir',
-          en: 'Building before showcasing',
+          es: 'Una capa para conectar',
+          en: 'A layer to connect',
         },
         paragraphs: {
           es: [
-            'NEXO nace con la intención de servir a la vida cotidiana de las personas con calma y claridad, sin convertir la atención humana en inventario publicitario ni depender de dinámicas artificiales.',
-            'En lugar de publicar maquetas prematuras o adelantar módulos antes de tiempo, preferimos trabajar con rigor sobre su arquitectura y presentarlo completo cuando esté listo.',
+            'NEXO nace con la intención de conectar personas, empresas, actividades, oportunidades, productos, servicios y lugares. Su propósito es ser una capa para que los humanos conecten, no desconecten.',
+            'La plataforma se organiza en dos entornos —Consumer y Business— que comparten identidad, relaciones, búsqueda, mensajería, mapas y notificaciones. El Mapa Vivo, que relaciona tiempo real, geografía e intención, es su concepto central.',
           ],
           en: [
-            'NEXO is being shaped to serve everyday human life with calm clarity, without turning human attention into ad inventory or relying on artificial retention loops.',
-            'Rather than publishing premature mockups or detailing modules ahead of time, we prefer working carefully on its architecture and presenting it in full when ready.',
+            'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places. Its purpose is to be a layer for humans to connect, not disconnect.',
+            'The platform is organized into two environments —Consumer and Business— sharing identity, relationships, search, messaging, maps, and notifications. The Living Map, connecting real time, geography, and intent, is its core concept.',
           ],
         },
       },
@@ -131,11 +131,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           es: [
-            'NEXO se encuentra actualmente en etapa de desarrollo activo. No tiene lanzamiento público ni métricas de adopción que mostrar todavía, y reservamos sus vistas y alcance definitivo para el momento en que alcance su madurez.',
+            'NEXO se encuentra actualmente en desarrollo. No tiene lanzamiento público ni funciones disponibles, y comenzará por una vertical y una geografía acotadas antes de ampliar cobertura.',
             'Comunicar con honestidad evita crear expectativas falsas y nos permite sostener un estándar real de ingeniería y diseño.',
           ],
           en: [
-            'NEXO is currently in active development. There is no public launch or adoption metrics yet, and we hold back its views and final scope until it reaches maturity.',
+            'NEXO is currently in development. There is no public release or available feature set, and it will start with one focused vertical and geography before expanding coverage.',
             'Speaking honestly avoids false expectations and keeps us accountable to real engineering and design standards.',
           ],
         },
@@ -148,12 +148,12 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: { es: '5 min de lectura', en: '5 min read' },
     stageLabel: { es: 'En investigación', en: 'In research' },
     title: {
-      es: 'byle: por qué pensar un lenguaje de bajo nivel',
-      en: 'byle: why think about a low-level language',
+      es: 'BYLE: explorar un lenguaje de programación propio',
+      en: 'BYLE: exploring a programming language of our own',
     },
     excerpt: {
-      es: 'Cuidar los recursos computacionales también es cuidar el planeta. Explorar un lenguaje propio empieza por entender la memoria y la simplicidad.',
-      en: 'Respecting compute resources is also caring for the planet. Exploring a language begins with memory clarity and simplicity.',
+      es: 'BYLE es una iniciativa de investigación y construcción sobre sintaxis, semántica, modelo de ejecución, compiladores y herramientas. Sin afirmaciones de rendimiento sin evidencia.',
+      en: 'BYLE is a research and build initiative on syntax, semantics, execution model, compilers, and tooling. No performance claims without evidence.',
     },
     coverImage: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
     coverAlt: {
@@ -161,24 +161,24 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'Isometric architectural study of anodized metal blocks and precision lattice structures on dark matte surface',
     },
     coverCaption: {
-      es: 'Fig. 03 — Analogía estructural de regiones contiguas de memoria sin complejidad accidental.',
-      en: 'Fig. 03 — Structural analogy of contiguous memory regions without accidental complexity.',
+      es: 'Fig. 03 — Analogía estructural de la investigación de sintaxis, semántica y herramientas de BYLE.',
+      en: 'Fig. 03 — Structural analogy of BYLE research into syntax, semantics, and tooling.',
     },
     sections: [
       {
         id: 'eficiencia-como-etica',
         heading: {
-          es: 'Eficiencia como responsabilidad',
-          en: 'Efficiency as responsibility',
+          es: 'Investigar antes de afirmar',
+          en: 'Research before claiming',
         },
         paragraphs: {
           es: [
-            'Cada capa innecesaria de abstracción consume ciclos de procesador, memoria y energía eléctrica. Cuando pensamos en software centrado en los seres vivos y el planeta, la eficiencia deja de ser un detalle técnico y se vuelve un criterio ético.',
-            'byle nace como una línea de investigación para estudiar cómo expresar control de memoria y concurrencia de forma legible, sin sacrificar cercanía con el hardware.',
+            'BYLE nace como una iniciativa de ingeniería de software para explorar un lenguaje de programación propio. Su trabajo parte de preguntas abiertas: cómo expresar instrucciones con claridad, cómo definir la semántica y qué modelo de ejecución conviene.',
+            'No anunciamos ventajas de rendimiento, seguridad o eficiencia sin benchmarks comparables y reproducibles. Explorar un lenguaje exige rigor, documentación y disposición a revisar las propias hipótesis.',
           ],
           en: [
-            'Every unnecessary abstraction layer consumes CPU cycles, memory, and electricity. When software centers living beings and the planet, efficiency becomes an ethical criterion rather than a mere technical detail.',
-            'byle is a research track studying how to express memory control and concurrency cleanly without losing proximity to hardware.',
+            'BYLE begins as a software engineering initiative to explore an original programming language. Its work starts from open questions: how to express instructions clearly, how to define semantics, and which execution model makes sense.',
+            'We do not claim performance, safety, or efficiency advantages without comparable, reproducible benchmarks. Exploring a language requires rigor, documentation, and willingness to revise our own hypotheses.',
           ],
         },
       },
@@ -190,10 +190,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           es: [
-            'Todo ejemplo mostrado en byral sobre byle es ilustrativo. Aún no existe un compilador público ni una especificación definitiva; estamos explorando modelos semánticos antes de fijar decisiones irreversibles.',
+            'Todo ejemplo mostrado en BYRALVJ sobre BYLE es ilustrativo. Aún no existe un compilador público ni una especificación definitiva; exploramos sintaxis, semántica, ejecución y herramientas antes de fijar decisiones irreversibles.',
           ],
           en: [
-            'Every example of byle shown on this site is illustrative. There is no public compiler or final specification yet; we are studying semantic models before locking in irreversible decisions.',
+            'Every example of BYLE shown on this site is illustrative. There is no public compiler or final specification yet; we explore syntax, semantics, execution, and tooling before locking in irreversible decisions.',
           ],
         },
       },
@@ -205,37 +205,37 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: { es: '4 min de lectura', en: '4 min read' },
     stageLabel: { es: 'Visión futura', en: 'Future vision' },
     title: {
-      es: 'BYOS: imaginar un sistema operativo sin apps separadas',
-      en: 'BYOS: imagining an operating system without siloed apps',
+      es: 'BYOS: imaginar un entorno computacional centrado en las personas',
+      en: 'BYOS: imagining a computational environment centered on people',
     },
     excerpt: {
-      es: '¿Qué pasaría si el entorno digital se organizara alrededor de objetos espaciales con propósito en lugar de íconos aislados?',
-      en: 'What if digital environments organized around purposeful spatial objects instead of isolated app icons?',
+      es: 'BYOS es la visión futura de un sistema operativo o entorno computacional propio, con espacios de trabajo, componentes combinables y objetos digitales.',
+      en: 'BYOS is the future vision for an operating system or computational environment of our own, with workspaces, combinable components, and digital objects.',
     },
     coverImage: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
     coverAlt: {
       es: 'Planos de vidrio esmerilado translúcido y monolitos oscuros en equilibrio espacial bajo luz cenital',
-      en: 'Frosted translucent glass planes and dark matte monoliths balanced in calm gallery skylight',
+      en: 'Frosted translucent glass planes and dark matte monoliths balanced in soft gallery skylight',
     },
     coverCaption: {
-      es: 'Fig. 04 — Estudio espacial de planos translúcidos y objetos funcionales independientes de ventanas clásicas.',
-      en: 'Fig. 04 — Spatial study of translucent planes and purposeful objects beyond classic window stacks.',
+      es: 'Fig. 04 — Estudio visual de objetos digitales y espacios de trabajo con representación 2D, 2.5D y 3D.',
+      en: 'Fig. 04 — Visual study of digital objects and workspaces with 2D, 2.5D, and 3D representation.',
     },
     sections: [
       {
         id: 'limites-metaf-escritorio',
         heading: {
-          es: 'Más allá del escritorio de 1984',
-          en: 'Beyond the 1984 desktop metaphor',
+          es: 'Personas y contexto antes que ventanas',
+          en: 'People and context before windows',
         },
         paragraphs: {
           es: [
-            'Durante décadas apilamos ventanas rectangulares sobre un escritorio plano. Cada tarea nos obliga a saltar entre aplicaciones que no comparten contexto.',
-            'BYOS pregunta cómo se sentiría un sistema donde un objeto tridimensional funcional representa directamente una intención: conservar memoria compartida, conversar o situarse en un mapa.',
+            'Durante décadas organizamos el trabajo en ventanas rectangulares y aplicaciones que no comparten contexto. BYOS parte de otra pregunta: cómo se vería un entorno computacional organizado alrededor de las personas y su contexto.',
+            'Explora espacios de trabajo, componentes combinables y objetos digitales con identidad, propiedades, permisos y acciones. Las representaciones 2D, 2.5D y 3D aparecen cuando aportan utilidad, y también considera la conexión entre lo físico y lo digital.',
           ],
           en: [
-            'For decades we have stacked rectangular windows on a flat desktop. Every task forces context-switching between isolated applications.',
-            'BYOS asks what a system feels like when a functional 3D object directly embodies an intent: holding shared files, sustaining a conversation, or orienting on a map.',
+            'For decades we have organized work into rectangular windows and applications that do not share context. BYOS starts from another question: what would a computational environment organized around people and their context look like?',
+            'It explores workspaces, combinable components, and digital objects with identity, properties, permissions, and actions. 2D, 2.5D, and 3D representations appear when they add utility, and it also considers connections between physical and digital.',
           ],
         },
       },
@@ -247,10 +247,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           es: [
-            'BYOS es una visión futura. Funciona como horizonte conceptual que inspira cómo diseñamos hoy las interfaces de NEXO y cómo pensamos la arquitectura de byle.',
+            'BYOS es una visión futura: no es un sistema operativo terminado ni un producto disponible. Avanzará mediante investigación y prototipos verificables, y funciona como horizonte de largo plazo para el resto del ecosistema.',
           ],
           en: [
-            'BYOS is a future vision. It serves as a conceptual compass guiding how we design NEXO interfaces today and how we think about byle architecture.',
+            'BYOS is a future vision: it is not a finished operating system or an available product. It will advance through research and verifiable prototypes, serving as a long-term horizon for the rest of the ecosystem.',
           ],
         },
       },
@@ -275,24 +275,24 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'Morning daylight falling across a dark walnut desk with an open linen notebook beside a tall window',
     },
     coverCaption: {
-      es: 'Fig. 05 — Claridad material y ritmo pausado como base del diseño centrado en la atención humana.',
-      en: 'Fig. 05 — Material clarity and calm cadence as the baseline of human-centered design.',
+      es: 'Fig. 05 — Claridad y jerarquía como base del diseño centrado en las personas.',
+      en: 'Fig. 05 — Clarity and hierarchy as the baseline of human-centered design.',
     },
     sections: [
       {
         id: 'calma-y-claridad',
         heading: {
-          es: 'Calma frente al ruido',
-          en: 'Calm against digital noise',
+          es: 'Personas como protagonistas',
+          en: 'People as protagonists',
         },
         paragraphs: {
           es: [
-            'El software moderno suele competir por atención con notificaciones urgentes, colores estridentes y patrones diseñados para retener. En byral apostamos por interfaces serenas, contrastes legibles y jerarquías tipográficas claras.',
-            'Cuando una herramienta se siente predecible y respetuosa con el teclado, el usuario recupera el control de su ritmo.',
+            'Las personas deben ser protagonistas de la tecnología, no recursos que compiten por atención. En BYRALVJ procuramos que los productos ayuden a actuar, decidir, aprender y colaborar, con autonomía, privacidad y control.',
+            'Una jerarquía clara, el respeto al teclado y la reducción de ruido visual son formas concretas de cuidar el tiempo y la comprensión de quien usa una herramienta.',
           ],
           en: [
-            'Modern software often competes for attention with urgent notifications, loud gradients, and retention traps. At byral we favor calm interfaces, legible contrast, and clear typographic hierarchy.',
-            'When a tool feels predictable and keyboard-friendly, people regain control of their pace.',
+            'People should be protagonists of technology, not resources competing for attention. At BYRALVJ we aim for products that help people act, decide, learn, and collaborate, with autonomy, privacy, and control.',
+            'Clear hierarchy, keyboard respect, and reduced visual noise are concrete ways to care for people’s time and understanding.',
           ],
         },
       },

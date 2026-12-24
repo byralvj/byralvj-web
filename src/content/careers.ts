@@ -27,7 +27,7 @@ export interface CareerRole {
 }
 
 /**
- * Convocatorias base de byral editables según el crecimiento del estudio y empresa.
+ * Convocatorias base de BYRALVJ editables según el crecimiento del estudio y empresa.
  * Modifica, añade o actualiza este listado para reflejar los puestos activos en /careers y el carrusel de /contact.
  */
 export const CAREER_OPEN_ROLES: CareerRole[] = [
@@ -53,8 +53,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       en: 'Cochabamba / Remote',
     },
     summary: {
-      es: 'Construcción integral de aplicaciones web, móviles y servicios backend escalables que sostienen los productos principales de byral desde la interfaz hasta la base de datos.',
-      en: 'End-to-end engineering across responsive interfaces, APIs, and resilient data layers powering byral’s flagship digital products.',
+      es: 'Construcción integral de aplicaciones web, móviles y servicios backend escalables que sostienen los productos principales de BYRALVJ desde la interfaz hasta la base de datos.',
+      en: 'End-to-end engineering across responsive interfaces, APIs, and resilient data layers powering BYRALVJ’s flagship digital products.',
     },
     tools: ['TypeScript', 'React / Next', 'Node.js', 'PostgreSQL', 'APIs REST'],
     responsibilities: {
@@ -94,8 +94,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola equipo byral, postulo a la convocatoria de Desarrollador/a Full-Stack. Tengo experiencia construyendo aplicaciones completas en frontend y backend y quiero aportar mi capacidad técnica en NEXO y sus próximos productos.',
-      en: 'Hello byral team, I am applying for the Full-Stack Developer opening. I build end-to-end web products across frontend and backend and want to help ship NEXO and upcoming releases.',
+      es: 'Hola equipo BYRALVJ, postulo a la convocatoria de Desarrollador/a Full-Stack. Tengo experiencia construyendo aplicaciones completas en frontend y backend y quiero aportar mi capacidad técnica en NEXO y sus próximos productos.',
+      en: 'Hello BYRALVJ team, I am applying for the Full-Stack Developer opening. I build end-to-end web products across frontend and backend and want to help ship NEXO and upcoming releases.',
     },
   },
   {
@@ -110,7 +110,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: 'Especialista en Finanzas & Contabilidad',
       en: 'Finance & Accounting Specialist',
     },
-    projectFocus: 'byral Corp · Tesorería & Estrategia',
+    projectFocus: 'BYRALVJ Corp · Tesorería & Estrategia',
     modality: {
       es: 'Tiempo completo / Híbrido',
       en: 'Full-time / Hybrid',
@@ -120,7 +120,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       en: 'Cochabamba, Bolivia',
     },
     summary: {
-      es: 'Orden financiero, control contable, presupuestos y proyecciones económicas para que byral crezca con solidez, rentabilidad y transparencia en cada etapa.',
+      es: 'Orden financiero, control contable, presupuestos y proyecciones económicas para que BYRALVJ crezca con solidez, rentabilidad y transparencia en cada etapa.',
       en: 'Financial discipline, accounting controls, budgeting, and forecasting to ensure sustainable growth and capital clarity across every stage.',
     },
     tools: ['Flujo de caja', 'Balances', 'Presupuestos', 'Normativa tributaria', 'KPIs'],
@@ -133,7 +133,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       en: [
         'Oversee general accounting, reconciliations, tax compliance, and disciplined expense tracking.',
         'Prepare project budgets, cash-flow forecasts, and executive financial reports for leadership.',
-        'Analyze unit economics, pricing models, and financial feasibility for new studio ventures.',
+        'Analyze unit economics, pricing models, and financial feasibility for new company initiatives.',
       ],
     },
     requirements: {
@@ -161,8 +161,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola equipo byral, me postulo al área de Finanzas y Contabilidad. Cuento con experiencia en control contable, flujo de caja y planificación financiera, y busco aportar solidez numérica al crecimiento de la empresa.',
-      en: 'Hello byral team, I am applying for the Finance & Accounting role. I bring experience in accounting control, cash-flow modeling, and financial planning to support the company’s expansion.',
+      es: 'Hola equipo BYRALVJ, me postulo al área de Finanzas y Contabilidad. Cuento con experiencia en control contable, flujo de caja y planificación financiera, y busco aportar solidez numérica al crecimiento de la empresa.',
+      en: 'Hello BYRALVJ team, I am applying for the Finance & Accounting role. I bring experience in accounting control, cash-flow modeling, and financial planning to support the company’s expansion.',
     },
   },
   {
@@ -177,7 +177,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: 'Estratega de Marketing Digital & Crecimiento',
       en: 'Digital Marketing & Growth Strategist',
     },
-    projectFocus: 'byral · NEXO · Posicionamiento',
+    projectFocus: 'BYRALVJ · NEXO · Posicionamiento',
     modality: {
       es: 'Tiempo completo',
       en: 'Full-time',
@@ -219,7 +219,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: [
         'Liderazgo creativo y estratégico para posicionar marcas tecnológicas desde su lanzamiento.',
         'Presupuesto e insumos audiovisuales propios de estudio para campañas de nivel superior.',
-        'Crecimiento ligado directamente al impacto y expansión de mercado de byral.',
+        'Crecimiento ligado directamente al impacto y expansión de mercado de BYRALVJ.',
       ],
       en: [
         'Strategic ownership over positioning technology brands from launch onward.',
@@ -228,8 +228,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola byral, quiero postular a Marketing y Crecimiento. Tengo experiencia creando estrategias digitales, campañas de adquisición y posicionamiento de marca orientado a resultados medibles.',
-      en: 'Hello byral, I would like to apply for Marketing & Growth. I have hands-on experience designing digital acquisition campaigns and building high-conviction brand positioning.',
+      es: 'Hola BYRALVJ, quiero postular a Marketing y Crecimiento. Tengo experiencia creando estrategias digitales, campañas de adquisición y posicionamiento de marca orientado a resultados medibles.',
+      en: 'Hello BYRALVJ, I would like to apply for Marketing & Growth. I have hands-on experience designing digital acquisition campaigns and building high-conviction brand positioning.',
     },
   },
   {
@@ -244,7 +244,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: 'Administración de Empresas & Operaciones',
       en: 'Business Administration & Operations',
     },
-    projectFocus: 'byral Estudio · Gestión & Alianzas',
+    projectFocus: 'BYRALVJ · Gestión & Alianzas',
     modality: {
       es: 'Tiempo completo',
       en: 'Full-time',
@@ -290,13 +290,13 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
       en: [
         'Central operational seat connecting every department alongside founding leadership.',
-        'Real authority to shape operational systems at an expanding tech studio.',
+        'Real authority to shape operational systems at an expanding technology company.',
         'Direct growth path toward Head of Operations.',
       ],
     },
     samplePitch: {
-      es: 'Hola equipo byral, postulo al puesto de Administración de Empresas y Operaciones. Me especializo en ordenar procesos, coordinar equipos y gestionar alianzas para escalar proyectos con eficiencia.',
-      en: 'Hello byral team, I am applying for Business Administration & Operations. I specialize in structuring workflows, coordinating teams, and driving partner execution.',
+      es: 'Hola equipo BYRALVJ, postulo al puesto de Administración de Empresas y Operaciones. Me especializo en ordenar procesos, coordinar equipos y gestionar alianzas para escalar proyectos con eficiencia.',
+      en: 'Hello BYRALVJ team, I am applying for Business Administration & Operations. I specialize in structuring workflows, coordinating teams, and driving partner execution.',
     },
   },
   {
@@ -311,7 +311,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: 'Asesoría Legal & Derecho Corporativo / Tecnológico',
       en: 'Corporate & Technology Legal Counsel',
     },
-    projectFocus: 'byral · Propiedad Intelectual & Contratos',
+    projectFocus: 'BYRALVJ · Propiedad Intelectual & Contratos',
     modality: {
       es: 'Medio tiempo / Asesoría fija',
       en: 'Part-time / Retainer',
@@ -333,7 +333,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
       en: [
         'Draft and negotiate commercial, vendor, partner, and employment/contractor agreements.',
-        'Protect studio trademarks, software IP, licensing frameworks, and digital product terms.',
+        'Protect BYRALVJ trademarks, software IP, licensing frameworks, and digital product terms.',
         'Advise proactively on corporate governance, labor law, and data protection standards.',
       ],
     },
@@ -362,8 +362,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola byral, postulo al área Legal y Derecho Corporativo. Puedo apoyar en redacción contractual, protección de propiedad intelectual, términos de productos digitales y cumplimiento normativo.',
-      en: 'Hello byral, I am applying for the Corporate & Tech Legal Counsel track. I can support contract drafting, IP protection, product terms, and corporate compliance.',
+      es: 'Hola BYRALVJ, postulo al área Legal y Derecho Corporativo. Puedo apoyar en redacción contractual, protección de propiedad intelectual, términos de productos digitales y cumplimiento normativo.',
+      en: 'Hello BYRALVJ, I am applying for the Corporate & Tech Legal Counsel track. I can support contract drafting, IP protection, product terms, and corporate compliance.',
     },
   },
   {
@@ -389,7 +389,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
     },
     summary: {
       es: 'Arquitectura visual de interfaces claras, accesibles y memorables para web y móvil, uniendo criterio estético de primer nivel con usabilidad sin fricción.',
-      en: 'Crafting calm, accessible, high-precision interfaces across web and mobile where visual identity meets effortless usability.',
+      en: 'Crafting clear, accessible, high-precision interfaces across web and mobile where visual identity meets effortless usability.',
     },
     tools: ['Figma', 'Design Systems', 'Prototipado', 'UI Móvil', 'Motion UI'],
     responsibilities: {
@@ -408,7 +408,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: [
         'Portafolio sólido con proyectos web o móviles que demuestren criterio tipográfico, jerarquía y limpieza.',
         'Dominio experto de Figma, diseño responsivo y validación temprana con usuarios.',
-        'Obsesión constructiva por el detalle y sensibilidad hacia la identidad visual de byral.',
+        'Obsesión constructiva por el detalle y sensibilidad hacia la identidad visual de BYRALVJ.',
       ],
       en: [
         'Strong portfolio across web or mobile demonstrating typographic clarity and layout discipline.',
@@ -429,8 +429,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola equipo byral, postulo como Diseñador/a de Producto UI/UX. Comparto mi portafolio y quiero aportar sistemas visuales claros, prototipos interactivos y criterio de interfaz en sus productos.',
-      en: 'Hello byral team, I am applying for the Product & UI/UX Designer opening. I would love to bring design systems, prototypes, and high-craft interfaces to your flagship apps.',
+      es: 'Hola equipo BYRALVJ, postulo como Diseñador/a de Producto UI/UX. Comparto mi portafolio y quiero aportar sistemas visuales claros, prototipos interactivos y criterio de interfaz en sus productos.',
+      en: 'Hello BYRALVJ team, I am applying for the Product & UI/UX Designer opening. I would love to bring design systems, prototypes, and high-craft interfaces to your flagship apps.',
     },
   },
   {
@@ -445,7 +445,7 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       es: 'Editor/a de Video & Motion Storytelling',
       en: 'Video Editor & Motion Storyteller',
     },
-    projectFocus: 'byral Studio · Lanzamientos & Marca',
+    projectFocus: 'BYRALVJ · Lanzamientos & Marca',
     modality: {
       es: 'Tiempo completo / Proyecto',
       en: 'Full-time / Project',
@@ -456,19 +456,19 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
     },
     summary: {
       es: 'Narrativa audiovisual cinematográfica, demos dinámicas de software y gráficos en movimiento 2D para comunicar nuestros productos con fuerza y elegancia.',
-      en: 'Cinematic product storytelling, crisp UI motion walkthroughs, and 2D graphics presenting studio launches with unmistakable polish.',
+      en: 'Cinematic product storytelling, crisp UI motion walkthroughs, and 2D graphics presenting BYRALVJ launches with unmistakable polish.',
     },
     tools: ['DaVinci Resolve', 'After Effects', 'Premiere Pro', 'Motion 2D', 'Diseño Sonoro'],
     responsibilities: {
       es: [
         'Producir videos de lanzamiento, piezas para redes, cápsulas documentales y demostraciones de producto.',
         'Diseñar motion graphics 2D limpios que expliquen tecnología compleja de manera visual y atractiva.',
-        'Elevar la calidad sonora, el ritmo narrativo y el tratamiento de color acorde al ADN de byral.',
+        'Elevar la calidad sonora, el ritmo narrativo y el tratamiento de color acorde al ADN de BYRALVJ.',
       ],
       en: [
         'Edit launch films, social showcases, founder stories, and crisp software walkthroughs.',
         'Craft sleek 2D motion graphics that make technical capabilities effortless to grasp.',
-        'Polish sound design, pacing, and color grading aligned with byral’s visual identity.',
+        'Polish sound design, pacing, and color grading aligned with BYRALVJ’s visual identity.',
       ],
     },
     requirements: {
@@ -496,8 +496,8 @@ export const CAREER_OPEN_ROLES: CareerRole[] = [
       ],
     },
     samplePitch: {
-      es: 'Hola byral, quiero postular como Editor/a de Video y Motion Storytelling. Tengo experiencia editando piezas de marca y motion graphics para tecnología, y comparto mi reel para colaborar con ustedes.',
-      en: 'Hello byral, I am applying as Video Editor & Motion Storyteller. I specialize in product films and 2D motion graphics and am sharing my reel to collaborate on your upcoming launches.',
+      es: 'Hola BYRALVJ, quiero postular como Editor/a de Video y Motion Storytelling. Tengo experiencia editando piezas de marca y motion graphics para tecnología, y comparto mi reel para colaborar con ustedes.',
+      en: 'Hello BYRALVJ, I am applying as Video Editor & Motion Storyteller. I specialize in product films and 2D motion graphics and am sharing my reel to collaborate on your upcoming launches.',
     },
   },
 ];

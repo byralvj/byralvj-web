@@ -357,7 +357,7 @@ export function EcosystemPage() {
               <div className="space-y-3.5">
                 <div className="flex items-center gap-2.5 font-mono text-xs text-[var(--violet)]">
                   <ScrambleText
-                    text={t('Ecosistema byral · 03 frentes', 'byral Ecosystem · 03 tracks')}
+                    text={t('Ecosistema BYRALVJ · 03 frentes', 'BYRALVJ Ecosystem · 03 tracks')}
                     mode="scramble"
                     trigger="mount"
                     duration={420}

@@ -24,7 +24,7 @@ export function RoadmapSection() {
   const filters: { id: FilterId; label: string }[] = [
     { id: 'all', label: t('Todo el ecosistema', 'All initiatives') },
     { id: 'nexo', label: 'NEXO' },
-    { id: 'byle', label: 'byle' },
+    { id: 'byle', label: 'BYLE' },
     { id: 'byos', label: 'BYOS' },
   ];
 

@@ -34,7 +34,7 @@ export function DesignSystemPage() {
             /design · {isDark ? t('Modo Nocturno', 'Nocturnal Mode') : t('Modo Alabastro', 'Alabaster Mode')}
           </p>
           <h1 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text)]">
-            {t('Sistema de diseño de byral', 'byral Design System')}
+            {t('Sistema de diseño de BYRALVJ', 'BYRALVJ Design System')}
           </h1>
         </div>
         <SegmentedTabs

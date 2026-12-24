@@ -7,22 +7,22 @@ const FILES = [
   {
     name: 'memoria.byle',
     lines: [
-      { kw: '-- ', rest: 'Ejemplo ilustrativo de región explícita (sintaxis no definitiva)', tone: 'comment' },
-      { kw: 'region ', rest: 'ArenaLocal {', tone: 'normal' },
-      { kw: '  capacidad: ', rest: '4096 bytes', tone: 'type' },
-      { kw: '  ciclo: ', rest: 'alcance(bloque)', tone: 'type' },
+      { kw: '-- ', rest: 'Ejemplo ilustrativo de sintaxis (no definitiva)', tone: 'comment' },
+      { kw: 'modelo ', rest: 'Modulo {', tone: 'normal' },
+      { kw: '  entrada: ', rest: 'Fuente', tone: 'type' },
+      { kw: '  salida: ', rest: 'Resultado', tone: 'type' },
       { kw: '}', tone: 'normal' },
       { kw: '', rest: '', tone: 'normal' },
-      { kw: 'fn ', rest: 'trazar_ruta(origen: Punto, arena: &mut ArenaLocal) {', tone: 'normal' },
-      { kw: '  reservar ', rest: 'buffer <- arena.asignar(128)', tone: 'accent' },
-      { kw: '  emitir ', rest: 'buffer.compactar()', tone: 'normal' },
+      { kw: 'flujo ', rest: 'trazar_ruta(origen: Punto) {', tone: 'normal' },
+      { kw: '  revisar ', rest: 'origen.estructura', tone: 'accent' },
+      { kw: '  describir ', rest: 'intencion(origen)', tone: 'normal' },
       { kw: '}', tone: 'normal' },
     ],
   },
   {
     name: 'flujo.byle',
     lines: [
-      { kw: '-- ', rest: 'Esquema ilustrativo de canal determinista', tone: 'comment' },
+      { kw: '-- ', rest: 'Esquema ilustrativo de canal y tareas', tone: 'comment' },
       { kw: 'canal ', rest: 'Mensajes(limite: 64) -> EntregaOrdenada', tone: 'type' },
       { kw: '', rest: '', tone: 'normal' },
       { kw: 'tarea ', rest: 'procesar(entrada: Mensajes) {', tone: 'normal' },
@@ -49,24 +49,24 @@ export function ByleMockup({ embedded = false }: ByleMockupProps) {
 
   const segments = [
     {
-      label: compacted ? 'buffer (64 B)' : 'buffer (128 B)',
+      label: compacted ? 'bloque (64 B)' : 'bloque (128 B)',
       pct: compacted ? 'w-[14%]' : 'w-[22%]',
       color: 'bg-[var(--violet)]/25 border-[var(--violet)]/65',
       detail: compacted
-        ? t('Buffer compactado dentro de ArenaLocal · Se liberaron 64 B contiguos.', 'Buffer compacted inside ArenaLocal · 64 B reclaimed contiguously.')
-        : t('Asignación contigua dentro de ArenaLocal · Se libera al salir del bloque.', 'Contiguous allocation inside ArenaLocal · Freed automatically at scope exit.'),
+        ? t('Bloque ilustrativo reorganizado en el editor.', 'Illustrative block reorganized in the editor.')
+        : t('Bloque de ejemplo dentro de un esquema de sintaxis exploratorio.', 'Sample block inside an exploratory syntax schema.'),
     },
     {
       label: compacted ? 'estado (256 B)' : 'estado (384 B)',
       pct: compacted ? 'w-[22%]' : 'w-[30%]',
       color: 'bg-[var(--mint)]/22 border-[var(--mint)]/55',
-      detail: t('Estructuras alineadas sin recolector de basura ni pausas ocultas.', 'Aligned structs with no garbage collector or hidden pauses.'),
+      detail: t('Estructura de ejemplo sin implicar un modelo de memoria definitivo.', 'Sample structure without implying a final memory model.'),
     },
     {
       label: compacted ? 'libre (3776 B)' : 'libre (3584 B)',
       pct: compacted ? 'w-[64%]' : 'w-[48%]',
       color: 'bg-[var(--surface-2)] border-[var(--border)]',
-      detail: t('Espacio pre-reservado determinista listo para la siguiente operación.', 'Deterministic pre-reserved space ready for the next operation.'),
+      detail: t('Espacio reservado en la visualización ilustrativa.', 'Space reserved in the illustrative visualization.'),
     },
   ];
 

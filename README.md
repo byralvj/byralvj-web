@@ -1,6 +1,6 @@
-# Byral
+# BYRALVJ
 
-Aplicación web construida con React, Vite y Bun.
+Sitio web corporativo de BYRALVJ — Build Your Reality. Advance Life. — construido con React, Vite y Bun.
 
 ## Desarrollo local
 

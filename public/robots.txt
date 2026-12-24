@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /design
 
-Sitemap: https://byral.io/sitemap.xml
+Sitemap: https://byralvj.com/sitemap.xml

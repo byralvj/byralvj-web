@@ -48,30 +48,30 @@ export function InteractiveDemosSection({
     locale === 'es'
       ? [
           {
-            title: 'Cercanía cotidiana sin saturación',
-            body: 'Flujos claros diseñados para servir a personas y comercios reales sin mecánicas de retención artificial.',
+            title: 'Una capa para conectar',
+            body: 'NEXO relaciona personas, empresas, actividades, oportunidades, productos, servicios y lugares con menos fricción.',
           },
           {
-            title: 'Cero inventario publicitario',
-            body: 'La atención humana no se subasta ni se fragmenta con notificaciones diseñadas para distraer.',
+            title: 'Consumer + Business',
+            body: 'Dos entornos diferenciados comparten identidad, relaciones, búsqueda, mensajería, mapas y notificaciones.',
           },
           {
-            title: 'Arquitectura reservada hasta madurar',
-            body: 'Presentaremos su interfaz final únicamente cuando cada componente cumpla su propósito real en pruebas locales.',
+            title: 'Mapa Vivo en desarrollo',
+            body: 'Tiempo real, geografía e intención. Comenzará con una vertical y una geografía acotadas; aún no hay lanzamiento público.',
           },
         ]
       : [
           {
-            title: 'Everyday closeness without overload',
-            body: 'Calm workflows shaped for real people and neighborhood craft without artificial retention loops.',
+            title: 'A layer to connect',
+            body: 'NEXO connects people, businesses, activities, opportunities, products, services, and places with less friction.',
           },
           {
-            title: 'Zero advertising inventory',
-            body: 'Human attention is never auctioned or fragmented by feeds engineered to pull you off course.',
+            title: 'Consumer + Business',
+            body: 'Two distinct environments share identity, relationships, search, messaging, maps, and notifications.',
           },
           {
-            title: 'Held back until foundations mature',
-            body: 'Final screens will open only once every core flow proves reliable in grounded local trials.',
+            title: 'Living Map in development',
+            body: 'Real time, geography, and intent. It will start with one focused vertical and geography; there is no public release yet.',
           },
         ];
 
@@ -95,8 +95,8 @@ export function InteractiveDemosSection({
     map: {
       title: t('Objeto · Orientación de entorno', 'Object · Spatial Orientation'),
       summary: t(
-        'Navegación serena entre nodos, proyectos y territorio con referencias visuales consistentes en todo momento.',
-        'Calm navigation across nodes, projects, and real-world geography with consistent spatial anchors.'
+        'Representaciones del territorio que conectan la actividad digital con lugares y contexto físico.',
+        'Territory representations connecting digital activity with places and physical context.'
       ),
       depthNote: t('Plano Z+24 · Referencia geográfica', 'Z+24 Plane · Geographic anchor'),
     },
@@ -106,19 +106,19 @@ export function InteractiveDemosSection({
     {
       id: 'nexo',
       label: 'NEXO',
-      sub: t('Resonancia y enfoque', 'Resonance & flow'),
+      sub: t('Conexión · En desarrollo', 'Connection · In development'),
       icon: Compass,
     },
     {
       id: 'byle',
-      label: 'byle',
-      sub: t('Código y memoria', 'Code & memory'),
+      label: 'BYLE',
+      sub: t('Lenguaje · Investigación', 'Language · Research'),
       icon: Terminal,
     },
     {
       id: 'byos',
       label: 'BYOS',
-      sub: t('Planos 3D espaciales', '3D spatial planes'),
+      sub: t('Entorno · Visión futura', 'Environment · Future vision'),
       icon: Layers,
     },
   ];
@@ -329,19 +329,19 @@ export function InteractiveDemosSection({
                         </p>
                         <p className="text-xs text-[var(--text-2)] mt-0.5">
                           {nexoWaveMode === 'calm'
-                            ? t('Ritmo sereno para interacción cotidiana sin prisa', 'Calm cadence for unhurried everyday interaction')
+                            ? t('Personas, empresas y actividades en una misma capa', 'People, businesses, and activities on one layer')
                             : nexoWaveMode === 'pulse'
-                              ? t('Sincronía activa de red local entre personas y oficios', 'Active local-network cadence linking people and trades')
-                              : t('Modo de atención profunda con mínima distracción', 'Deep-focus state with minimal visual intrusion')}
+                              ? t('Tiempo real, geografía e intención sobre el territorio', 'Real time, geography, and intent across territory')
+                              : t('Contexto compartido entre los entornos Consumer y Business', 'Shared context across Consumer and Business')}
                         </p>
                       </div>
 
                       <div className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--bg-inset)] p-1 font-mono text-[10.5px]">
                         {(
                           [
-                            { id: 'calm', label: t('Calma', 'Calm') },
-                            { id: 'pulse', label: t('Pulso', 'Pulse') },
-                            { id: 'focus', label: t('Enfoque', 'Focus') },
+                            { id: 'calm', label: t('Conexión', 'Connection') },
+                            { id: 'pulse', label: t('Territorio', 'Territory') },
+                            { id: 'focus', label: t('Contexto', 'Context') },
                           ] as const
                         ).map((mode) => (
                           <button
@@ -421,7 +421,7 @@ export function InteractiveDemosSection({
 
                     <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]/80 font-mono text-[11px] text-[var(--text-muted)]">
                       <span>{t('Arquitectura interna · Cochabamba', 'Internal architecture · Cochabamba')}</span>
-                      <span className="text-[var(--violet)]">nexo.byral.io</span>
+                      <span className="text-[var(--violet)]">nexo.byralvj.com</span>
                     </div>
                   </div>
                 </div>
@@ -451,15 +451,15 @@ export function InteractiveDemosSection({
                     </p>
                     <p className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed border-t border-[var(--border)] pt-3">
                       {t(
-                        'Alterna entre los archivos de ejemplo y la pestaña Memoria en el inspector adjunto para compactar bloques y ver cómo se libera espacio contiguo.',
-                        'Switch between sample files and the Memory inspector on the right to compact blocks and inspect deterministic region layout.'
+                        'Alterna entre los archivos de ejemplo y la pestaña Memoria para ver una visualización ilustrativa. No representa un compilador ni un modelo de memoria definitivo.',
+                        'Switch between sample files and the Memory tab to view an illustrative visualization. It does not represent a compiler or a final memory model.'
                       )}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     <Button variant="primary" size="sm" to={byle.route}>
-                      <span>{t('Explorar proyecto byle', 'Explore byle project')}</span>
+                      <span>{t('Explorar proyecto BYLE', 'Explore BYLE project')}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Button>
                     <button

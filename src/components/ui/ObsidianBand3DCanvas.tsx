@@ -96,7 +96,7 @@ function drawBandDisplayCanvas(canvas: HTMLCanvasElement, mode: BandDisplayMode)
 
   ctx.fillStyle = mode === 'signal' ? '#A99DFF' : '#505363';
   ctx.font = '500 20px "JetBrains Mono", monospace';
-  ctx.fillText('byral · 00', 228, h * 0.36);
+  ctx.fillText('BYRALVJ · 00', 228, h * 0.36);
 
   // Subtle calm horizon line or pulse wave
   ctx.strokeStyle = mode === 'signal' ? '#8C7CFF' : '#323544';

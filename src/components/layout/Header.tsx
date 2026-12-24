@@ -262,7 +262,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
           >
             <ByralMark size={20} className="text-[var(--violet)]" />
             <span className="font-display font-semibold text-[16.5px] tracking-[-0.03em] transition-colors duration-200 group-hover:text-[var(--violet)]">
-              byral
+              BYRALVJ
             </span>
           </Link>
 
@@ -549,7 +549,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                   <div className="col-span-3 pr-7 flex flex-col justify-between gap-6">
                     <div className="space-y-2">
                       <p className="font-mono text-[11px] text-[var(--violet)]">
-                        {t('Arquitectura byral', 'byral Architecture')}
+                        {t('Arquitectura BYRALVJ', 'BYRALVJ Architecture')}
                       </p>
                       <p className="text-sm text-[var(--text)] font-medium leading-snug">
                         {t(

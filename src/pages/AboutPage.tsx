@@ -24,24 +24,24 @@ export function AboutPage() {
       code: '01 · ORIGEN',
       title: t('Raíz en Cochabamba', 'Rooted in Cochabamba'),
       body: t(
-        'Trabajar frente al Tunari nos aleja de la prisa artificial y mantiene cada decisión técnica conectada con la vida cotidiana real.',
-        'Working facing the Tunari range keeps us clear of artificial hype and grounded in everyday human realities.'
+        'Cochabamba, Bolivia, es nuestro origen. Trabajar aquí mantiene cada decisión conectada con necesidades reales y una escala humana, sin limitar nuestra ambición internacional.',
+        'Cochabamba, Bolivia is our origin. Working here keeps every decision grounded in real needs and human scale, without limiting our international ambition.'
       ),
     },
     {
-      code: '02 · RITMO',
-      title: t('Maduración honesta', 'Honest pacing'),
+      code: '02 · ETAPAS',
+      title: t('Honestidad de etapa', 'Stage honesty'),
       body: t(
-        'Diferenciamos sin ambigüedades lo que está en construcción (NEXO), lo que investigamos (byle) y lo que proyectamos (BYOS).',
-        'We distinguish clearly between active engineering (NEXO), foundational R&D (byle), and long-term vision (BYOS).'
+        'Diferenciamos con claridad lo que está en desarrollo (NEXO), lo que investigamos (BYLE) y lo que proyectamos como visión futura (BYOS).',
+        'We clearly distinguish what is in development (NEXO), what we research (BYLE), and what we envision long term (BYOS).'
       ),
     },
     {
-      code: '03 · MATERIA',
-      title: t('Software y forma física', 'Software & tactile form'),
+      code: '03 · PROPÓSITO',
+      title: t('Tecnología y vida', 'Technology & life'),
       body: t(
-        'Pensamos la interacción más allá de la pantalla tradicional: ergonomía serena, bajo consumo y respeto por los sentidos.',
-        'We explore interaction beyond conventional screens: calm ergonomics, low footprint, and respect for human senses.'
+        'La tecnología es un medio, no un fin. Evaluamos cada iniciativa por su contribución a las personas, los seres vivos y los ecosistemas.',
+        'Technology is a means, not an end. We judge every initiative by its contribution to people, living beings, and ecosystems.'
       ),
     },
   ];
@@ -53,33 +53,33 @@ export function AboutPage() {
       tag: t('Fundación y propósito', 'Foundation & purpose'),
       status: 'development' as const,
       summary: t(
-        'Definición del criterio central de byral: diseñar tecnología que cuide a las personas, a los seres vivos y al entorno natural, superando la lógica de extracción de atención.',
-        'Establishing byral’s core judgment: building technology that respects people, living beings, and our natural world rather than extracting attention.'
+        'Definición de la identidad y el propósito de BYRALVJ: crear tecnología que amplíe posibilidades y contribuya al avance de la vida. BYRAL significa Build Your Reality. Advance Life.; VJ añade Vitality & Joy y homenajea a Vicente y Josefina.',
+        'Defining BYRALVJ’s identity and purpose: creating technology that expands possibilities and contributes to the advancement of life. BYRAL means Build Your Reality. Advance Life.; VJ adds Vitality & Joy and honors Vicente and Josefina.'
       ),
       detail: t(
-        'Trabajar desde el valle de Cochabamba frente a la cordillera del Tunari mantiene cada proyecto anclado en necesidades reales y escala humana.',
-        'Working from the Cochabamba valley facing the Tunari range keeps every initiative grounded in real human scale and local context.'
+        'El origen es Cochabamba, Bolivia. La ambición es global: construir una empresa tecnológica capaz de investigar, diseñar y desarrollar productos y soluciones propias.',
+        'Our origin is Cochabamba, Bolivia. Our ambition is global: to build a technology company capable of researching, designing, and developing its own products and solutions.'
       ),
       image: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
-      alt: t('Estudio byral frente a la cordillera del Tunari al anochecer', 'byral studio facing the Tunari mountains at twilight'),
+      alt: t('BYRALVJ en Cochabamba frente a la cordillera del Tunari al anochecer', 'BYRALVJ in Cochabamba facing the Tunari mountains at twilight'),
       route: '/journal/por-que-construimos-desde-cochabamba',
       cta: t('Leer ensayo fundacional', 'Read foundational essay'),
     },
     {
       index: '02',
       phase: t('Construcción del ecosistema', 'Ecosystem in progress'),
-      tag: t('NEXO & byle', 'NEXO & byle'),
+      tag: 'NEXO & BYLE',
       status: 'research' as const,
       summary: t(
-        'Desarrollo silencioso de NEXO junto a la investigación temprana de byle, un lenguaje de bajo nivel pensado para reducir complejidad accidental y desperdicio energético.',
-        'Quiet active engineering on NEXO alongside foundational research for byle, a low-level language exploring low waste and predictable control.'
+        'Desarrollo de NEXO como plataforma de conexión —Consumer y Business— junto a la investigación de BYLE sobre sintaxis, semántica y modelo de ejecución.',
+        'Development of NEXO as a connection platform —Consumer and Business— alongside BYLE research into syntax, semantics, and execution model.'
       ),
       detail: t(
-        'Evitamos publicar maquetas artificiales o fechas inventadas. Compartimos el propósito arquitectónico mientras maduramos sus cimientos.',
-        'We refuse to publish fake screenshots or invented launch dates, sharing architectural purpose while maturing core foundations.'
+        'El Mapa Vivo y los entornos de NEXO se construyen por etapas. Los ejemplos de BYLE son ilustrativos y no se anuncian ventajas de rendimiento sin pruebas reproducibles.',
+        'NEXO’s Mapa Vivo and environments are built in stages. BYLE examples are illustrative, and no performance advantages are claimed without reproducible benchmarks.'
       ),
       image: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
-      alt: t('Estudio estructural de bloques metálicos y retículas para byle', 'Structural study of metallic blocks and precision lattices for byle'),
+      alt: t('Composición estructural de bloques metálicos y retículas para BYLE', 'Structural composition of metallic blocks and precision lattices for BYLE'),
       route: '/ecosystem',
       cta: t('Explorar el ecosistema', 'Explore ecosystem'),
     },
@@ -89,12 +89,12 @@ export function AboutPage() {
       tag: 'BYOS',
       status: 'future' as const,
       summary: t(
-        'Exploración conceptual de largo plazo sobre entornos operativos articulados alrededor de objetos tridimensionales funcionales y continuidad real entre tareas.',
-        'Long-term conceptual exploration toward operating environments organized around purposeful 3D spatial objects and seamless task continuity.'
+        'Visión de largo plazo de un sistema operativo o entorno computacional propio, con espacios de trabajo, componentes combinables y objetos digitales con identidad, propiedades, permisos y acciones.',
+        'Long-term vision for an operating system or computational environment of our own, with workspaces, combinable components, and digital objects carrying identity, properties, permissions, and actions.'
       ),
       detail: t(
-        'Aunque BYOS es una visión futura y no un producto en venta, orienta hoy nuestra exigencia visual, ergonómica y espacial en todo el estudio.',
-        'Although BYOS is a future vision rather than an announced product, it guides our ergonomic, visual, and spatial craft today.'
+        'BYOS no es un sistema terminado ni un producto disponible. Avanzará mediante investigación y prototipos verificables, con representaciones 2D, 2.5D y 3D cuando aporten utilidad.',
+        'BYOS is not a finished system or an available product. It will advance through research and verifiable prototypes, using 2D, 2.5D, and 3D representations when they add utility.'
       ),
       image: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
       alt: t('Planos translúcidos y monolitos oscuros en equilibrio espacial para BYOS', 'Translucent glass planes and dark monoliths balanced for BYOS'),
@@ -105,47 +105,47 @@ export function AboutPage() {
 
   const ethosContrast = [
     {
-      topic: t('Atención humana', 'Human attention'),
-      weReject: t('Notificaciones urgentes, bucles de adicción y diseño oscuro.', 'Urgency traps, addictive loops, and dark patterns.'),
-      weBuild: t('Interfaces serenas, legibles y respetuosas con el tiempo.', 'Calm, legible interfaces that respect personal pace.'),
+      topic: t('Personas y autonomía', 'People & autonomy'),
+      weReject: t('Manipulación, diseño oscuro y recolección innecesaria de datos.', 'Manipulation, dark patterns, and unnecessary data collection.'),
+      weBuild: t('Tecnología que ayuda a actuar, decidir, aprender y colaborar, con privacidad y control del usuario.', 'Technology that helps people act, decide, learn, and collaborate, with privacy and user control.'),
     },
     {
-      topic: t('Eficiencia y planeta', 'Efficiency & planet'),
-      weReject: t('Software pesado que vuelve obsoleto hardware funcional.', 'Bloated bundles making capable hardware feel obsolete.'),
-      weBuild: t('Arquitectura ligera y estudio de bajo nivel en byle.', 'Lean execution and low-level efficiency research via byle.'),
+      topic: t('Vida y entorno', 'Life & environment'),
+      weReject: t('Progreso que ignora sus efectos sobre las personas, los seres vivos y los ecosistemas.', 'Progress that ignores its effects on people, living beings, and ecosystems.'),
+      weBuild: t('Una tecnología al servicio de la vida, evaluada por resultados que puedan demostrarse.', 'Technology in service of life, judged by results that can be demonstrated.'),
     },
     {
       topic: t('Honestidad de etapa', 'Stage honesty'),
-      weReject: t('Hype comercial, métricas inventadas y promesas infladas.', 'Commercial hype, fabricated telemetry, and inflated claims.'),
-      weBuild: t('Comunicación clara entre desarrollo, investigación y visión.', 'Clear boundaries between active build, research, and vision.'),
+      weReject: t('Presentar ideas, prototipos o visiones como productos terminados.', 'Presenting ideas, prototypes, or visions as finished products.'),
+      weBuild: t('Comunicación clara entre desarrollo, investigación y visión.', 'Clear boundaries between development, research, and vision.'),
     },
     {
-      topic: t('Criterio artesanal', 'Craft precision'),
-      weReject: t('Plantillas genéricas y capas acumuladas sin propósito.', 'Generic templates and layers stacked without purpose.'),
-      weBuild: t('Tipografía, jerarquía espacial y código cuidados al detalle.', 'Typography, spatial hierarchy, and deliberate architecture.'),
+      topic: t('Evidencia y rigor', 'Evidence & rigor'),
+      weReject: t('Afirmaciones sin pruebas, métricas inventadas y tendencias sin criterio.', 'Unproven claims, fabricated metrics, and trend-following without judgment.'),
+      weBuild: t('Hipótesis identificadas como hipótesis, pruebas reproducibles y documentación abierta.', 'Hypotheses labeled as hypotheses, reproducible tests, and open documentation.'),
     },
   ];
 
   const principles = [
     {
       num: '01',
-      title: t('Las personas primero', 'People first'),
-      text: t('Cada producto se mide por su utilidad real en la vida cotidiana, no por métricas artificiales de retención.', 'Every product is judged by daily usefulness, not artificial engagement metrics.'),
+      title: t('Las personas como protagonistas', 'People as protagonists'),
+      text: t('Los productos deben ayudar a las personas a actuar, decidir, aprender y colaborar, respetando su autonomía.', 'Products should help people act, decide, learn, and collaborate while respecting their autonomy.'),
     },
     {
       num: '02',
-      title: t('Seres vivos y planeta', 'Living beings & planet'),
-      text: t('Software eficiente, liviano y duradero reduce consumo innecesario y respeta la realidad material del mundo.', 'Efficient, lightweight, enduring software reduces waste and respects the physical world.'),
+      title: t('La vida antes que la tecnología', 'Life before technology'),
+      text: t('La tecnología es un medio; su desarrollo considera a las personas, los seres vivos y los ecosistemas.', 'Technology is a means; its development considers people, living beings, and ecosystems.'),
     },
     {
       num: '03',
-      title: t('Raíz local, rigor global', 'Local roots, global rigor'),
-      text: t('Construir desde Cochabamba nos conecta con necesidades cotidianas reales sin renunciar al máximo estándar internacional.', 'Building from Cochabamba keeps work grounded in everyday reality while matching international standards.'),
+      title: t('Ambición global, raíces propias', 'Global ambition, own roots'),
+      text: t('Nacida en Bolivia. Construida para el mundo. Competimos y colaboramos internacionalmente con identidad propia.', 'Born in Bolivia. Built for the World. We compete and collaborate internationally with an identity of our own.'),
     },
     {
       num: '04',
-      title: t('Precisión silenciosa', 'Quiet precision'),
-      text: t('Desde la tipografía hasta los fundamentos de memoria, cada trazo cumple una función clara y verificable.', 'From typography to memory models, every decision serves a clear, verifiable role.'),
+      title: t('Evidencia antes que afirmaciones', 'Evidence before claims'),
+      text: t('Las decisiones técnicas y de comunicación se apoyan en pruebas, experiencia verificable o hipótesis claramente señaladas.', 'Technical and communication decisions rest on tests, verifiable experience, or clearly labeled hypotheses.'),
     },
   ];
 
@@ -161,7 +161,7 @@ export function AboutPage() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--violet)]">
               <ScrambleText
-                text={t('Sobre byral · Cochabamba, Bolivia', 'About byral · Cochabamba, Bolivia')}
+                text={t('Sobre BYRALVJ · Cochabamba, Bolivia', 'About BYRALVJ · Cochabamba, Bolivia')}
                 mode="scramble"
                 trigger="mount"
                 duration={440}
@@ -173,8 +173,8 @@ export function AboutPage() {
             <h1 className="font-display font-semibold text-3xl sm:text-5xl lg:text-[48px] leading-[1.05] tracking-[-0.032em] text-balance">
               <ScrambleText
                 text={t(
-                  'Tecnología construida desde Bolivia con vocación humana y criterio propio.',
-                  'Technology built from Bolivia with human vocation and independent rigor.'
+                  'Tecnología nacida en Bolivia con vocación global y propósito humano.',
+                  'Technology born in Bolivia with a global vocation and human purpose.'
                 )}
                 mode="typewriter"
                 trigger="mount"
@@ -187,8 +187,8 @@ export function AboutPage() {
 
           <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[46ch]">
             {t(
-              'byral nace con la convicción de que el software y los futuros dispositivos no deben competir por secuestrar la atención. Diseñamos herramientas serenas desde la cordillera del Tunari en tres frentes: NEXO, byle y BYOS.',
-              'byral began with the conviction that software and future devices should never compete to capture attention. We build calm tools from Cochabamba across NEXO, byle, and BYOS.'
+              'BYRALVJ es una empresa tecnológica e innovadora que investiga, diseña y desarrolla soluciones digitales propias. Su nombre expresa la filosofía BYRAL —Build Your Reality. Advance Life.— y VJ añade Vitality & Joy: vitalidad y alegría.',
+              'BYRALVJ is a technology and innovation company that researches, designs, and develops its own digital solutions. Its name expresses the BYRAL philosophy —Build Your Reality. Advance Life.— while VJ adds Vitality & Joy and honors Vicente and Josefina.'
             )}
           </p>
 
@@ -202,7 +202,7 @@ export function AboutPage() {
               size="md"
               onClick={() => document.getElementById('about-trajectory')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              <span>{t('Ver trayectoria', 'Studio stages')}</span>
+              <span>{t('Ver etapas', 'View stages')}</span>
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
@@ -252,7 +252,7 @@ export function AboutPage() {
               <span>{t('Trayectoria por etapas reales', 'Trajectory through honest stages')}</span>
             </p>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-              {t('Cómo evoluciona el estudio sin fechas ficticias', 'How the studio evolves without fabricated milestones')}
+              {t('Cómo avanza BYRALVJ sin fechas ficticias', 'How BYRALVJ advances without fabricated milestones')}
             </h2>
           </div>
         </div>
@@ -357,8 +357,8 @@ export function AboutPage() {
           </div>
           <p className="lg:col-span-5 text-sm text-[var(--text-2)]">
             {t(
-              'Cada elección técnica en byral responde a una ética explícita sobre lo que la tecnología le debe a las personas.',
-              'Every technical choice inside byral reflects an explicit stance on what technology owes humanity.'
+              'Cada elección técnica en BYRALVJ responde a una ética explícita sobre lo que la tecnología le debe a las personas.',
+              'Every technical choice inside BYRALVJ reflects an explicit stance on what technology owes humanity.'
             )}
           </p>
         </div>
@@ -367,7 +367,7 @@ export function AboutPage() {
           <div className="hidden md:grid grid-cols-12 gap-6 py-3 font-mono text-[11px] text-[var(--text-muted)]">
             <span className="col-span-3">{t('Criterio', 'Dimension')}</span>
             <span className="col-span-4">{t('Práctica que rechazamos', 'What we leave behind')}</span>
-            <span className="col-span-5 text-[var(--violet)]">{t('Estándar byral', 'The byral standard')}</span>
+            <span className="col-span-5 text-[var(--violet)]">{t('Estándar BYRALVJ', 'The BYRALVJ standard')}</span>
           </div>
 
           {ethosContrast.map((row) => (

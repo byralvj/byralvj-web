@@ -26,27 +26,27 @@ export function ByosPage() {
 
   const details: Record<ByosObjectId, { title: string; role: string; desc: string }> = {
     files: {
-      title: t('Objeto · Memoria y archivos', 'Object · Memory & files'),
-      role: t('Continuidad espacial', 'Spatial continuity'),
+      title: t('Objeto digital · Documentos y contexto', 'Digital object · Documents & context'),
+      role: t('Identidad, propiedades y acciones', 'Identity, properties & actions'),
       desc: t(
-        'En lugar de carpetas anidadas en listas planas, los documentos y proyectos existen como volúmenes agrupados por contexto de trabajo y tiempo.',
-        'Instead of nested flat directory trees, documents and projects exist as grouped volumes organized by context and time.'
+        'Los objetos digitales pueden portar identidad, propiedades, permisos y acciones. BYOS explora cómo organizarlos en espacios de trabajo por contexto en lugar de depender solo de ventanas y listas aisladas.',
+        'Digital objects can carry identity, properties, permissions, and actions. BYOS explores organizing them into workspaces by context instead of relying only on isolated windows and lists.'
       ),
     },
     comms: {
-      title: t('Objeto · Vínculo humano', 'Object · Human link'),
-      role: t('Presencia sin interrupción', 'Calm presence'),
+      title: t('Objeto digital · Comunicación', 'Digital object · Communication'),
+      role: t('Personas y vínculos', 'People & relationships'),
       desc: t(
-        'La comunicación se integra como un objeto sereno dentro del espacio compartido, evitando saltar entre cinco ventanas de mensajería.',
-        'Communication lives as a calm object inside the shared space, avoiding constant switching across five messaging windows.'
+        'La comunicación entre personas forma parte del mismo entorno y contexto de trabajo, sin fragmentarse en múltiples aplicaciones desconectadas.',
+        'Communication between people belongs to the same environment and working context, rather than being fragmented across disconnected apps.'
       ),
     },
     map: {
-      title: t('Objeto · Entorno y orientación', 'Object · Space & orientation'),
-      role: t('Contexto geográfico', 'Geographic context'),
+      title: t('Objeto digital · Territorio', 'Digital object · Territory'),
+      role: t('Conexión físico-digital', 'Physical-digital connection'),
       desc: t(
-        'Un objeto cartográfico tridimensional conecta las actividades digitales con el mundo físico, en sintonía con la visión de NEXO.',
-        'A three-dimensional cartographic object connects digital activity with the physical world, aligned with NEXO.'
+        'Representaciones cartográficas en 2D, 2.5D o 3D —según su utilidad— conectan la actividad digital con lugares y contexto físico, en diálogo con la visión de NEXO.',
+        'Cartographic representations in 2D, 2.5D, or 3D —as useful— connect digital activity with places and physical context, in dialogue with NEXO.'
       ),
     },
   };
@@ -78,14 +78,14 @@ export function ByosPage() {
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-[var(--violet)]">
-              <ScrambleText text="BYOS · byos.byral.io" mode="scramble" trigger="mount" duration={360} />
+              <ScrambleText text="BYOS · byos.byralvj.com" mode="scramble" trigger="mount" duration={360} />
             </span>
           </div>
           <h1 className="font-display font-semibold text-3xl sm:text-5xl leading-[1.06] text-balance">
             <ScrambleText
               text={t(
-                'Imaginar un sistema operativo organizado por objetos con propósito.',
-                'Imagining an operating system organized around purposeful spatial objects.'
+                'Un sistema operativo pensado alrededor de las personas y su contexto.',
+                'An operating system designed around people and their context.'
               )}
               mode="typewriter"
               trigger="mount"
@@ -98,8 +98,8 @@ export function ByosPage() {
         <div className="lg:col-span-4 space-y-4">
           <p className="text-sm text-[var(--text-body)] leading-relaxed">
             {t(
-              'BYOS explora cómo interactuar con información, personas y territorio en un espacio tridimensional sobrio, sin el ruido de decenas de aplicaciones aisladas.',
-              'BYOS explores interacting with information, people, and geography in a calm spatial canvas without dozens of isolated apps.'
+              'BYOS es la visión de largo plazo de un sistema operativo o entorno computacional propio, con espacios de trabajo, componentes combinables y objetos digitales. No es un producto disponible.',
+              'BYOS is the long-term vision for an operating system or computational environment of our own, with workspaces, combinable components, and digital objects. It is not an available product.'
             )}
           </p>
           <Button variant="primary" size="md" to="/contact?topic=byos">
@@ -164,15 +164,15 @@ export function ByosPage() {
             <div className="md:col-span-7 space-y-3">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#A99DFF]">
                 <Box className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t('Pieza física en reserva · Estudio 3D', 'Physical artifact in reserve · 3D study')}</span>
+                <span>{t('Exploración física-digital · Estudio 3D', 'Physical-digital exploration · 3D study')}</span>
               </div>
               <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#F5F6FA] text-balance">
-                {t('Cuando el hardware desaparece en la materia.', 'When hardware dissolves into quiet material.')}
+                {t('Cuando el cómputo se encuentra con la materia.', 'When computing meets matter.')}
               </h2>
               <p className="text-sm text-[#A2A8B8] leading-relaxed max-w-[54ch]">
                 {t(
-                  'Guardamos esta pieza tridimensional fuera de la portada para darle un espacio propio de contemplación. Pasa el cursor o toca el objeto para inspeccionar su estado sellado.',
-                  'We placed this 3D study outside the main Hero to give it a quiet, dedicated space. Hover or tap the artifact to inspect its sealed state.'
+                  'BYOS también explora la conexión entre lo físico y lo digital, incluyendo hardware, sensores e interfaces materiales. Esta pieza es un estudio visual y no representa un producto terminado.',
+                  'BYOS also explores the connection between physical and digital, including hardware, sensors, and material interfaces. This piece is a visual study and does not represent a finished product.'
                 )}
               </p>
             </div>
@@ -188,7 +188,7 @@ export function ByosPage() {
         project={byos}
         essayRoute="/journal/byos-sistema-operativo-sin-apps"
         essayTitle={t(
-          'BYOS: ¿qué viene después de las aplicaciones y ventanas aisladas?',
+          'BYOS: ¿qué viene después de las ventanas y aplicaciones aisladas?',
           'BYOS: what comes after isolated apps and overlapping windows?'
         )}
       />

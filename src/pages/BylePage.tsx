@@ -30,77 +30,77 @@ const BYLE_SNIPPETS: Record<
   }
 > = {
   memory: {
-    filename: 'concepto_memoria.byle',
-    labelEs: 'Regiones explícitas · No definitivo',
-    labelEn: 'Explicit regions · Non-final',
+    filename: 'exploracion_sintaxis.byle',
+    labelEs: 'Exploración de sintaxis · No definitivo',
+    labelEn: 'Syntax exploration · Non-final',
     lines: [
       { tokens: [{ text: '-- Pseudo-código ilustrativo (sintaxis y semántica en investigación)', tone: 'comment' }] },
-      { tokens: [{ text: 'modelo ', tone: 'keyword' }, { text: 'MemoriaExplicita ', tone: 'type' }, { text: '{', tone: 'plain' }] },
-      { tokens: [{ text: '  propiedad ', tone: 'keyword' }, { text: 'unica ', tone: 'accent' }, { text: 'sin recolector oculto', tone: 'plain' }] },
-      { tokens: [{ text: '  alcance ', tone: 'keyword' }, { text: 'determinista ', tone: 'accent' }, { text: 'por bloque léxico', tone: 'plain' }] },
+      { tokens: [{ text: 'modelo ', tone: 'keyword' }, { text: 'Modulo ', tone: 'type' }, { text: '{', tone: 'plain' }] },
+      { tokens: [{ text: '  entrada ', tone: 'keyword' }, { text: 'fuente ', tone: 'accent' }, { text: 'como texto', tone: 'plain' }] },
+      { tokens: [{ text: '  salida ', tone: 'keyword' }, { text: 'resultado ', tone: 'accent' }, { text: 'verificable', tone: 'plain' }] },
       { tokens: [{ text: '}', tone: 'plain' }] },
       { tokens: [] },
-      { tokens: [{ text: 'flujo ', tone: 'keyword' }, { text: 'compilar_modulo', tone: 'type' }, { text: '(origen: ', tone: 'plain' }, { text: 'Fuente', tone: 'type' }, { text: ') -> ', tone: 'plain' }, { text: 'Resultado {', tone: 'type' }] },
-      { tokens: [{ text: '  verificar ', tone: 'keyword' }, { text: 'limites_memoria(origen)', tone: 'accent' }] },
-      { tokens: [{ text: '  emitir ', tone: 'keyword' }, { text: 'representacion_plana(origen)', tone: 'plain' }] },
+      { tokens: [{ text: 'flujo ', tone: 'keyword' }, { text: 'analizar_modulo', tone: 'type' }, { text: '(origen: ', tone: 'plain' }, { text: 'Fuente', tone: 'type' }, { text: ') -> ', tone: 'plain' }, { text: 'Resultado {', tone: 'type' }] },
+      { tokens: [{ text: '  revisar ', tone: 'keyword' }, { text: 'estructura(origen)', tone: 'accent' }] },
+      { tokens: [{ text: '  describir ', tone: 'keyword' }, { text: 'intencion(origen)', tone: 'plain' }] },
       { tokens: [{ text: '}', tone: 'plain' }] },
     ],
     raw: `-- Pseudo-código ilustrativo (sintaxis y semántica en investigación)
-modelo MemoriaExplicita {
-  propiedad unica sin recolector oculto
-  alcance determinista por bloque léxico
+modelo Modulo {
+  entrada fuente como texto
+  salida resultado verificable
 }
 
-flujo compilar_modulo(origen: Fuente) -> Resultado {
-  verificar limites_memoria(origen)
-  emitir representacion_plana(origen)
+flujo analizar_modulo(origen: Fuente) -> Resultado {
+  revisar estructura(origen)
+  describir intencion(origen)
 }`,
   },
   channel: {
-    filename: 'canal_determinista.byle',
-    labelEs: 'Concurrencia acotada · Ilustrativo',
-    labelEn: 'Bounded concurrency · Illustrative',
+    filename: 'modelo_ejecucion.byle',
+    labelEs: 'Modelo de ejecución · Ilustrativo',
+    labelEn: 'Execution model · Illustrative',
     lines: [
-      { tokens: [{ text: '-- Canales con capacidad estática conocida en compilación', tone: 'comment' }] },
-      { tokens: [{ text: 'canal ', tone: 'keyword' }, { text: 'Mensajes', tone: 'type' }, { text: '(limite: 64) -> ', tone: 'plain' }, { text: 'EntregaOrdenada', tone: 'type' }] },
+      { tokens: [{ text: '-- Diseño exploratorio de tareas y canales de comunicación', tone: 'comment' }] },
+      { tokens: [{ text: 'canal ', tone: 'keyword' }, { text: 'Mensajes', tone: 'type' }, { text: '(limite: 64) -> ', tone: 'plain' }, { text: 'Flujo', tone: 'type' }] },
       { tokens: [] },
-      { tokens: [{ text: 'tarea ', tone: 'keyword' }, { text: 'procesar_en_region', tone: 'type' }, { text: '(entrada: ', tone: 'plain' }, { text: 'Mensajes', tone: 'type' }, { text: ', arena: &mut ', tone: 'plain' }, { text: 'Arena', tone: 'type' }, { text: ') {', tone: 'plain' }] },
+      { tokens: [{ text: 'tarea ', tone: 'keyword' }, { text: 'procesar_lote', tone: 'type' }, { text: '(entrada: ', tone: 'plain' }, { text: 'Mensajes', tone: 'type' }, { text: ') {', tone: 'plain' }] },
       { tokens: [{ text: '  esperar ', tone: 'keyword' }, { text: 'paquete <- ', tone: 'plain' }, { text: 'entrada.siguiente()', tone: 'accent' }] },
       { tokens: [{ text: '  validar ', tone: 'keyword' }, { text: 'paquete.integridad', tone: 'accent' }] },
-      { tokens: [{ text: '  emitir ', tone: 'keyword' }, { text: 'arena.registrar(paquete)', tone: 'plain' }] },
+      { tokens: [{ text: '  registrar ', tone: 'keyword' }, { text: 'resultado(paquete)', tone: 'plain' }] },
       { tokens: [{ text: '}', tone: 'plain' }] },
     ],
-    raw: `-- Canales con capacidad estática conocida en compilación
-canal Mensajes(limite: 64) -> EntregaOrdenada
+    raw: `-- Diseño exploratorio de tareas y canales de comunicación
+canal Mensajes(limite: 64) -> Flujo
 
-tarea procesar_en_region(entrada: Mensajes, arena: &mut Arena) {
+tarea procesar_lote(entrada: Mensajes) {
   esperar paquete <- entrada.siguiente()
   validar paquete.integridad
-  emitir arena.registrar(paquete)
+  registrar resultado(paquete)
 }`,
   },
   layout: {
-    filename: 'alineacion_cache.byle',
-    labelEs: 'Trazado en silicio · Ilustrativo',
-    labelEn: 'Silicon layout · Illustrative',
+    filename: 'herramientas.byle',
+    labelEs: 'Herramientas · Ilustrativo',
+    labelEn: 'Tooling · Illustrative',
     lines: [
-      { tokens: [{ text: '-- Disposición explícita para localidad de caché L1/L2', tone: 'comment' }] },
-      { tokens: [{ text: 'estructura ', tone: 'keyword' }, { text: 'LoteNodos ', tone: 'type' }, { text: '@alinear(64) {', tone: 'accent' }] },
+      { tokens: [{ text: '-- Boceto de estructura de datos y recorrido de objetos', tone: 'comment' }] },
+      { tokens: [{ text: 'estructura ', tone: 'keyword' }, { text: 'LoteNodos ', tone: 'type' }, { text: '{', tone: 'plain' }] },
       { tokens: [{ text: '  posiciones: ', tone: 'plain' }, { text: '[Vec3; 32]', tone: 'type' }] },
       { tokens: [{ text: '  mascaras:   ', tone: 'plain' }, { text: '[u32; 32]', tone: 'type' }] },
       { tokens: [{ text: '}', tone: 'plain' }] },
       { tokens: [] },
-      { tokens: [{ text: 'fn ', tone: 'keyword' }, { text: 'compactar_lote', tone: 'type' }, { text: '(lote: &mut ', tone: 'plain' }, { text: 'LoteNodos', tone: 'type' }, { text: ') {', tone: 'plain' }] },
+      { tokens: [{ text: 'fn ', tone: 'keyword' }, { text: 'actualizar_lote', tone: 'type' }, { text: '(lote: ', tone: 'plain' }, { text: 'LoteNodos', tone: 'type' }, { text: ') {', tone: 'plain' }] },
       { tokens: [{ text: '  recorrer ', tone: 'keyword' }, { text: 'bloque ', tone: 'accent' }, { text: 'en lote.posiciones => actualizar(bloque)', tone: 'plain' }] },
       { tokens: [{ text: '}', tone: 'plain' }] },
     ],
-    raw: `-- Disposición explícita para localidad de caché L1/L2
-estructura LoteNodos @alinear(64) {
+    raw: `-- Boceto de estructura de datos y recorrido de objetos
+estructura LoteNodos {
   posiciones: [Vec3; 32]
   mascaras:   [u32; 32]
 }
 
-fn compactar_lote(lote: &mut LoteNodos) {
+fn actualizar_lote(lote: LoteNodos) {
   recorrer bloque en lote.posiciones => actualizar(bloque)
 }`,
   },
@@ -117,26 +117,26 @@ export function BylePage() {
   const layers = [
     {
       num: '01',
-      title: t('Hardware y memoria física', 'Hardware & physical memory'),
+      title: t('Sintaxis y semántica', 'Syntax & semantics'),
       desc: t(
-        'Alineación de datos, localidad de caché y comportamiento predecible sin ocultamiento innecesario.',
-        'Data alignment, cache locality, and predictable behavior without opaque overhead.'
+        'Exploración de cómo expresar instrucciones con claridad, consistencia y reglas comprensibles.',
+        'Exploring how to express instructions with clarity, consistency, and understandable rules.'
       ),
     },
     {
       num: '02',
-      title: t('Capa semántica de byle', 'byle semantic layer'),
+      title: t('Modelo de ejecución', 'Execution model'),
       desc: t(
-        'Reglas explícitas de propiedad y regiones de memoria pensadas para leerse con claridad.',
-        'Explicit ownership rules and memory regions designed for human readability.'
+        'Estudio de alternativas de ejecución, gestión de recursos y comportamiento del programa.',
+        'Studying execution alternatives, resource management, and program behavior.'
       ),
     },
     {
       num: '03',
-      title: t('Sistemas y plataformas', 'Systems & platforms'),
+      title: t('Compiladores y herramientas', 'Compilers & tooling'),
       desc: t(
-        'Base futura para motores eficientes, herramientas locales y componentes críticos de bajo consumo.',
-        'Future foundation for efficient engines, local tools, and low-footprint systems.'
+        'Exploración de analizadores, traductores, entornos y utilidades que apoyen el desarrollo y la verificación.',
+        'Exploring analyzers, translators, environments, and utilities that support development and verification.'
       ),
     },
   ];
@@ -150,15 +150,15 @@ export function BylePage() {
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-[var(--violet)]">
-              <ScrambleText text="byle · byle-lang.org" mode="scramble" trigger="mount" duration={360} />
+              <ScrambleText text="BYLE · byle-lang.org" mode="scramble" trigger="mount" duration={360} />
             </span>
             <StatusBadge status="research" />
           </div>
           <h1 className="font-display font-semibold text-3xl sm:text-5xl leading-[1.06] text-balance">
             <ScrambleText
               text={t(
-                'Pensar el bajo nivel con claridad estructural y respeto por los recursos.',
-                'Thinking about low-level systems with structural clarity and respect for resources.'
+                'Explorar un lenguaje de programación propio, desde sus fundamentos.',
+                'Exploring a programming language of our own, from first principles.'
               )}
               mode="typewriter"
               trigger="mount"
@@ -171,12 +171,12 @@ export function BylePage() {
         <div className="lg:col-span-4 space-y-4">
           <p className="text-sm text-[var(--text-body)] leading-relaxed">
             {t(
-              'Línea de investigación en compilación, modelos de memoria explícitos y ergonomía para sistemas duraderos.',
-              'Research track focused on compilation, explicit memory models, and ergonomics for enduring software.'
+              'Iniciativa de investigación y construcción que estudia sintaxis, semántica, modelo de ejecución, compiladores y herramientas. Aún no existe un compilador ni una especificación pública.',
+              'A research and build initiative studying syntax, semantics, execution model, compilers, and tooling. There is no public compiler or specification yet.'
             )}
           </p>
           <Button variant="primary" size="md" to="/contact?topic=byle">
-            <span>{t('Conversar sobre byle', 'Discuss byle research')}</span>
+            <span>{t('Conversar sobre BYLE', 'Discuss BYLE research')}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
@@ -189,19 +189,19 @@ export function BylePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
             <p className="font-mono text-xs text-[var(--violet)]">
-              {t('Laboratorio sintáctico · Regiones explícitas', 'Syntax lab · Explicit regions')}
+              {t('Laboratorio de sintaxis · Ejemplos ilustrativos', 'Syntax lab · Illustrative examples')}
             </p>
             <h2 className="font-display font-semibold text-2xl text-[var(--text)]">
-              {t('Semántica legible y trazado en arena', 'Readable semantics & arena memory layout')}
+              {t('Exploración de sintaxis, ejecución y herramientas', 'Exploring syntax, execution & tooling')}
             </h2>
           </div>
 
-          <div role="tablist" aria-label={t('Ejemplos de byle', 'byle snippets')} className="flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label={t('Ejemplos de BYLE', 'BYLE snippets')} className="flex flex-wrap gap-1.5">
             {(
               [
-                { key: 'memory', label: t('01 Memoria', '01 Memory') },
-                { key: 'channel', label: t('02 Canal', '02 Channel') },
-                { key: 'layout', label: t('03 Caché', '03 Cache') },
+                { key: 'memory', label: t('01 Sintaxis', '01 Syntax') },
+                { key: 'channel', label: t('02 Ejecución', '02 Execution') },
+                { key: 'layout', label: t('03 Herramientas', '03 Tooling') },
               ] as const
             ).map((item) => {
               const selected = snippetKey === item.key;
@@ -251,7 +251,7 @@ export function BylePage() {
               {t('Esquema conceptual', 'Conceptual schema')}
             </p>
             <h2 className="font-display font-semibold text-2xl text-[var(--text)]">
-              {t('Por qué estudiar un lenguaje propio.', 'Why study a systems language.')}
+              {t('Por qué estudiar un lenguaje propio.', 'Why explore a language of our own.')}
             </h2>
           </div>
 
@@ -270,8 +270,8 @@ export function BylePage() {
 
           <p className="text-xs font-mono text-[var(--text-muted)]">
             {t(
-              'Nota: byle no cuenta aún con compilador público ni métricas externas; los ejemplos son puramente ilustrativos de la dirección de diseño.',
-              'Note: byle does not yet ship a public compiler or external benchmarks; code samples purely illustrate current design directions.'
+              'Nota: BYLE no cuenta aún con compilador público ni especificación definitiva, y no se anuncian ventajas de rendimiento, seguridad o eficiencia sin pruebas reproducibles; los ejemplos son ilustrativos.',
+              'Note: BYLE does not yet ship a public compiler or final specification, and no performance, safety, or efficiency advantages are claimed without reproducible benchmarks; examples are illustrative.'
             )}
           </p>
         </section>
@@ -281,8 +281,8 @@ export function BylePage() {
         project={byle}
         essayRoute="/journal/byle-lenguaje-de-bajo-nivel"
         essayTitle={t(
-          'Hacia byle: repensar el bajo nivel con claridad humana',
-          'Toward byle: rethinking low-level code with human clarity'
+          'BYLE: explorar un lenguaje de programación propio',
+          'BYLE: exploring a programming language of our own'
         )}
       />
     </div>

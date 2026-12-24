@@ -125,10 +125,10 @@ export function ContactPage() {
     {
       id: 'general',
       label: t('General', 'General'),
-      subEs: 'Estudio byral',
-      subEn: 'byral Studio',
-      placeholderEs: 'Ej. Hola equipo byral, me gustaría conversar sobre sus servicios, productos o una reunión presencial...',
-      placeholderEn: 'e.g. Hello byral team, I would like to discuss your products, studio work, or a meeting...',
+      subEs: 'BYRALVJ',
+      subEn: 'BYRALVJ',
+      placeholderEs: 'Ej. Hola equipo BYRALVJ, me gustaría conversar sobre sus servicios, productos o una reunión presencial...',
+      placeholderEn: 'e.g. Hello BYRALVJ team, I would like to discuss your products, services, or a meeting...',
     },
     {
       id: 'nexo',
@@ -140,26 +140,26 @@ export function ContactPage() {
     },
     {
       id: 'byle',
-      label: 'byle',
-      subEs: 'Lenguaje / Sistemas',
-      subEn: 'Systems language',
-      placeholderEs: 'Ej. Quisiera intercambiar notas técnicas sobre el modelo de memoria explícita y compilación de byle...',
-      placeholderEn: 'e.g. I would like to exchange technical notes on byle’s explicit memory model...',
+      label: 'BYLE',
+      subEs: 'Investigación de lenguaje',
+      subEn: 'Language research',
+      placeholderEs: 'Ej. Quisiera intercambiar notas técnicas sobre sintaxis, semántica y herramientas de BYLE...',
+      placeholderEn: 'e.g. I would like to exchange technical notes on BYLE’s syntax, semantics, and tooling...',
     },
     {
       id: 'byos',
       label: 'BYOS',
-      subEs: 'Visión espacial',
-      subEn: 'Spatial vision',
-      placeholderEs: 'Ej. Tengo interés en la arquitectura de objetos 3D funcionales y la dirección conceptual de BYOS...',
-      placeholderEn: 'e.g. I am curious about the functional 3D spatial architecture behind BYOS...',
+      subEs: 'Visión futura',
+      subEn: 'Future vision',
+      placeholderEs: 'Ej. Tengo interés en la visión de un entorno computacional centrado en las personas y el contexto de BYOS...',
+      placeholderEn: 'e.g. I am curious about BYOS’s vision of a computational environment centered on people and context...',
     },
     {
       id: 'collaboration',
       label: t('Alianza', 'Partner'),
       subEs: 'Empresa / Prensa',
       subEn: 'Business / Press',
-      placeholderEs: 'Ej. Represento a una empresa o institución y queremos proponer una alianza estratégica con byral...',
+      placeholderEs: 'Ej. Represento a una empresa o institución y queremos proponer una alianza estratégica con BYRALVJ...',
       placeholderEn: 'e.g. I represent an organization or company and would like to propose a strategic partnership...',
     },
     {
@@ -167,8 +167,8 @@ export function ContactPage() {
       label: t('Convocatoria', 'Careers'),
       subEs: 'Postular a puesto',
       subEn: 'Open roles',
-      placeholderEs: 'Ej. Quiero postular a una de las convocatorias activas de byral...',
-      placeholderEn: 'e.g. I would like to apply for one of byral’s open positions...',
+      placeholderEs: 'Ej. Quiero postular a una de las convocatorias activas de BYRALVJ...',
+      placeholderEn: 'e.g. I would like to apply for one of BYRALVJ’s open positions...',
     },
   ];
 
@@ -210,7 +210,7 @@ export function ContactPage() {
       playCue('confirm');
       showToast(
         t('Mensaje preparado', 'Message prepared'),
-        t('Gracias por escribir a byral.', 'Thank you for reaching out to byral.'),
+        t('Gracias por escribir a BYRALVJ.', 'Thank you for reaching out to BYRALVJ.'),
         'success'
       );
     }, 420);
@@ -250,7 +250,7 @@ export function ContactPage() {
 
             <h1 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-balance">
               <ScrambleText
-                text={t('Encuéntranos y comunícate directo con byral.', 'Find our studio and reach byral directly.')}
+                text={t('Encuéntranos y comunícate directo con BYRALVJ.', 'Find us and reach BYRALVJ directly.')}
                 mode="typewriter"
                 trigger="mount"
                 delay={30}
@@ -301,7 +301,7 @@ export function ContactPage() {
                   </span>
                   <div className="space-y-1 min-w-0">
                     <p className="font-mono text-[11px] text-[var(--violet)]">
-                      {t('Ubicación del estudio', 'Studio address')}
+                      {t('Ubicación', 'Location')}
                     </p>
                     <p className="font-display font-medium text-base text-[var(--text)]">
                       {locale === 'es' ? STUDIO_LOCATION_CONFIG.districtEs : STUDIO_LOCATION_CONFIG.districtEn}
@@ -332,7 +332,7 @@ export function ContactPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[11px] text-[var(--violet)]">
-                      {t('Correo electrónico oficial', 'Official studio email')}
+                      {t('Correo electrónico oficial', 'Official email')}
                     </p>
                     <a
                       href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
@@ -370,7 +370,7 @@ export function ContactPage() {
                 </span>
                 <div className="w-full space-y-1.5">
                   <p className="font-mono text-[11px] text-[var(--violet)]">
-                    {t('Horarios de atención y coordinación', 'Office & studio hours')}
+                    {t('Horarios de atención y coordinación', 'Office hours')}
                   </p>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs tabular-nums text-[var(--text-2)]">
                     <span>{t('Lunes a Viernes', 'Monday – Friday')}</span>
@@ -418,10 +418,10 @@ export function ContactPage() {
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 font-mono text-xs text-[var(--violet)]">
               <SiliconPinMicro2D className="w-3.5 h-3.5 shrink-0" />
-              <span>{t('Convocatoria abierta · Únete al equipo byral', 'Active recruitment · Join the byral team')}</span>
+              <span>{t('Convocatoria abierta · Únete al equipo BYRALVJ', 'Active recruitment · Join the BYRALVJ team')}</span>
             </div>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-              {t('Puestos en convocatoria para escalar byral', 'Open positions shaping what byral builds next')}
+              {t('Puestos en convocatoria para escalar BYRALVJ', 'Open positions shaping what BYRALVJ builds next')}
             </h2>
             <p className="text-sm text-[var(--text-2)] leading-relaxed">
               {t(
@@ -562,7 +562,7 @@ export function ContactPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <p className="font-mono text-xs text-[var(--violet)]">
-              {t('Mensaje directo · Estudio byral', 'Direct message · byral Studio')}
+              {t('Mensaje directo · BYRALVJ', 'Direct message · BYRALVJ')}
             </p>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
               {t('Envíanos una consulta o propuesta', 'Send us an inquiry or proposal')}
@@ -604,8 +604,8 @@ export function ContactPage() {
                 </h3>
                 <p className="text-sm text-[var(--text-2)] max-w-md mx-auto leading-relaxed">
                   {t(
-                    'Hemos estructurado tu consulta para byral. Ábrela directamente en tu cliente de correo o copia el resumen completo.',
-                    'We structured your note for byral. Open it directly in your mail app or copy the complete brief.'
+                    'Hemos estructurado tu consulta para BYRALVJ. Ábrela directamente en tu cliente de correo o copia el resumen completo.',
+                    'We structured your note for BYRALVJ. Open it directly in your mail app or copy the complete brief.'
                   )}
                 </p>
               </div>
@@ -616,7 +616,7 @@ export function ContactPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <a
-                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(`[byral · ${activeTopicObj.label}] ${name}`)}&body=${encodeURIComponent(formattedBrief)}`}
+                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(`[BYRALVJ · ${activeTopicObj.label}] ${name}`)}&body=${encodeURIComponent(formattedBrief)}`}
                   className="inline-flex items-center gap-2 h-10 px-4 rounded-[8px] bg-[#111318] text-[#F6F6F2] dark:bg-[#F4F5F7] dark:text-[#08090B] text-xs font-medium hover:opacity-90 transition-opacity"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -789,7 +789,7 @@ export function ContactPage() {
                       autoComplete="organization"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      placeholder={t('Ej. Empresa o estudio', 'e.g. Company (optional)')}
+                      placeholder={t('Ej. Empresa u organización', 'e.g. Company or organization (optional)')}
                       className={inputClass}
                     />
                   </div>

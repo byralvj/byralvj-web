@@ -61,10 +61,10 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
             <Link
               to="/"
               className="group inline-flex items-center gap-2 text-[var(--text)]"
-              title="byral"
+              title="BYRALVJ"
             >
               <ByralMark size={22} />
-              <span className="font-display font-semibold text-base tracking-[-0.03em]">byral</span>
+              <span className="font-display font-semibold text-base tracking-[-0.03em]">BYRALVJ</span>
             </Link>
             <p className="text-sm text-[var(--text-2)] leading-relaxed max-w-[34ch]">
               {t(
@@ -237,7 +237,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
         {/* Bottom meta bar + Back to top circular scroll progress ring */}
         <div className="pt-6 pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-2)]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p>© {new Date().getFullYear()} byral · Cochabamba, Bolivia</p>
+            <p>© {new Date().getFullYear()} BYRALVJ · Cochabamba, Bolivia</p>
             <span className="hidden sm:inline text-[var(--border)]" aria-hidden="true">·</span>
             <p className="font-mono text-[11px] text-[var(--text-muted)]">
               {t('Proyectos comunicados con su estado real.', 'Initiatives presented with honest stages.')}
@@ -285,7 +285,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
               color: 'transparent',
             }}
           >
-            byral
+            BYRALVJ
           </span>
         </div>
       </div>

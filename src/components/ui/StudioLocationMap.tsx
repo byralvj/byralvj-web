@@ -6,7 +6,7 @@ import { useSound } from '../../lib/sound';
 import { useTheme } from '../../lib/theme';
 
 /**
- * Configuración editable de ubicación del estudio byral:
+ * Configuración editable de ubicación del estudio BYRALVJ:
  * Puedes actualizar estas coordenadas y dirección cuando definas la ubicación exacta.
  */
 export const STUDIO_LOCATION_CONFIG = {
@@ -76,7 +76,7 @@ export function StudioLocationMap() {
       <div className="relative h-[260px] w-full overflow-hidden bg-[var(--bg-elevated)]">
         {showLiveEmbed ? (
           <iframe
-            title={t('Mapa de ubicación de byral en Google Maps', 'byral location on Google Maps')}
+            title={t('Mapa de ubicación de BYRALVJ en Google Maps', 'BYRALVJ location on Google Maps')}
             src={STUDIO_LOCATION_CONFIG.embedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -188,7 +188,7 @@ export function StudioLocationMap() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playCue('tap')}
-              aria-label={t('Abrir ubicación de byral en Google Maps', 'Open byral studio location in Google Maps')}
+              aria-label={t('Abrir ubicación de BYRALVJ en Google Maps', 'Open BYRALVJ studio location in Google Maps')}
               className="group/pin absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] rounded-lg p-1"
             >
               <span className="relative flex items-center justify-center w-11 h-11">
@@ -205,7 +205,7 @@ export function StudioLocationMap() {
                 </span>
               </span>
               <span className="mt-1 px-2.5 py-1 rounded-[6px] border border-[var(--border)] bg-[var(--surface)]/95 shadow-sm font-mono text-[10.5px] text-[var(--text)] whitespace-nowrap group-hover/pin:border-[var(--violet)] group-hover/pin:text-[var(--violet)] transition-colors">
-                byral Studio · Google Maps ↗
+                BYRALVJ Studio · Google Maps ↗
               </span>
             </a>
 

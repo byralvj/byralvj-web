@@ -75,15 +75,15 @@ export function ObsidianBandSurpriseModal({ open, onClose }: ObsidianBandSurpris
             <div className="relative z-20 px-5 sm:px-6 py-4 flex items-start justify-between gap-4 pointer-events-none">
               <div className="pointer-events-auto space-y-1 max-w-md">
                 <p className="font-mono text-[11px] text-[#A99DFF]">
-                  {t('En desarrollo silencioso · Prototipo 00', 'Quietly in development · Prototype 00')}
+                  {t('Investigación de hardware · Concepto 00', 'Hardware research · Concept 00')}
                 </p>
                 <h2 className="font-display font-semibold text-lg sm:text-xl text-[#F4F5F7]">
-                  {t('Manilla inteligente ultra-delgada · Negro absoluto', 'Ultra-slim smart wristband · Obsidian black')}
+                  {t('Concepto de manilla ultra-delgada · Negro absoluto', 'Ultra-slim wristband concept · Obsidian black')}
                 </h2>
                 <p className="text-xs text-[#9EA4B4] leading-relaxed hidden sm:block">
                   {t(
-                    'Se está gestando una manilla física pensada para transformar la forma en que interactúas con la tecnología de hoy, sin pantallas invasivas ni peso innecesario.',
-                    'A slim tactile wristband is quietly taking shape to transform how you handle today’s technology—free of visual noise or unnecessary bulk.'
+                    'Exploración conceptual de una manilla física dentro de la línea de investigación en hardware e IoT de BYRALVJ. No es un producto disponible ni una promesa de lanzamiento.',
+                    'A conceptual exploration of a physical wristband within BYRALVJ’s hardware and IoT research track. It is not an available product or a release promise.'
                   )}
                 </p>
               </div>
@@ -222,7 +222,7 @@ export function ObsidianBandSurpriseModal({ open, onClose }: ObsidianBandSurpris
                     </>
                   ) : (
                     <span className="font-mono text-[11px] text-[#8E95A8]">
-                      {t('Negro mate DLC · Perfil fino tipo reloj inteligente · Próxima generación', 'Matte DLC obsidian · Ultra-slim smartwatch silhouette · Next generation')}
+                      {t('Negro mate DLC · Perfil fino tipo reloj inteligente · Concepto de investigación', 'Matte DLC obsidian · Ultra-slim smartwatch silhouette · Research concept')}
                     </span>
                   )}
                 </div>

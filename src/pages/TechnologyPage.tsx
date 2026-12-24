@@ -39,10 +39,10 @@ export function TechnologyPage() {
   };
 
   const navChapters = [
-    { id: 'nexo-layer', num: '01', label: t('NEXO · Capa humana', 'NEXO · Human layer') },
-    { id: 'byle-layer', num: '02', label: t('byle · Bajo nivel', 'byle · Low-level') },
-    { id: 'byos-layer', num: '03', label: t('BYOS · Espacio 3D', 'BYOS · 3D space') },
-    { id: 'craft-layer', num: '04', label: t('Criterio y eficiencia', 'Craft & efficiency') },
+    { id: 'nexo-layer', num: '01', label: t('NEXO · Conexión', 'NEXO · Connection') },
+    { id: 'byle-layer', num: '02', label: t('BYLE · Investigación', 'BYLE · Research') },
+    { id: 'byos-layer', num: '03', label: t('BYOS · Visión futura', 'BYOS · Future vision') },
+    { id: 'craft-layer', num: '04', label: t('Criterio y evidencia', 'Craft & evidence') },
   ];
 
   const pipelineStages: Array<{
@@ -57,49 +57,49 @@ export function TechnologyPage() {
     {
       id: 'silicon',
       step: '01',
-      label: t('Silicio & Memoria (byle)', 'Silicon & Memory (byle)'),
-      domain: t('Fundamento determinista', 'Deterministic base'),
+      label: t('Fundamentos de lenguaje (BYLE)', 'Language foundations (BYLE)'),
+      domain: t('Investigación', 'Research'),
       summary: t(
-        'Regiones de vida explícitas sin recolección de basura oculta ni pausas erráticas en el procesador.',
-        'Explicit memory regions with zero hidden garbage collection or erratic CPU stalls.'
+        'Exploración de sintaxis, semántica, modelo de ejecución, compiladores y herramientas para un lenguaje de programación propio.',
+        'Exploring syntax, semantics, execution model, compilers, and tooling for an original programming language.'
       ),
-      metricLabel: t('Control estático', 'Static guarantees'),
+      metricLabel: t('En investigación', 'In research'),
       targetSection: 'byle-layer',
     },
     {
       id: 'runtime',
       step: '02',
-      label: t('Runtime ligero', 'Lightweight Runtime'),
-      domain: t('Transporte y estado', 'Transport & state'),
+      label: t('Integración y automatización', 'Integration & automation'),
+      domain: t('Servicios aplicados', 'Applied services'),
       summary: t(
-        'Estructuras compactas optimizadas para redes intermitentes, menor consumo energético y arranque inmediato.',
-        'Compact structures tuned for intermittent networks, lower battery draw, and instant startup.'
+        'Desarrollo de software, integración de sistemas, automatización de procesos y soluciones para operaciones reales.',
+        'Software development, systems integration, process automation, and solutions for real operations.'
       ),
-      metricLabel: t('Bajo impacto eléctrico', 'Low thermal budget'),
-      targetSection: 'byle-layer',
+      metricLabel: t('Línea aplicada', 'Applied track'),
+      targetSection: 'craft-layer',
     },
     {
       id: 'nexo',
       step: '03',
-      label: t('Experiencia cotidiana (NEXO)', 'Everyday Layer (NEXO)'),
-      domain: t('Escala humana', 'Human scale'),
+      label: t('Conexión (NEXO)', 'Connection (NEXO)'),
+      domain: t('Consumer + Business', 'Consumer + Business'),
       summary: t(
-        'Interfaz serena pensada para fortalecer el vínculo con el mundo físico sin métricas adictivas ni ruido.',
-        'Calm interface shaped to strengthen real-world human connection without addictive loops.'
+        'Plataforma que conecta personas, empresas, actividades, oportunidades, productos, servicios y lugares.',
+        'Platform connecting people, businesses, activities, opportunities, products, services, and places.'
       ),
-      metricLabel: t('En desarrollo activo', 'Active development'),
+      metricLabel: t('En desarrollo', 'In development'),
       targetSection: 'nexo-layer',
     },
     {
       id: 'byos',
       step: '04',
-      label: t('Espacio 3D (BYOS)', '3D Space (BYOS)'),
-      domain: t('Continuidad espacial', 'Spatial continuity'),
+      label: t('Entorno computacional (BYOS)', 'Computational environment (BYOS)'),
+      domain: t('Personas y contexto', 'People & context'),
       summary: t(
-        'Objetos funcionales en profundidad que unifican contexto y degradan suavemente según el dispositivo.',
-        'Functional objects in depth unifying context and degrading gracefully per device class.'
+        'Visión de largo plazo de un sistema operativo propio, con espacios de trabajo, componentes y objetos digitales.',
+        'Long-term vision for an operating system of our own, with workspaces, components, and digital objects.'
       ),
-      metricLabel: t('Visión futura', 'Future horizon'),
+      metricLabel: t('Visión futura', 'Future vision'),
       targetSection: 'byos-layer',
     },
   ];
@@ -118,43 +118,43 @@ export function TechnologyPage() {
     }
   > = {
     clarity: {
-      label: t('Claridad cotidiana', 'Everyday clarity'),
+      label: t('Conexión cotidiana', 'Everyday connection'),
       image: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
       alt: t('Taller artesanal local que inspira la cercanía humana dentro de NEXO', 'Local artisan workshop inspiring human connection in NEXO'),
-      caption: t('Oficios reales · Escala humana', 'Real craft · Human scale'),
-      heading: t('Jerarquía limpia sin pantallas saturadas', 'Clean hierarchy without cluttered screens'),
+      caption: t('Personas y oficios reales', 'Real people & local craft'),
+      heading: t('Una capa para que las personas conecten', 'A layer for people to connect'),
       detail: t(
-        'Cada acción en NEXO responde a un motivo práctico de la vida real, evitando menús ornamentales o flujos que secuestren el tiempo.',
-        'Every action inside NEXO serves a practical real-world need, avoiding ornamental menus or time-draining loops.'
+        'NEXO busca relacionar personas, empresas, actividades, oportunidades, productos, servicios y lugares con menos fricción y más contexto.',
+        'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places with less friction and more context.'
       ),
-      specA: t('Foco: Intención directa', 'Focus: Direct intent'),
-      specB: t('WCAG AA verificado', 'Verified WCAG AA'),
+      specA: t('Enfoque: conexión útil', 'Focus: useful connection'),
+      specB: t('En desarrollo', 'In development'),
     },
     quiet: {
-      label: t('Cero ruido', 'Zero noise'),
+      label: t('Consumer + Business', 'Consumer + Business'),
       image: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
-      alt: t('Estudio byral al atardecer frente a las montañas como símbolo de calma digital', 'byral studio facing the mountains at twilight representing digital calm'),
-      caption: t('Atención respetada · Ritmo sereno', 'Respected attention · Calm rhythm'),
-      heading: t('Arquitectura sin algoritmos de retención', 'Architecture free of retention traps'),
+      alt: t('BYRALVJ en Cochabamba al atardecer frente a las montañas', 'BYRALVJ in Cochabamba facing the mountains at twilight'),
+      caption: t('Dos entornos · Un mismo núcleo', 'Two environments · One shared core'),
+      heading: t('Identidad, relaciones, búsqueda y mensajería', 'Identity, relationships, search & messaging'),
       detail: t(
-        'Diseñamos para que el usuario resuelva lo que necesita y vuelva a su entorno físico. Cero notificaciones artificiales ni feeds infinitos.',
-        'Designed so people accomplish what matters and return to their physical world. Zero artificial urgencies or infinite feeds.'
+        'Consumer y Business comparten identidad, relaciones, búsqueda, mensajería, mapas y notificaciones, con experiencias adaptadas a cada necesidad.',
+        'Consumer and Business share identity, relationships, search, messaging, maps, and notifications, with experiences tailored to each need.'
       ),
-      specA: t('Sin venta de atención', 'Zero attention brokering'),
-      specB: t('Privacidad por diseño', 'Privacy by design'),
+      specA: t('Núcleo compartido', 'Shared core'),
+      specB: t('Privacidad y control', 'Privacy & control'),
     },
     modest: {
-      label: t('Hardware modesto', 'Modest hardware'),
+      label: t('Mapa Vivo', 'Living Map'),
       image: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
       alt: t('Manos sosteniendo dispositivo móvil oscuro frente a paisaje andino en Cochabamba', 'Hands holding dark mobile device overlooking Andean valley in Cochabamba'),
-      caption: t('Rendimiento en teléfonos reales', 'Performance on real devices'),
-      heading: t('Pensado para redes y dispositivos reales', 'Built for real-world networks and phones'),
+      caption: t('Tiempo real · Geografía · Intención', 'Real time · Geography · Intent'),
+      heading: t('El territorio como parte de la experiencia', 'Territory as part of the experience'),
       detail: t(
-        'Priorizamos pesos mínimos, almacenamiento local prudente y renderizado fluido en teléfonos de gama media y conexiones variables.',
-        'We prioritize tiny payloads, prudent local caching, and fluid rendering on everyday mid-range phones and variable networks.'
+        'El Mapa Vivo busca relacionar tiempo real, geografía e intención. Comenzará con una vertical y una geografía acotadas antes de ampliar cobertura.',
+        'The Living Map aims to connect real time, geography, and intent. It will start with one focused vertical and geography before expanding coverage.'
       ),
-      specA: t('Consumo moderado', 'Low battery footprint'),
-      specB: t('Tolerante a latencia', 'Latency resilient'),
+      specA: t('Base conceptual', 'Conceptual core'),
+      specB: t('Sin lanzamiento público', 'No public release'),
     },
   };
 
@@ -168,32 +168,32 @@ export function TechnologyPage() {
     {
       id: 'syntax',
       num: '01',
-      title: t('Sintaxis legible', 'Readable syntax'),
+      title: t('Sintaxis y semántica', 'Syntax & semantics'),
       summary: t(
-        'Expresividad directa sin jeroglíficos innecesarios, para leer módulos críticos con serenidad.',
-        'Direct expressiveness without cryptic syntax noise so critical modules remain calm to read.'
+        'Exploración de reglas y formas de expresión que resulten comprensibles y consistentes.',
+        'Exploring rules and forms of expression that are understandable and consistent.'
       ),
-      codeNote: t('Declaración explícita de propiedad y alcance', 'Explicit ownership and scope declarations'),
+      codeNote: t('Objetivos y límites del lenguaje en definición', 'Language goals and limits under definition'),
     },
     {
       id: 'arena',
       num: '02',
-      title: t('Arena determinista', 'Deterministic arena'),
+      title: t('Modelo de ejecución', 'Execution model'),
       summary: t(
-        'Regiones de vida acotadas donde la memoria se libera en bloque al cerrar la fase operativa.',
-        'Scoped lifetime regions freeing memory predictably as each operational phase concludes.'
+        'Estudio de alternativas de ejecución y gestión de recursos sin afirmar ventajas no demostradas.',
+        'Studying execution and resource-management alternatives without claiming unproven advantages.'
       ),
-      codeNote: t('Cero fragmentación imprevista en tiempo real', 'Zero unpredictable runtime fragmentation'),
+      codeNote: t('Hipótesis de diseño sujetas a verificación', 'Design hypotheses subject to verification'),
     },
     {
       id: 'execution',
       num: '03',
-      title: t('Ejecución sin GC', 'GC-free execution'),
+      title: t('Compiladores y herramientas', 'Compilers & tooling'),
       summary: t(
-        'Menor uso eléctrico, menor temperatura en silicio y latencias constantes para sistemas y motores.',
-        'Lower electrical draw, cooler silicon operation, and steady latencies for foundational engines.'
+        'Investigación sobre analizadores, traductores y utilidades que acompañen la construcción del lenguaje.',
+        'Researching analyzers, translators, and utilities supporting the language’s development.'
       ),
-      codeNote: t('Base futura para servicios y motor BYOS', 'Future foundation for services and BYOS runtime'),
+      codeNote: t('Sin compilador ni especificación pública aún', 'No public compiler or specification yet'),
     },
   ];
 
@@ -205,29 +205,29 @@ export function TechnologyPage() {
   }> = [
     {
       id: 'purpose',
-      title: t('Objetos con propósito', 'Purposeful objects'),
-      tag: t('Geometría funcional', 'Functional geometry'),
+      title: t('Objetos digitales con identidad', 'Digital objects with identity'),
+      tag: t('Propiedades y acciones', 'Properties & actions'),
       detail: t(
-        'En lugar de íconos mudos, cada objeto espacial representa una intención viva: dialogar, preservar archivo o situarse.',
-        'Instead of static icons, each spatial object carries active intent: conversing, keeping shared files, or orienting.'
+        'Cada objeto digital puede tener identidad, propiedades, permisos y acciones, y organizarse en espacios de trabajo por contexto.',
+        'Each digital object can carry identity, properties, permissions, and actions, organized into workspaces by context.'
       ),
     },
     {
       id: 'continuity',
-      title: t('Continuidad sin silos', 'Continuity beyond silos'),
+      title: t('Espacios de trabajo y componentes', 'Workspaces & components'),
       tag: t('Contexto compartido', 'Shared context'),
       detail: t(
-        'Rompe el aislamiento de decenas de pestañas superpuestas agrupando herramientas afines en planos legibles.',
-        'Breaks the fragmentation of dozens of overlapping tabs by organizing related tools across legible planes.'
+        'BYOS explora componentes combinables y continuidad entre tareas, sin fragmentar la experiencia en aplicaciones aisladas.',
+        'BYOS explores combinable components and continuity across tasks, without fragmenting experience into isolated apps.'
       ),
     },
     {
       id: 'degradation',
-      title: t('Degradación ligera', 'Graceful degradation'),
-      tag: t('Universalidad real', 'True accessibility'),
+      title: t('2D, 2.5D y 3D cuando son útiles', '2D, 2.5D & 3D when useful'),
+      tag: t('Físico-digital', 'Physical-digital'),
       detail: t(
-        'Escala desde escenas WebGL/Three.js completas hasta perspectiva CSS liviana o vista accesible de teclado.',
-        'Scales smoothly from full Three.js spatial scenes down to lightweight CSS depth or keyboard-first views.'
+        'Explora representaciones espaciales cuando aportan claridad, además de la conexión entre objetos físicos y digitales.',
+        'Explores spatial representations when they add clarity, plus connections between physical and digital objects.'
       ),
     },
   ];
@@ -267,7 +267,7 @@ export function TechnologyPage() {
           <div className="space-y-3.5">
             <p className="font-mono text-xs text-[var(--violet)]">
               <ScrambleText
-                text={t('Arquitectura tecnológica · byral', 'Technology architecture · byral')}
+                text={t('Arquitectura tecnológica · BYRALVJ', 'Technology architecture · BYRALVJ')}
                 mode="scramble"
                 trigger="mount"
                 duration={440}
@@ -276,8 +276,8 @@ export function TechnologyPage() {
             <h1 className="font-display font-semibold text-3xl sm:text-5xl lg:text-[52px] leading-[1.04] tracking-[-0.035em] text-balance">
               <ScrambleText
                 text={t(
-                  'De la vida cotidiana al silicio y al espacio.',
-                  'From everyday human life down to silicon and space.'
+                  'De las soluciones aplicadas a la tecnología propia.',
+                  'From applied solutions to technology of our own.'
                 )}
                 mode="typewriter"
                 trigger="mount"
@@ -288,8 +288,8 @@ export function TechnologyPage() {
             </h1>
             <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-[54ch]">
               {t(
-                'En byral conectamos tres niveles reales de ingeniería sin capas superfluas: software humano (NEXO), fundamentos deterministas de memoria (byle) e interacción espacial funcional (BYOS).',
-                'At byral we connect three concrete engineering layers without bloat: everyday human software (NEXO), deterministic memory foundations (byle), and functional spatial interaction (BYOS).'
+                'En BYRALVJ combinamos servicios de software, automatización y sistemas con investigación y productos propios: NEXO (en desarrollo), BYLE (en investigación) y BYOS (visión futura).',
+                'At BYRALVJ we combine software, automation, and systems services with research and our own products: NEXO (in development), BYLE (in research), and BYOS (future vision).'
               )}
             </p>
           </div>
@@ -298,8 +298,8 @@ export function TechnologyPage() {
           <div className="grid grid-cols-3 gap-2.5 pt-1">
             {[
               { id: 'nexo-layer', num: '01', name: 'NEXO', sub: t('Producto', 'Product') },
-              { id: 'byle-layer', num: '02', name: 'byle', sub: t('Sistemas', 'Systems') },
-              { id: 'byos-layer', num: '03', name: 'BYOS', sub: t('Espacial', 'Spatial') },
+              { id: 'byle-layer', num: '02', name: 'BYLE', sub: t('Investigación', 'Research') },
+              { id: 'byos-layer', num: '03', name: 'BYOS', sub: t('Visión futura', 'Future vision') },
             ].map((item) => (
               <button
                 key={item.id}
@@ -341,7 +341,7 @@ export function TechnologyPage() {
               {t('Canal continuo de ingeniería', 'Continuous engineering pipeline')}
             </p>
             <h2 className="font-display font-semibold text-xl sm:text-2xl text-[var(--text)]">
-              {t('De la memoria explícita hasta la interacción espacial', 'From explicit memory up to spatial interaction')}
+              {t('De los servicios aplicados a la investigación y la visión', 'From applied services to research and vision')}
             </h2>
           </div>
           <span className="font-mono text-[11px] text-[var(--text-muted)]">
@@ -499,7 +499,7 @@ export function TechnologyPage() {
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-[var(--violet)] tabular-nums">01</span>
                 <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-                  {t('NEXO — Software para la vida cotidiana', 'NEXO — Software for everyday life')}
+                  {t('NEXO — Plataforma de conexión', 'NEXO — Connection platform')}
                 </h2>
               </div>
               <StatusBadge status="development" compact />
@@ -507,8 +507,8 @@ export function TechnologyPage() {
 
             <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[64ch]">
               {t(
-                'NEXO es la iniciativa principal que estamos construyendo activamente en byral. Trabajamos su arquitectura desde tres prioridades técnicas reales que puedes explorar a continuación.',
-                'NEXO is our primary initiative in active construction at byral. We engineer its core around three concrete priorities you can explore below.'
+                'NEXO es la iniciativa principal de BYRALVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares mediante dos entornos —Consumer y Business— y el Mapa Vivo.',
+                'NEXO is BYRALVJ’s flagship initiative, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places through two environments —Consumer and Business— and the Living Map.'
               )}
             </p>
 
@@ -603,7 +603,7 @@ export function TechnologyPage() {
             </div>
           </motion.section>
 
-          {/* 02 byle Low-Level Pipeline + Silicon Visual */}
+          {/* 02 BYLE Language Research + Systems Visual */}
           <motion.section
             id="byle-layer"
             initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -616,7 +616,7 @@ export function TechnologyPage() {
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-[var(--violet)] tabular-nums">02</span>
                 <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-                  {t('byle — Lenguaje de sistemas y bajo nivel', 'byle — Low-level systems language')}
+                  {t('BYLE — Investigación de lenguaje propio', 'BYLE — Original language research')}
                 </h2>
               </div>
               <StatusBadge status="research" compact />
@@ -624,8 +624,8 @@ export function TechnologyPage() {
 
             <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[64ch]">
               {t(
-                'Cada capa superflua de abstracción desperdicia procesador, memoria y energía eléctrica. byle estudia cómo dar control explícito sobre regiones de memoria y concurrencia manteniendo una sintaxis legible.',
-                'Every unnecessary abstraction layer wastes CPU cycles, RAM, and electrical energy. byle studies explicit control over memory regions and concurrency while preserving readable syntax.'
+                'BYLE es una iniciativa de investigación y construcción para explorar sintaxis, semántica, modelo de ejecución, compiladores y herramientas. No se anuncian ventajas de rendimiento, seguridad o eficiencia sin pruebas comparables y reproducibles; aún no existe un compilador público.',
+                'BYLE is a research and build initiative exploring syntax, semantics, execution model, compilers, and tooling. No performance, safety, or efficiency advantages are claimed without comparable, reproducible benchmarks; there is no public compiler yet.'
               )}
             </p>
 
@@ -664,7 +664,7 @@ export function TechnologyPage() {
               <div className="md:col-span-5 relative overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)] min-h-[220px] group">
                 <img
                   src="/src/assets/images/journal_byle_cover_1795730338262.jpg"
-                  alt={t('Arquitectura metálica y retícula de silicio representando byle', 'Anodized structural blocks and silicon grid representing byle')}
+                  alt={t('Arquitectura metálica y retícula de silicio representando BYLE', 'Anodized structural blocks and silicon grid representing BYLE')}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />
@@ -682,7 +682,7 @@ export function TechnologyPage() {
 
             <div>
               <Link to="/projects/byle" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)] hover:text-[var(--violet)] transition-colors">
-                <span>{t('Explorar investigación byle', 'Explore byle research')}</span>
+                <span>{t('Explorar investigación BYLE', 'Explore BYLE research')}</span>
                 <ArrowRight className="w-4 h-4 text-[var(--violet)]" aria-hidden="true" />
               </Link>
             </div>
@@ -701,7 +701,7 @@ export function TechnologyPage() {
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-[var(--violet)] tabular-nums">03</span>
                 <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-                  {t('BYOS — Computación espacial sin silos', 'BYOS — Spatial computing beyond silos')}
+                  {t('BYOS — Visión de entorno computacional', 'BYOS — Computational environment vision')}
                 </h2>
               </div>
               <StatusBadge status="future" compact />
@@ -709,8 +709,8 @@ export function TechnologyPage() {
 
             <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[64ch]">
               {t(
-                'El escritorio clásico fragmenta la atención humana en decenas de ventanas aisladas. BYOS explora un horizonte conceptual donde cada intención vive como un objeto tridimensional funcional.',
-                'Classic desktops split human attention across dozens of isolated app windows. BYOS explores a conceptual horizon where intent lives as a functional 3D object.'
+                'BYOS es la visión de largo plazo de un sistema operativo o entorno computacional propio, organizado alrededor de las personas y su contexto. No es un producto disponible: avanzará mediante investigación y prototipos verificables.',
+                'BYOS is the long-term vision for an operating system or computational environment of our own, organized around people and their context. It is not an available product: it will advance through research and verifiable prototypes.'
               )}
             </p>
 
@@ -774,7 +774,7 @@ export function TechnologyPage() {
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-[var(--violet)] tabular-nums">04</span>
                 <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-                  {t('Principios de ingeniería en producción', 'Production engineering criteria')}
+                  {t('Criterios de ingeniería aplicada', 'Applied engineering criteria')}
                 </h2>
               </div>
 
@@ -785,8 +785,8 @@ export function TechnologyPage() {
                     icon: Zap,
                     title: t('Ética ecológica', 'Ecological ethics'),
                     detail: t(
-                      'Software ligero consume menos batería, alarga la vida útil de los equipos y evita gasto energético innecesario en la nube.',
-                      'Lightweight software extends current hardware lifespan, saves battery, and avoids wasted cloud energy.'
+                      'Procuramos que el software aproveche mejor el hardware disponible y reduzca consumo innecesario, sin sacrificar claridad ni accesibilidad.',
+                      'We aim for software that makes better use of available hardware and reduces unnecessary consumption, without sacrificing clarity or accessibility.'
                     ),
                   },
                   {

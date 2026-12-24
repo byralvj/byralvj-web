@@ -38,44 +38,44 @@ export function NexoPage() {
   > = {
     everyday: {
       index: '01',
-      label: t('Claridad cotidiana', 'Everyday clarity'),
+      label: t('Una capa para conectar', 'A layer to connect'),
       heading: t(
-        'Software diseñado para acompañar la vida real sin exigir atención constante.',
-        'Software designed to serve daily life without demanding constant attention.'
+        'Un espacio digital donde personas, empresas, actividades y oportunidades se encuentran con menos fricción.',
+        'A digital space where people, businesses, activities, and opportunities meet with less friction.'
       ),
       detail: t(
-        'Organizamos cada flujo alrededor de tareas concretas entre personas, oficios y comunidades. Cuando terminas lo que viniste a resolver, NEXO se aparta.',
-        'We shape every flow around concrete interactions between people, local craft, and neighborhoods. Once you finish what matters, NEXO steps out of the way.'
+        'NEXO busca conectar personas, empresas, actividades, oportunidades, productos, servicios y lugares, manteniendo la tecnología como medio y no como fin.',
+        'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places, keeping technology as a means rather than an end.'
       ),
-      note: t('Ritmo continuo · Sin sobrecarga cognitiva', 'Steady rhythm · Zero cognitive overload'),
+      note: t('Una capa para que los humanos conecten, no desconecten', 'A layer for humans to connect, not disconnect'),
       pathD: 'M 8 60 Q 105 18 205 60 T 402 60',
     },
     quiet: {
       index: '02',
-      label: t('Cero ruido algorítmico', 'Zero algorithmic noise'),
+      label: t('Dos entornos, un mismo núcleo', 'Two environments, one core'),
       heading: t(
-        'Sin subasta de atención, sin feeds manipuladores y sin notificaciones artificiales.',
-        'No attention brokering, no manipulative feeds, and no manufactured urgency.'
+        'Consumer y Business comparten identidad, relaciones, búsqueda y confianza.',
+        'Consumer and Business share identity, relationships, search, and trust.'
       ),
       detail: t(
-        'La arquitectura de NEXO parte de una regla ética estricta: la dignidad humana está por encima de los minutos de permanencia en pantalla.',
-        'NEXO starts from a strict architectural rule: human dignity always outranks minutes spent staring at a screen.'
+        'Ambos entornos parten de un núcleo común: identidad, relaciones, búsqueda, mensajería, mapas y notificaciones, con experiencias diferenciadas según quién las usa.',
+        'Both environments build on a shared core: identity, relationships, search, messaging, maps, and notifications, with distinct experiences for each audience.'
       ),
-      note: t('Privacidad por defecto · Cero anuncios', 'Privacy by default · Zero ad inventory'),
+      note: t('Diseño honesto · Privacidad y control del usuario', 'Honest design · Privacy and user control'),
       pathD: 'M 8 60 Q 135 42 205 60 T 402 60',
     },
     grounded: {
       index: '03',
-      label: t('Escala real en Cochabamba', 'Grounded in Cochabamba'),
+      label: t('Mapa Vivo', 'Living Map'),
       heading: t(
-        'Pruebas silenciosas en condiciones reales antes de mostrar interfaces al público.',
-        'Quiet real-world testing before opening any screens publicly.'
+        'Tiempo real, geografía e intención: una base para conectar lo digital con el territorio.',
+        'Real time, geography, and intent: a foundation connecting digital life with the physical world.'
       ),
       detail: t(
-        'Preferimos validar cada cimiento con teléfonos cotidianos, redes variables y personas reales en nuestro entorno antes de anunciar pantallas cerradas.',
-        'We prefer validating core foundations on everyday phones, variable networks, and real people around us prior to unveiling final screens.'
+        'El Mapa Vivo es el concepto central de NEXO. Comenzará con una vertical y una geografía acotadas, validadas con usuarios reales, antes de ampliar cobertura. Aún no hay lanzamiento público.',
+        'The Living Map is NEXO’s core concept. It will start with one focused vertical and geography, validated with real users, before expanding coverage. There is no public release yet.'
       ),
-      note: t('Etapa actual · Núcleo en desarrollo interno', 'Current stage · Internal core build'),
+      note: t('Etapa actual · En desarrollo', 'Current stage · In development'),
       pathD: 'M 8 60 Q 56 20 105 60 T 205 60 T 305 60 T 402 60',
     },
   };
@@ -86,19 +86,19 @@ export function NexoPage() {
     {
       id: 'human',
       icon: <Compass className="w-4 h-4 text-[var(--violet)]" strokeWidth={1.5} />,
-      title: t('Propósito antes que exposición', 'Purpose before premature exposure'),
+      title: t('Conexión con propósito', 'Connection with purpose'),
       desc: t(
-        'NEXO se construye desde Cochabamba con foco en las personas y el mundo real, sin recurrir a patrones de extracción de atención.',
-        'NEXO is being built from Cochabamba with focus on people and everyday life, avoiding attention-extraction patterns.'
+        'NEXO se construye desde Cochabamba con foco en personas, empresas y territorio, sin convertir la atención en moneda de cambio.',
+        'NEXO is being built from Cochabamba with focus on people, businesses, and territory, without turning attention into currency.'
       ),
     },
     {
       id: 'craft',
       icon: <Layers className="w-4 h-4 text-[var(--violet)]" strokeWidth={1.5} />,
-      title: t('Construcción reservada', 'Focused, quiet build'),
+      title: t('Consumer + Business', 'Consumer + Business'),
       desc: t(
-        'Evitamos publicar interfaces ficticias o adelantar módulos inconclusos. Preferimos presentar el sistema real cuando alcance su madurez.',
-        'We avoid publishing fake UI screens or previewing incomplete modules. We prefer presenting the real system once it reaches maturity.'
+        'Dos entornos diferenciados sobre una misma base: identidad, relaciones, búsqueda, mensajería, mapas y notificaciones.',
+        'Two distinct environments on one shared foundation: identity, relationships, search, messaging, maps, and notifications.'
       ),
     },
     {
@@ -106,8 +106,8 @@ export function NexoPage() {
       icon: <ShieldCheck className="w-4 h-4 text-[var(--violet)]" strokeWidth={1.5} />,
       title: t('Transparencia de etapa', 'Stage transparency'),
       desc: t(
-        'Actualmente no hay lanzamiento público ni métricas externas. Compartiremos el detalle de NEXO cuando esté listo para mostrarse completo.',
-        'There is no public release or external metric yet. We will share NEXO’s full details and scope when it is ready to be presented.'
+        'NEXO está en desarrollo. No hay lanzamiento público ni funciones disponibles; comunicaremos cada avance cuando pueda demostrarse.',
+        'NEXO is in development. There is no public release or available feature set; we will share each advance once it can be demonstrated.'
       ),
     },
   ];
@@ -122,15 +122,15 @@ export function NexoPage() {
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-[var(--violet)]">
-              <ScrambleText text="NEXO · nexo.byral.io" mode="scramble" trigger="mount" duration={360} />
+              <ScrambleText text="NEXO · nexo.byralvj.com" mode="scramble" trigger="mount" duration={360} />
             </span>
             <StatusBadge status="development" />
           </div>
           <h1 className="font-display font-semibold text-3xl sm:text-5xl leading-[1.06] text-balance">
             <ScrambleText
               text={t(
-                'Un proyecto en construcción, pensado para el mundo real.',
-                'A project in active development, shaped for real-world life.'
+                'Una capa para que los humanos conecten, no desconecten.',
+                'A layer for humans to connect, not disconnect.'
               )}
               mode="typewriter"
               trigger="mount"
@@ -143,8 +143,8 @@ export function NexoPage() {
         <div className="lg:col-span-4 space-y-4">
           <p className="text-sm text-[var(--text-body)] leading-relaxed">
             {t(
-              'NEXO es la iniciativa principal de byral actualmente en marcha. Su arquitectura, alcance y vistas se mostrarán públicamente cuando esté listo.',
-              'NEXO is byral’s primary initiative currently underway. Its architecture, scope, and views will be shared publicly once ready.'
+              'NEXO es la plataforma principal de BYRALVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares a través de los entornos Consumer y Business.',
+              'NEXO is BYRALVJ’s flagship platform, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places across its Consumer and Business environments.'
             )}
           </p>
           <Button variant="primary" size="md" to="/contact?topic=nexo">
@@ -163,10 +163,10 @@ export function NexoPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <p className="font-mono text-xs text-[var(--violet)]">
-                {t('Arquitectura reservada · Criterios activos', 'Reserved architecture · Active criteria')}
+                {t('En desarrollo · Concepto y arquitectura', 'In development · Concept & architecture')}
               </p>
               <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-                {t('Lo presentaremos cuando esté listo.', 'We will unveil it when it is ready.')}
+                {t('Conectar personas, empresas y territorio.', 'Connecting people, businesses, and territory.')}
               </h2>
             </div>
 
@@ -270,8 +270,8 @@ export function NexoPage() {
         project={nexo}
         essayRoute="/journal/nexo-por-que-aun-no-mostramos-pantallas"
         essayTitle={t(
-          'NEXO: por qué aún no mostramos pantallas ni detalles anticipados',
-          'NEXO: why we do not preview screens prematurely'
+          'NEXO: qué es y qué todavía no es',
+          'NEXO: what it is and what it is not yet'
         )}
       />
     </div>

@@ -47,7 +47,7 @@ function AppShell() {
   // Subtle console greeting (M31)
   useEffect(() => {
     console.info(
-      '%cbyral%c — Más allá de la tecnología. Hacia lo posible.\nConstruimos desde Cochabamba, Bolivia. Explora /careers o /ecosystem.',
+      '%cBYRALVJ%c — Build Your Reality. Advance Life.\nNacida en Bolivia. Construida para el mundo. Desde Cochabamba, explora /ecosystem o /about.',
       'font-weight:700;color:#8C7CFF;font-size:14px;',
       'color:#979EAA;font-size:12px;'
     );
@@ -56,57 +56,57 @@ function AppShell() {
   // Per-route SEO metadata + aria-live focus management (M04, M07, M08)
   useEffect(() => {
     const descBase = t(
-      'byral desarrolla tecnología centrada en las personas, la humanidad y el planeta desde Cochabamba, Bolivia.',
-      'byral builds technology centered on people, humanity, and the planet from Cochabamba, Bolivia.'
+      'BYRALVJ es una empresa tecnológica nacida en Bolivia con visión global. Desarrollamos tecnología para construir nuevas posibilidades, resolver problemas y hacer avanzar la vida.',
+      'BYRALVJ is a technology company born in Bolivia with a global vision. We build technology to create new possibilities, solve real problems, and advance life.'
     );
 
-    let title = 'byral';
+    let title = 'BYRALVJ';
     if (pathname === '/') {
-      title = t('byral — Más allá de la tecnología. Hacia lo posible.', 'byral — Beyond technology. Towards possibility.');
+      title = t('BYRALVJ — Build Your Reality. Advance Life.', 'BYRALVJ — Build Your Reality. Advance Life.');
       setDocumentMeta(title, descBase);
     } else if (pathname === '/about') {
-      title = `byral — ${t('Nosotros', 'About')}`;
+      title = `BYRALVJ — ${t('Nosotros', 'About')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/ecosystem') {
-      title = `byral — ${t('Ecosistema', 'Ecosystem')}`;
-      setDocumentMeta(title, t('NEXO, byle y BYOS: arquitectura de iniciativas de byral.', 'NEXO, byle, and BYOS: the byral ecosystem architecture.'));
+      title = `BYRALVJ — ${t('Ecosistema', 'Ecosystem')}`;
+      setDocumentMeta(title, t('NEXO, BYLE y BYOS: el ecosistema de iniciativas de BYRALVJ.', 'NEXO, BYLE, and BYOS: the BYRALVJ ecosystem of initiatives.'));
     } else if (pathname === '/products/nexo') {
-      title = 'NEXO — byral';
-      setDocumentMeta(title, t('Iniciativa de byral en desarrollo activo. Se presentará cuando esté lista.', 'byral initiative in active development. Full details will be shared when ready.'));
+      title = 'NEXO — BYRALVJ';
+      setDocumentMeta(title, t('NEXO, plataforma de conexión entre personas y empresas, en desarrollo.', 'NEXO, a connection platform for people and businesses, in development.'));
     } else if (pathname === '/projects/byle') {
-      title = 'byle — byral';
-      setDocumentMeta(title, t('Investigación hacia un lenguaje de programación de bajo nivel.', 'Research toward a low-level programming language.'));
+      title = 'BYLE — BYRALVJ';
+      setDocumentMeta(title, t('BYLE: iniciativa de investigación hacia un lenguaje de programación propio.', 'BYLE: research initiative toward an original programming language.'));
     } else if (pathname === '/vision/byos') {
-      title = 'BYOS — byral';
-      setDocumentMeta(title, t('Visión futura de sistema operativo con objetos espaciales funcionales.', 'Future vision for an operating system built around functional 3D objects.'));
+      title = 'BYOS — BYRALVJ';
+      setDocumentMeta(title, t('BYOS: visión futura de un sistema operativo y entorno digital centrado en las personas.', 'BYOS: future vision for an operating system and digital environment centered on people.'));
     } else if (pathname === '/technology') {
-      title = `byral — ${t('Tecnología', 'Technology')}`;
+      title = `BYRALVJ — ${t('Tecnología', 'Technology')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/journal') {
-      title = 'Journal — byral';
-      setDocumentMeta(title, t('Ensayos sobre diseño, sistemas y criterio tecnológico.', 'Essays on design, systems, and technology craft.'));
+      title = 'Journal — BYRALVJ';
+      setDocumentMeta(title, t('Ensayos sobre tecnología, ingeniería y criterio propio.', 'Essays on technology, engineering, and independent judgment.'));
     } else if (pathname.startsWith('/journal/')) {
       const slug = pathname.replace('/journal/', '');
       const found = JOURNAL_ARTICLES.find((a) => a.slug === slug);
-      title = found ? `${found.title[locale]} — byral` : 'Journal — byral';
+      title = found ? `${found.title[locale]} — BYRALVJ` : 'Journal — BYRALVJ';
       setDocumentMeta(title, found ? found.excerpt[locale] : descBase);
     } else if (pathname === '/careers') {
-      title = `byral — ${t('Carreras', 'Careers')}`;
+      title = `BYRALVJ — ${t('Carreras', 'Careers')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/contact') {
-      title = `byral — ${t('Contacto', 'Contact')}`;
+      title = `BYRALVJ — ${t('Contacto', 'Contact')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/design') {
-      title = `byral — ${t('Sistema de diseño', 'Design System')}`;
+      title = `BYRALVJ — ${t('Sistema de diseño', 'Design System')}`;
       setDocumentMeta(title, descBase, true);
     } else if (pathname === '/privacy') {
-      title = `byral — ${t('Privacidad', 'Privacy')}`;
+      title = `BYRALVJ — ${t('Privacidad', 'Privacy')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/terms') {
-      title = `byral — ${t('Términos', 'Terms')}`;
+      title = `BYRALVJ — ${t('Términos', 'Terms')}`;
       setDocumentMeta(title, descBase);
     } else {
-      title = '404 — byral';
+      title = '404 — BYRALVJ';
       setDocumentMeta(title, descBase);
     }
 
@@ -126,7 +126,7 @@ function AppShell() {
     const onVisibility = () => {
       if (document.hidden) {
         savedTitleRef.current = document.title;
-        document.title = t('byral — La nave sigue en órbita', 'byral — Still in orbit');
+        document.title = t('BYRALVJ — La nave sigue en órbita', 'BYRALVJ — Still in orbit');
       } else if (savedTitleRef.current) {
         document.title = savedTitleRef.current;
       }
@@ -174,7 +174,7 @@ function AppShell() {
             setShipFlyby(true);
             window.setTimeout(() => setShipFlyby(false), 1800);
           }
-          showToast('byle · research track', t('Explorando fundamentos de bajo nivel.', 'Exploring low-level foundations.'));
+          showToast('BYLE · research track', t('Explorando sintaxis, semántica y ejecución.', 'Exploring syntax, semantics, and execution.'));
           return;
         }
       }

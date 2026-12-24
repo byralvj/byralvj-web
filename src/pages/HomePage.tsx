@@ -102,8 +102,8 @@ function PhilosophyRow({
   );
 }
 
-function BrandEntityGlyph({ id }: { id: 'byral' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial' }) {
-  if (id === 'byral') {
+function BrandEntityGlyph({ id }: { id: 'BYRALVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial' }) {
+  if (id === 'BYRALVJ') {
     return <ByralMark size={18} />;
   }
   if (id === 'nexo') {
@@ -156,18 +156,18 @@ function EcosystemBrandMarquee({
   const [paused, setPaused] = useState(false);
 
   const entities: {
-    id: 'byral' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial';
+    id: 'BYRALVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial';
     name: string;
     role: string;
     route: string;
     projectId?: ProductModalId;
   }[] = [
-    { id: 'byral', name: 'byral', role: t('Casa matriz · Cochabamba', 'Studio · Cochabamba'), route: '/about' },
-    { id: 'nexo', name: 'NEXO', role: 'nexo.byral.io', route: '/products/nexo', projectId: 'nexo' },
-    { id: 'byle', name: 'byle', role: 'byle-lang.org', route: '/projects/byle', projectId: 'byle' },
-    { id: 'byos', name: 'BYOS', role: 'byos.byral.io', route: '/vision/byos', projectId: 'byos' },
-    { id: 'research', name: 'byral Research', role: t('Sistemas y memoria', 'Systems & memory'), route: '/technology', projectId: 'byle' },
-    { id: 'spatial', name: 'byral Spatial', role: t('Objetos 3D funcionales', 'Functional 3D objects'), route: '/ecosystem', projectId: 'byos' },
+    { id: 'BYRALVJ', name: 'BYRALVJ', role: t('Marca matriz · Cochabamba', 'Parent brand · Cochabamba'), route: '/about' },
+    { id: 'nexo', name: 'NEXO', role: 'nexo.byralvj.com', route: '/products/nexo', projectId: 'nexo' },
+    { id: 'byle', name: 'BYLE', role: 'byle-lang.org', route: '/projects/byle', projectId: 'byle' },
+    { id: 'byos', name: 'BYOS', role: 'byos.byralvj.com', route: '/vision/byos', projectId: 'byos' },
+    { id: 'research', name: 'BYRALVJ Research', role: t('Lenguajes y sistemas', 'Languages & systems'), route: '/technology', projectId: 'byle' },
+    { id: 'spatial', name: 'BYRALVJ Spatial', role: t('Objetos digitales y contexto', 'Digital objects & context'), route: '/ecosystem', projectId: 'byos' },
   ];
 
   const renderTrack = (copyPrefix: string) => (
@@ -201,7 +201,7 @@ function EcosystemBrandMarquee({
 
   return (
     <div
-      aria-label={t('Empresas e iniciativas del ecosistema byral', 'Companies and initiatives in the byral ecosystem')}
+      aria-label={t('Empresas e iniciativas del ecosistema BYRALVJ', 'Companies and initiatives in the BYRALVJ ecosystem')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative overflow-hidden bg-[var(--bg-elevated)]/78 byral-glass-nav py-2.5 sm:py-3.5 select-none"
@@ -248,7 +248,7 @@ export function HomePage() {
       tagEs: '01 · Interfaces humanas en uso real',
       tagEn: '01 · Human interfaces in real-world use',
       altEs: 'Dispositivo móvil en entorno natural mostrando claridad cotidiana',
-      altEn: 'Mobile device held outdoors highlighting calm everyday clarity',
+      altEn: 'Mobile device held outdoors showing clear everyday use',
     },
     '02': {
       src: '/src/assets/images/about_craft_workspace_1796571563897.jpg',
@@ -259,10 +259,10 @@ export function HomePage() {
     },
     '03': {
       src: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
-      tagEs: '03 · Silicio, memoria y código byle',
-      tagEn: '03 · Silicon, memory & byle research',
-      altEs: 'Retícula estructural anodizada representando compilación y memoria explícita',
-      altEn: 'Anodized structural metal blocks representing compilation and explicit memory',
+      tagEs: '03 · Investigación en lenguajes y sistemas',
+      tagEn: '03 · Language & systems research',
+      altEs: 'Retícula estructural anodizada representando la investigación de BYLE',
+      altEn: 'Anodized structural metal blocks representing BYLE language research',
     },
     '04': {
       src: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
@@ -449,7 +449,7 @@ export function HomePage() {
                     className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-110"
                   />
                   <span className="text-[var(--violet)] font-medium transition-colors group-hover/origin:text-[var(--text)]">
-                    byral
+                    BYRALVJ
                   </span>
                   <span className="text-[var(--border-strong)]" aria-hidden="true">/</span>
                   <ScrambleText
@@ -472,7 +472,7 @@ export function HomePage() {
                     playCue('tap');
                     setCoordsAlt((prev) => !prev);
                   }}
-                  aria-label={t('Alternar coordenadas y altitud de estudio', 'Toggle studio coordinates and elevation')}
+                  aria-label={t('Alternar coordenadas y altitud de Cochabamba', 'Toggle Cochabamba coordinates and elevation')}
                   className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <ScrambleText
@@ -489,7 +489,7 @@ export function HomePage() {
               <InteractiveHeroHeadline
                 align="left"
                 size="column"
-                text={t('Más allá de la tecnología. Hacia lo posible.', 'Beyond technology. Towards possibility.')}
+                text={t('Construir tu realidad. Hacer avanzar la vida.', 'Build Your Reality. Advance Life.')}
               />
             </motion.div>
 
@@ -513,7 +513,7 @@ export function HomePage() {
                 to="/about"
                 className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5.5 sm:!text-[13px]"
               >
-                <span>{t('Conocer byral', 'About byral')}</span>
+                <span>{t('Conocer BYRALVJ', 'About BYRALVJ')}</span>
                 <ArrowUpRight
                   className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
@@ -539,13 +539,13 @@ export function HomePage() {
             <div className="hidden sm:block order-4 lg:col-span-6 lg:col-start-1 lg:row-start-3 pt-1 lg:pt-0">
               <KineticLeadText
                 text={t(
-                  'Desarrollamos software y sistemas propios centrados en las personas, la humanidad, los seres vivos y el planeta — con claridad visual y honestidad técnica.',
-                  'We craft software and foundational systems centered on people, humanity, living beings, and our shared planet — with visual clarity and technical honesty.'
+                  'Investigamos, diseñamos y construimos productos, plataformas y soluciones tecnológicas propias para ampliar capacidades y contribuir al avance de la vida.',
+                  'We research, design, and build our own products, platforms, and technology solutions to expand human capability and contribute to the advancement of life.'
                 )}
                 accentWords={
                   locale === 'es'
-                    ? ['personas', 'humanidad', 'planeta', 'claridad', 'honestidad']
-                    : ['people', 'humanity', 'planet', 'clarity', 'honesty']
+                    ? ['productos', 'plataformas', 'capacidades', 'vida']
+                    : ['products', 'platforms', 'capability', 'life']
                 }
                 className="text-[14px] sm:text-[16.5px] text-[var(--text-body)] leading-relaxed max-w-[49ch]"
               />
@@ -637,7 +637,7 @@ export function HomePage() {
 
       {/* Carrusel de empresas e iniciativas: oculto hasta hacer scroll y contenido al ancho del sitio */}
       <motion.section
-        aria-label={t('Empresas e iniciativas del ecosistema byral', 'Companies and initiatives in the byral ecosystem')}
+        aria-label={t('Empresas e iniciativas del ecosistema BYRALVJ', 'Companies and initiatives in the BYRALVJ ecosystem')}
         initial={prefersReduced ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
@@ -651,7 +651,7 @@ export function HomePage() {
               <span>{t('Empresas e iniciativas del ecosistema', 'Ecosystem companies & initiatives')}</span>
             </span>
             <span className="hidden sm:inline tabular-nums">
-              NEXO · byle · BYOS · Research · Spatial
+              NEXO · BYLE · BYOS · Research · Spatial
             </span>
           </div>
           <div className="rounded-[14px] overflow-hidden border border-[var(--border)]/85">
@@ -667,12 +667,12 @@ export function HomePage() {
       <ScrollManifesto
         kicker={t('Manifiesto · Criterio', 'Manifesto · Craft')}
         text={t(
-          'Construimos software y sistemas propios centrados en las personas, la humanidad, los seres vivos y el planeta.',
-          'We build software and foundational systems centered on people, humanity, living beings, and our shared planet.'
+          'Construimos tecnología para construir nuevas posibilidades y hacer avanzar la vida.',
+          'We build technology to create new possibilities and advance life.'
         )}
         subtext={t(
-          'Sin métricas inventadas ni ruido algorítmico. Desde Cochabamba, Bolivia, diseñamos herramientas digitales con honestidad técnica sobre su etapa real.',
-          'No fabricated metrics, no algorithmic noise. From Cochabamba, Bolivia, we craft digital tools with technical honesty about their true stage.'
+          'Nacida en Bolivia. Construida para el mundo. Comunicamos con honestidad la etapa real de cada iniciativa: NEXO en desarrollo, BYLE en investigación y BYOS como visión futura.',
+          'Born in Bolivia. Built for the World. We communicate the real stage of each initiative honestly: NEXO in development, BYLE in research, and BYOS as a future vision.'
         )}
       />
 
@@ -715,7 +715,7 @@ export function HomePage() {
                 <p className="text-sm text-[var(--text-2)] leading-relaxed">
                   {t(
                     'Principios que guían cómo decidimos qué construir, qué mantener en reserva y qué merece perdurar.',
-                    'Principles that guide how we choose what to build, what to keep quiet, and what deserves to endure.'
+                    'Principles that guide how we choose what to build, what to keep in reserve, and what deserves to endure.'
                   )}
                 </p>
 
@@ -728,7 +728,7 @@ export function HomePage() {
                   to="/about"
                   className="group inline-flex items-center gap-1.5 font-mono text-xs text-[var(--violet)] hover:text-[var(--text)] transition-colors whitespace-nowrap"
                 >
-                  <span>{t('Leer sobre byral', 'Read about byral')}</span>
+                  <span>{t('Leer sobre BYRALVJ', 'Read about BYRALVJ')}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -769,7 +769,7 @@ export function HomePage() {
               <StaggerItem y={16} duration={0.5}>
                 <h2 data-cursor="headline" className="font-display font-semibold text-2xl sm:text-3xl text-balance">
                   <ScrambleText
-                    text={t('De la memoria de sistema al trazo final en pantalla.', 'From system memory to the final pixel on screen.')}
+                    text={t('De las soluciones aplicadas a la tecnología propia.', 'From applied solutions to technology of our own.')}
                     mode="typewriter"
                     trigger="inView"
                     delay={80}
@@ -781,8 +781,8 @@ export function HomePage() {
               <StaggerItem y={14} duration={0.48}>
                 <p className="text-sm text-[var(--text-2)] leading-relaxed">
                   {t(
-                    'Exploramos cada capa tecnológica con el mismo cuidado: interfaces serenas, plataformas conectadas y fundamentos de bajo nivel.',
-                    'We approach every layer with the same discipline: calm interfaces, connected platforms, and low-level foundations.'
+                    'Combinamos servicios de software, automatización y sistemas con investigación y productos propios. No todas las líneas están comercializadas: cada una se comunica según su etapa real.',
+                    'We combine software, automation, and systems services with research and our own products. Not every line is commercialized: each is communicated according to its real stage.'
                   )}
                 </p>
               </StaggerItem>

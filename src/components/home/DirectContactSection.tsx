@@ -28,7 +28,7 @@ export function DirectContactSection() {
   const topics: { id: TopicKey; label: string }[] = [
     { id: 'collab', label: t('Colaboración técnica', 'Technical collaboration') },
     { id: 'nexo', label: t('Seguimiento NEXO', 'Follow NEXO') },
-    { id: 'byle', label: t('Investigación byle', 'byle research') },
+    { id: 'byle', label: t('Investigación BYLE', 'BYLE research') },
     { id: 'press', label: t('Prensa / general', 'Press / general') },
   ];
 
@@ -72,7 +72,7 @@ export function DirectContactSection() {
 
   const selectedTopicLabel = topics.find((item) => item.id === topic)?.label ?? topics[0].label;
   const mailtoHref = `mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(
-    `[byral] ${selectedTopicLabel} — ${name.trim() || 'Contacto'}`
+    `[BYRALVJ] ${selectedTopicLabel} — ${name.trim() || 'Contacto'}`
   )}&body=${encodeURIComponent(message.trim())}`;
 
   const formattedNote = [
@@ -135,8 +135,8 @@ export function DirectContactSection() {
                 <StaggerItem y={12} duration={0.45}>
                   <p className="text-sm sm:text-[15px] text-[var(--text-2)] leading-relaxed">
                     {t(
-                      'Ya sea para seguir de cerca el avance de NEXO, intercambiar apuntes sobre compiladores y memoria en byle, o proponer una colaboración técnica desde cualquier lugar.',
-                      'Whether to follow NEXO closely, exchange notes on compilers and memory in byle, or propose technical collaboration from anywhere.'
+                      'Ya sea para seguir el avance de NEXO, intercambiar notas sobre BYLE o proponer una colaboración técnica o de desarrollo de software desde cualquier lugar.',
+                      'Whether to follow NEXO’s progress, exchange notes on BYLE, or propose a software development or technical collaboration from anywhere.'
                     )}
                   </p>
                 </StaggerItem>
@@ -205,8 +205,8 @@ export function DirectContactSection() {
                   </h3>
                   <p className="text-sm text-[var(--text-2)] leading-relaxed">
                     {t(
-                      'Tu mensaje está listo para enviarse directamente a través de tu cliente de correo al equipo de byral en Cochabamba.',
-                      'Your note is ready to send directly through your mail client to the byral team in Cochabamba.'
+                      'Tu mensaje está listo para enviarse directamente a través de tu cliente de correo al equipo de BYRALVJ en Cochabamba.',
+                      'Your note is ready to send directly through your mail client to the BYRALVJ team in Cochabamba.'
                     )}
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -290,7 +290,7 @@ export function DirectContactSection() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder={t('Tu nombre o estudio', 'Your name or studio')}
+                        placeholder={t('Tu nombre o organización', 'Your name or organization')}
                         className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--violet)] transition-colors"
                       />
                     </label>
@@ -318,8 +318,8 @@ export function DirectContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t(
-                        'Cuéntanos sobre tu idea, consulta o interés en el ecosistema byral...',
-                        'Tell us about your idea, technical note, or interest in the byral ecosystem...'
+                        'Cuéntanos sobre tu idea, consulta o interés en el ecosistema BYRALVJ...',
+                        'Tell us about your idea, technical note, or interest in the BYRALVJ ecosystem...'
                       )}
                       className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--violet)] transition-colors resize-none"
                     />

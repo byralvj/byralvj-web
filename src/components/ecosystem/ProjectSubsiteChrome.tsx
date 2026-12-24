@@ -38,7 +38,7 @@ function SubsiteSocialIcon({ platform }: { platform: ProjectSocialPlatform }) {
 }
 
 /**
- * Barra superior unificada de mini-sitio para cada iniciativa (nexo.byral.io, byle-lang.org, byos.byral.io):
+ * Barra superior unificada de mini-sitio para cada iniciativa (nexo.byralvj.com, byle-lang.org, byos.byralvj.com):
  * conecta rápidamente los 3 proyectos + acceso a repositorio y canales sin saturar el flujo.
  */
 export function ProjectSubsiteNav({ activeId }: { activeId: EcosystemItem['id'] }) {
@@ -58,7 +58,7 @@ export function ProjectSubsiteNav({ activeId }: { activeId: EcosystemItem['id'] 
           |
         </span>
 
-        <nav aria-label={t('Cambiar de proyecto en byral', 'Switch byral initiative')} className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label={t('Cambiar de proyecto en BYRALVJ', 'Switch BYRALVJ initiative')} className="flex items-center gap-1 sm:gap-2">
           {ECOSYSTEM_PROJECTS.map((item, idx) => {
             const current = item.id === activeId;
             return (

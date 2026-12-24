@@ -19,7 +19,7 @@ type ButtonProps = BaseProps & React.ButtonHTMLAttributes<HTMLButtonElement> & {
 type LinkButtonProps = BaseProps & { to: string; title?: string; 'aria-label'?: string; onClick?: () => void };
 
 /**
- * Sistema de botones arquitectónicos de byral:
+ * Sistema de botones arquitectónicos de BYRALVJ:
  * - Borde luminoso reactivo al puntero (maskComposite) que recorre el perímetro al acercar el cursor.
  * - Desplazamiento magnético suave, foco radial violeta y barrido especular diagonal.
  */

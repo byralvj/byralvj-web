@@ -103,8 +103,8 @@ export function NewsletterSignup() {
             </h2>
             <p className="text-sm text-[var(--text-2)] leading-relaxed max-w-[54ch]">
               {t(
-                'Recibe nuevos ensayos sobre diseño, sistemas e investigación de NEXO, byle y BYOS. Sin frecuencia forzada ni ruido automatizado.',
-                'Receive new essays on design, systems, and research across NEXO, byle, and BYOS. No forced cadence or automated noise.'
+                'Recibe nuevos ensayos sobre tecnología, ingeniería y criterio propio en torno a NEXO, BYLE y BYOS. Sin frecuencia forzada ni ruido automatizado.',
+                'Receive new essays on technology, engineering, and independent judgment around NEXO, BYLE, and BYOS. No forced cadence or automated noise.'
               )}
             </p>
           </div>

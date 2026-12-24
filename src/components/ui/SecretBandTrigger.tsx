@@ -33,7 +33,7 @@ export function SecretBandTrigger({ variant = 'studio-peek' }: SecretBandTrigger
           className="group inline-flex items-center gap-3 px-3.5 py-2 rounded-[10px] border border-[var(--border)] bg-[#0A0B0F] text-left hover:border-[var(--violet)]/60 transition-all cursor-pointer shadow-sm"
         >
           <span className="font-mono text-[11px] text-[#E9EAF0] group-hover:text-[#B5A7FF] transition-colors">
-            {revealed ? t('Más adelante.', 'Later.') : t('Pronto.', 'Soon.')}
+            {revealed ? t('En investigación.', 'In research.') : t('Investigación · 00', 'Research · 00')}
           </span>
           <ArrowUpRight className="w-3.5 h-3.5 text-[#8C7CFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </button>
@@ -64,10 +64,10 @@ export function SecretBandTrigger({ variant = 'studio-peek' }: SecretBandTrigger
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
         <div className="space-y-2">
           <p className="font-mono text-[11px] text-[#A99DFF]">
-            {t('En reserva · 00', 'In reserve · 00')}
+            {t('Investigación de hardware · 00', 'Hardware research · 00')}
           </p>
           <h3 className="font-display font-semibold text-xl sm:text-2xl text-[#F4F5F7] text-balance">
-            {revealed ? t('Más adelante.', 'Later.') : t('Pronto.', 'Soon.')}
+            {revealed ? t('En investigación.', 'In research.') : t('Exploración en curso.', 'Exploration underway.')}
           </h3>
           <AnimatePresence initial={false}>
             {revealed && (
@@ -78,7 +78,7 @@ export function SecretBandTrigger({ variant = 'studio-peek' }: SecretBandTrigger
                 transition={{ duration: 0.22, ease: PRECISION_EASE }}
                 className="font-mono text-[11px] text-[#9BA1B2]"
               >
-                {t('Sin pistas todavía.', 'No clues yet.')}
+                {t('Sin producto anunciado.', 'No product announced.')}
               </motion.p>
             )}
           </AnimatePresence>

@@ -239,9 +239,9 @@ export function EcosystemLayerDiagram2D({
     role: string;
     yOffset: number;
   }[] = [
-    { id: 'byos', num: '03', name: 'BYOS', role: t('Espacio e interacción 3D', '3D spatial horizon'), yOffset: 38 },
-    { id: 'nexo', num: '02', name: 'NEXO', role: t('Experiencia humana cotidiana', 'Everyday human layer'), yOffset: 102 },
-    { id: 'byle', num: '01', name: 'byle', role: t('Silicio, compilación y memoria', 'Silicon & explicit memory'), yOffset: 166 },
+    { id: 'byos', num: '03', name: 'BYOS', role: t('Entorno computacional · Visión futura', 'Computational environment · Future vision'), yOffset: 38 },
+    { id: 'nexo', num: '02', name: 'NEXO', role: t('Plataforma de conexión · En desarrollo', 'Connection platform · In development'), yOffset: 102 },
+    { id: 'byle', num: '01', name: 'BYLE', role: t('Lenguaje propio · En investigación', 'Original language · In research'), yOffset: 166 },
   ];
 
   return (
@@ -255,14 +255,14 @@ export function EcosystemLayerDiagram2D({
         </h2>
         <p className="text-sm text-[var(--text-2)] leading-relaxed">
           {t(
-            'Selecciona cualquiera de los planos vectoriales para inspeccionar cómo la eficiencia en bajo nivel sostiene la vida cotidiana y la proyección espacial.',
-            'Select any vector layer to see how low-level efficiency supports daily software and future spatial environments.'
+            'Selecciona cualquiera de los planos vectoriales para inspeccionar cómo se relacionan NEXO, BYLE y BYOS dentro del ecosistema.',
+            'Select any vector layer to explore how NEXO, BYLE, and BYOS relate within the ecosystem.'
           )}
         </p>
       </div>
 
       <div className="lg:col-span-7">
-        <svg viewBox="0 0 560 245" className="w-full h-auto" role="img" aria-label={t('Diagrama de capas 2D del ecosistema byral', 'byral ecosystem 2D layer diagram')} fill="none">
+        <svg viewBox="0 0 560 245" className="w-full h-auto" role="img" aria-label={t('Diagrama de capas 2D del ecosistema BYRALVJ', 'BYRALVJ ecosystem 2D layer diagram')} fill="none">
           {/* Vertical signal conduits */}
           <line x1="210" y1="62" x2="210" y2="205" stroke="var(--violet)" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 4" />
           <line x1="350" y1="62" x2="350" y2="205" stroke="var(--border-strong)" strokeWidth="1.1" strokeDasharray="3 4" />

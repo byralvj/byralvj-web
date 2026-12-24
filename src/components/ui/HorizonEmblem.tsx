@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useTheme } from '../../lib/theme';
 
 /**
- * Horizonte interactivo inspirado en el símbolo de byral
+ * Horizonte interactivo inspirado en el símbolo de BYRALVJ
  * (curvatura con rim-light violeta y monocromo, destellos suaves y parallax fluido con spring).
  */
 export function HorizonEmblem() {

@@ -35,16 +35,16 @@ interface NetworkLinkDatum extends d3.SimulationLinkDatum<NetworkNodeDatum> {
 
 const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
   {
-    id: 'byral',
-    label: { es: 'byral', en: 'byral' },
+    id: 'BYRALVJ',
+    label: { es: 'BYRALVJ', en: 'BYRALVJ' },
     kind: 'core',
     tracks: ['nexo', 'byle', 'byos'],
     radius: 26,
     accent: 'ink',
     stage: { es: 'Núcleo · Propósito', en: 'Core · Purpose' },
     description: {
-      es: 'Criterio central: software honesto diseñado para las personas, los seres vivos y el planeta.',
-      en: 'Central judgment: honest software designed for people, living beings, and the planet.',
+      es: 'Tecnología con propósito: construir nuevas posibilidades y hacer avanzar la vida.',
+      en: 'Purpose-driven technology: creating new possibilities and advancing life.',
     },
     route: '/about',
     initialX: 340,
@@ -59,8 +59,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'mint',
     stage: { es: 'En desarrollo', en: 'In development' },
     description: {
-      es: 'Iniciativa principal de byral en desarrollo activo; sus vistas y alcance se presentarán cuando esté lista.',
-      en: 'Core byral initiative in active development; its views and scope will be presented once ready.',
+      es: 'Plataforma de conexión entre personas, empresas, actividades, oportunidades, productos, servicios y lugares. En desarrollo.',
+      en: 'Connection platform for people, businesses, activities, opportunities, products, services, and places. In development.',
     },
     route: '/products/nexo',
     initialX: 195,
@@ -68,15 +68,15 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
   },
   {
     id: 'byle',
-    label: { es: 'byle', en: 'byle' },
+    label: { es: 'BYLE', en: 'BYLE' },
     kind: 'initiative',
     tracks: ['byle'],
     radius: 21,
     accent: 'violet',
     stage: { es: 'En investigación', en: 'In research' },
     description: {
-      es: 'Investigación hacia un lenguaje de programación de bajo nivel con memoria explícita y bajo consumo.',
-      en: 'Research toward a low-level programming language with explicit memory and low resource waste.',
+      es: 'Iniciativa para explorar sintaxis, semántica, modelo de ejecución, compiladores y herramientas de un lenguaje propio.',
+      en: 'Initiative exploring syntax, semantics, execution model, compilers, and tooling for an original language.',
     },
     route: '/projects/byle',
     initialX: 350,
@@ -91,8 +91,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'ink',
     stage: { es: 'Visión futura', en: 'Future vision' },
     description: {
-      es: 'Exploración conceptual de entorno operativo articulado alrededor de objetos espaciales funcionales.',
-      en: 'Conceptual exploration of an operating environment structured around functional spatial objects.',
+      es: 'Visión futura de un sistema operativo o entorno computacional centrado en las personas y su contexto.',
+      en: 'Future vision for an operating system or computational environment centered on people and their context.',
     },
     route: '/vision/byos',
     initialX: 505,
@@ -107,8 +107,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'violet',
     stage: { es: '01 · Capacidad', en: '01 · Capability' },
     description: {
-      es: 'Jerarquía visual clara, estados completos de foco por teclado y diseño sereno para uso cotidiano.',
-      en: 'Clear visual hierarchy, complete keyboard focus states, and calm design for daily use.',
+      es: 'Jerarquía visual clara, accesibilidad y foco completo por teclado para uso cotidiano.',
+      en: 'Clear visual hierarchy, accessibility, and complete keyboard focus for daily use.',
     },
     sectionAnchor: 'nexo-layer',
     initialX: 115,
@@ -123,8 +123,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'mint',
     stage: { es: 'Criterio NEXO', en: 'NEXO principle' },
     description: {
-      es: 'Software pensado para fortalecer el vínculo con el mundo físico sin ruido ni saturación.',
-      en: 'Software shaped to strengthen real-world connection without digital clutter or saturation.',
+      es: 'El Mapa Vivo busca relacionar tiempo real, geografía e intención para conectar lo digital con el territorio.',
+      en: 'The Living Map aims to connect real time, geography, and intent, linking digital life with territory.',
     },
     sectionAnchor: 'nexo-layer',
     initialX: 95,
@@ -132,15 +132,15 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
   },
   {
     id: 'low-level',
-    label: { es: 'Memoria & Compilación', en: 'Memory & Compiler' },
+    label: { es: 'Lenguaje & Herramientas', en: 'Language & Tooling' },
     kind: 'capability',
     tracks: ['byle', 'byos'],
     radius: 14,
     accent: 'violet',
-    stage: { es: '02 · Fundamentos', en: '02 · Foundations' },
+    stage: { es: '02 · Investigación', en: '02 · Research' },
     description: {
-      es: 'Regiones deterministas y verificación estática para sostener motores eficientes y duraderos.',
-      en: 'Deterministic memory regions and static checks to sustain efficient, long-lived engines.',
+      es: 'Exploración de sintaxis, semántica, compiladores y herramientas; sin ventajas anunciadas sin evidencia.',
+      en: 'Exploring syntax, semantics, compilers, and tooling; no advantages claimed without evidence.',
     },
     sectionAnchor: 'byle-layer',
     initialX: 255,
@@ -155,8 +155,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'mint',
     stage: { es: '03 · Espacial', en: '03 · Spatial' },
     description: {
-      es: 'Degradación progresiva desde escena espacial hasta perspectiva CSS y vistas estáticas ligeras.',
-      en: 'Progressive degradation from spatial scene to CSS perspective and lightweight static views.',
+      es: 'Objetos digitales con identidad, propiedades, permisos y acciones, en representaciones 2D, 2.5D o 3D cuando aportan utilidad.',
+      en: 'Digital objects with identity, properties, permissions, and actions, in 2D, 2.5D, or 3D representations when useful.',
     },
     sectionAnchor: 'byos-layer',
     initialX: 575,
@@ -171,8 +171,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'violet',
     stage: { es: '04 · Agencia', en: '04 · Agency' },
     description: {
-      es: 'Asistencia transparente y discreta que amplifica la decisión humana sin sustituirla.',
-      en: 'Transparent, quiet assistance that amplifies human judgment rather than replacing it.',
+      es: 'IA aplicada con objetivos y controles definidos, que amplifica la decisión humana sin sustituirla.',
+      en: 'Applied AI with defined goals and controls, amplifying human judgment rather than replacing it.',
     },
     sectionAnchor: 'craft-layer',
     initialX: 335,
@@ -187,8 +187,8 @@ const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
     accent: 'mint',
     stage: { es: '05 · Presupuesto', en: '05 · Budget' },
     description: {
-      es: 'WCAG AA, movimiento reducido y bajo consumo energético transversal en todo el ecosistema.',
-      en: 'WCAG AA, reduced motion, and low energy footprint across the entire ecosystem.',
+      es: 'Accesibilidad, movimiento reducido y uso responsable de recursos como criterios transversales.',
+      en: 'Accessibility, reduced motion, and responsible use of resources as cross-cutting criteria.',
     },
     sectionAnchor: 'craft-layer',
     initialX: 475,
@@ -205,93 +205,93 @@ const ECOSYSTEM_LINKS: Array<{
 }> = [
   {
     id: 'byral-nexo',
-    source: 'byral',
+    source: 'BYRALVJ',
     target: 'nexo',
-    relation: { es: 'Propósito aplicado a vida local', en: 'Purpose applied to daily local life' },
+    relation: { es: 'Conexión entre personas y empresas', en: 'Connection between people and businesses' },
     tracks: ['nexo'],
   },
   {
     id: 'byral-byle',
-    source: 'byral',
+    source: 'BYRALVJ',
     target: 'byle',
-    relation: { es: 'Ética de eficiencia y durabilidad', en: 'Ethics of efficiency & longevity' },
+    relation: { es: 'Investigación en lenguajes y herramientas', en: 'Research in languages & tooling' },
     tracks: ['byle'],
   },
   {
     id: 'byral-byos',
-    source: 'byral',
+    source: 'BYRALVJ',
     target: 'byos',
-    relation: { es: 'Horizonte de computación serena', en: 'Horizon for calm computing' },
+    relation: { es: 'Horizonte de entorno computacional', en: 'Computational environment horizon' },
     tracks: ['byos'],
   },
   {
     id: 'byle-nexo',
     source: 'byle',
     target: 'nexo',
-    relation: { es: 'Criterio de bajo consumo y claridad', en: 'Low-overhead & clarity principles' },
+    relation: { es: 'Criterios de claridad y evidencia', en: 'Clarity & evidence principles' },
     tracks: ['nexo', 'byle'],
   },
   {
     id: 'byle-byos',
     source: 'byle',
     target: 'byos',
-    relation: { es: 'Base futura para motor espacial', en: 'Future base for spatial runtime' },
+    relation: { es: 'Exploración de herramientas y sistemas', en: 'Exploring tools & systems' },
     tracks: ['byle', 'byos'],
   },
   {
     id: 'nexo-byos',
     source: 'nexo',
     target: 'byos',
-    relation: { es: 'Continuidad conceptual en byral', en: 'Shared conceptual direction in byral' },
+    relation: { es: 'Conexión digital con contexto físico', en: 'Digital connection with physical context' },
     tracks: ['nexo', 'byos'],
   },
   {
     id: 'nexo-interfaces',
     source: 'nexo',
     target: 'interfaces',
-    relation: { es: 'Sistema visual sereno y accesible', en: 'Calm & accessible visual system' },
+    relation: { es: 'Sistema visual claro y accesible', en: 'Clear & accessible visual system' },
     tracks: ['nexo'],
   },
   {
     id: 'nexo-livemap',
     source: 'nexo',
     target: 'live-map',
-    relation: { es: 'Criterio centrado en la vida real', en: 'Real-world human focus' },
+    relation: { es: 'Mapa Vivo y contexto geográfico', en: 'Living Map & geographic context' },
     tracks: ['nexo'],
   },
   {
     id: 'nexo-ai',
     source: 'nexo',
     target: 'ai',
-    relation: { es: 'Asistencia sin feeds adictivos', en: 'Assistance without addictive feeds' },
+    relation: { es: 'IA aplicada con controles definidos', en: 'Applied AI with defined controls' },
     tracks: ['nexo'],
   },
   {
     id: 'byle-lowlevel',
     source: 'byle',
     target: 'low-level',
-    relation: { es: 'Modelo de memoria sin pausas ocultas', en: 'Memory model without hidden pauses' },
+    relation: { es: 'Sintaxis, semántica y ejecución', en: 'Syntax, semantics & execution' },
     tracks: ['byle'],
   },
   {
     id: 'byle-perf',
     source: 'byle',
     target: 'performance',
-    relation: { es: 'Menor desperdicio computacional', en: 'Reduced compute waste' },
+    relation: { es: 'Evidencia reproducible antes que afirmaciones', en: 'Reproducible evidence before claims' },
     tracks: ['byle'],
   },
   {
     id: 'byos-spatial',
     source: 'byos',
     target: 'spatial',
-    relation: { es: 'Objetos funcionales en espacio 3D', en: 'Functional 3D spatial objects' },
+    relation: { es: 'Objetos digitales y espacios de trabajo', en: 'Digital objects & workspaces' },
     tracks: ['byos'],
   },
   {
     id: 'byos-ai',
     source: 'byos',
     target: 'ai',
-    relation: { es: 'Intención contextual transparente', en: 'Transparent contextual intent' },
+    relation: { es: 'Conexión físico-digital', en: 'Physical-digital connection' },
     tracks: ['byos'],
   },
   {
@@ -305,7 +305,7 @@ const ECOSYSTEM_LINKS: Array<{
     id: 'spatial-lowlevel',
     source: 'spatial',
     target: 'low-level',
-    relation: { es: 'Render ligero y determinista', en: 'Lightweight deterministic rendering' },
+    relation: { es: 'Representación 2D, 2.5D o 3D útil', en: 'Useful 2D, 2.5D, or 3D representation' },
     tracks: ['byle', 'byos'],
   },
 ];
@@ -322,7 +322,7 @@ export function EcosystemNetworkD3() {
   const resetLayoutFnRef = useRef<(() => void) | null>(null);
 
   const [focusTrack, setFocusTrack] = useState<NetworkFocus>('all');
-  const [selectedId, setSelectedId] = useState<string>('byral');
+  const [selectedId, setSelectedId] = useState<string>('BYRALVJ');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const activeNodeId = hoveredId ?? selectedId;
@@ -722,7 +722,7 @@ export function EcosystemNetworkD3() {
   const handleReset = () => {
     playCue('switch');
     setFocusTrack('all');
-    setSelectedId('byral');
+    setSelectedId('BYRALVJ');
     resetLayoutFnRef.current?.();
   };
 
@@ -735,7 +735,7 @@ export function EcosystemNetworkD3() {
             {t('Mapa relacional · d3.js', 'Relational graph · d3.js')}
           </p>
           <h2 className="font-display font-semibold text-xl sm:text-2xl text-[var(--text)]">
-            {t('Interconexión del ecosistema byral', 'Interconnection of the byral ecosystem')}
+            {t('Interconexión del ecosistema BYRALVJ', 'Interconnection of the BYRALVJ ecosystem')}
           </h2>
         </div>
 
@@ -751,7 +751,7 @@ export function EcosystemNetworkD3() {
             options={[
               { id: 'all', label: t('Todo', 'All') },
               { id: 'nexo', label: 'NEXO' },
-              { id: 'byle', label: 'byle' },
+              { id: 'byle', label: 'BYLE' },
               { id: 'byos', label: 'BYOS' },
             ]}
           />
@@ -805,8 +805,8 @@ export function EcosystemNetworkD3() {
             className="w-full h-full min-h-[340px] sm:min-h-[420px] select-none touch-pan-y"
             role="img"
             aria-label={t(
-              'Visualización interactiva de nodos mostrando la interconexión entre byral, NEXO, byle, BYOS y sus capacidades técnicas.',
-              'Interactive node network visualization showing how byral, NEXO, byle, BYOS, and technical capabilities interconnect.'
+              'Visualización interactiva de nodos mostrando la interconexión entre BYRALVJ, NEXO, BYLE, BYOS y sus capacidades técnicas.',
+              'Interactive node network visualization showing how BYRALVJ, NEXO, BYLE, BYOS, and technical capabilities interconnect.'
             )}
           />
         </div>

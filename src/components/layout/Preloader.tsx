@@ -30,7 +30,7 @@ function markIntroSeen(): void {
 }
 
 /**
- * Entrada inicial veloz de byral (una sola vez por sesión, ~0.5s):
+ * Entrada inicial veloz de BYRALVJ (una sola vez por sesión, ~0.5s):
  * - No bloquea recargas posteriores ni usuarios con prefers-reduced-motion.
  * - Paleta estricta negro / blanco / gris / violeta.
  */
@@ -126,7 +126,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           key="byral-preloader"
           role="status"
           aria-live="polite"
-          aria-label={t('Cargando byral', 'Loading byral')}
+          aria-label={t('Cargando BYRALVJ', 'Loading BYRALVJ')}
           onClick={finish}
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
@@ -165,7 +165,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
             <div className="flex items-center gap-2 mb-4">
               <span className="font-display font-semibold text-xl tracking-[-0.03em] byral-text-metallic">
-                byral
+                BYRALVJ
               </span>
             </div>
 

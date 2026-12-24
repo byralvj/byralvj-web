@@ -308,7 +308,7 @@ export function HeroArchitecturePanel({
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      aria-label={t('Exhibición abierta del ecosistema byral', 'Open byral ecosystem exhibition')}
+      aria-label={t('Exhibición abierta del ecosistema BYRALVJ', 'Open BYRALVJ ecosystem exhibition')}
       className="relative w-full flex flex-col gap-3 sm:gap-5 focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] rounded-[12px]"
     >
       {/* Escenario visual abierto de capas con paralaje espacial */}

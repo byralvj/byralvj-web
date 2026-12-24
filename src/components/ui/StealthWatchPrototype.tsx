@@ -458,7 +458,7 @@ export function StealthWatchPrototype({ className = '' }: { className?: string }
                     backgroundImage: 'linear-gradient(120deg, #FFFFFF 0%, #D9D2FF 55%, #9B8CFF 100%)',
                   }}
                 >
-                  {unwrapped ? t('Más adelante.', 'Later.') : t('Pronto.', 'Soon.')}
+                  {unwrapped ? t('En investigación.', 'In research.') : t('Exploración · 00', 'Exploration · 00')}
                 </motion.p>
               </AnimatePresence>
             </div>
@@ -475,7 +475,7 @@ export function StealthWatchPrototype({ className = '' }: { className?: string }
           setUnwrapped((prev) => !prev);
         }}
         aria-expanded={isRevealed}
-        aria-label={t('Objeto reservado', 'Reserved artifact')}
+        aria-label={t('Concepto en investigación', 'Research concept')}
         className={`relative w-[84px] h-[84px] sm:w-[94px] sm:h-[94px] bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] transition-opacity duration-500 ${
           isRevealed
             ? 'opacity-100'

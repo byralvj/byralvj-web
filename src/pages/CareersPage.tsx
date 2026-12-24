@@ -177,8 +177,8 @@ export function CareersPage() {
         } else {
           setNote(
             t(
-              `Hola equipo byral, quiero integrarme como ${customRoleTitle.trim() || 'especialista'} para impulsar resultados concretos en la empresa. Comparto mi experiencia y disponibilidad para conversar.`,
-              `Hello byral team, I would like to join as ${customRoleTitle.trim() || 'a specialist'} to drive measurable execution across the studio.`
+              `Hola equipo BYRALVJ, quiero integrarme como ${customRoleTitle.trim() || 'especialista'} para impulsar resultados concretos en la empresa. Comparto mi experiencia y disponibilidad para conversar.`,
+              `Hello BYRALVJ team, I would like to join as ${customRoleTitle.trim() || 'a specialist'} to drive measurable execution at BYRALVJ.`
             )
           );
         }
@@ -191,8 +191,8 @@ export function CareersPage() {
         playCue('tap');
         setNote(
           t(
-            'Hola equipo byral, comparto enlaces a proyectos y resultados reales que respaldan mi perfil. Busco sumarme a un equipo exigente con visión de largo plazo.',
-            'Hello byral team, I am sharing real projects and measurable results backing my background. I want to join a high-conviction team built for the long haul.'
+            'Hola equipo BYRALVJ, comparto enlaces a proyectos y resultados reales que respaldan mi perfil. Busco sumarme a un equipo exigente con visión de largo plazo.',
+            'Hello BYRALVJ team, I am sharing real projects and measurable results backing my background. I want to join a high-conviction team built for the long haul.'
           )
         );
       },
@@ -205,8 +205,8 @@ export function CareersPage() {
         setAvailability('part-time');
         setNote(
           t(
-            'Hola byral, propongo colaborar de forma ágil por objetivos o asesoría continua en esta especialidad, con disponibilidad inmediata para coordinar una reunión.',
-            'Hello byral, I would like to propose a focused retainer or milestone-based engagement in this discipline with immediate availability for an intro call.'
+            'Hola BYRALVJ, propongo colaborar de forma ágil por objetivos o asesoría continua en esta especialidad, con disponibilidad inmediata para coordinar una reunión.',
+            'Hello BYRALVJ, I would like to propose a focused retainer or milestone-based engagement in this discipline with immediate availability for an intro call.'
           )
         );
       },
@@ -219,7 +219,7 @@ export function CareersPage() {
   const notePct = Math.min(100, Math.round((note.length / maxNoteLen) * 100));
 
   const formattedCandidateBrief = [
-    `Convocatoria byral: ${activeTargetLabel}`,
+    `Convocatoria BYRALVJ: ${activeTargetLabel}`,
     `Modalidad: ${availabilityLabel[availability]}`,
     `Candidato/a: ${name}${locationInput ? ` · ${locationInput}` : ''}`,
     `Correo: ${email}`,
@@ -260,7 +260,7 @@ export function CareersPage() {
       playCue('confirm');
       showToast(
         t('Postulación preparada', 'Application brief ready'),
-        t('Tu ficha está lista para enviarse al equipo de byral.', 'Your brief is ready to send to the byral team.'),
+        t('Tu ficha está lista para enviarse al equipo de BYRALVJ.', 'Your brief is ready to send to the BYRALVJ team.'),
         'success'
       );
     }, 400);
@@ -280,7 +280,7 @@ export function CareersPage() {
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--violet)]">
               <SiliconPinMicro2D className="w-3.5 h-3.5 shrink-0" />
               <ScrambleText
-                text={t('Convocatoria de Talento byral · Cochabamba / Remoto', 'byral Talent & Leadership · Cochabamba / Remote')}
+                text={t('Convocatoria de Talento BYRALVJ · Cochabamba / Remoto', 'BYRALVJ Talent & Leadership · Cochabamba / Remote')}
                 mode="scramble"
                 trigger="mount"
                 duration={420}
@@ -290,8 +290,8 @@ export function CareersPage() {
             <h1 className="font-display font-semibold text-3xl sm:text-5xl lg:text-[54px] leading-[1.03] tracking-[-0.035em] text-balance">
               <ScrambleText
                 text={t(
-                  'Construye tecnología con carácter. Lidera tu frente en byral.',
-                  'Build technology with conviction. Own your craft at byral.'
+                  'Construye tecnología con carácter. Lidera tu frente en BYRALVJ.',
+                  'Build technology with conviction. Own your craft at BYRALVJ.'
                 )}
                 mode="typewriter"
                 trigger="mount"
@@ -370,7 +370,7 @@ export function CareersPage() {
               {t('01 · Convocatorias abiertas por departamento', '01 · Active openings by department')}
             </p>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-              {t('Elige tu frente de impacto y revisa el perfil completo', 'Select your arena and inspect the full role brief')}
+              {t('Elige tu área de impacto y revisa el perfil completo', 'Select your area and inspect the full role brief')}
             </h2>
           </div>
 
@@ -615,7 +615,7 @@ export function CareersPage() {
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2.5">
             <p className="font-mono text-xs text-[var(--violet)]">
-              {t('02 · Estándar byral', '02 · The byral standard')}
+              {t('02 · Estándar BYRALVJ', '02 · The BYRALVJ standard')}
             </p>
             <h2 className="font-display font-semibold text-2xl text-[var(--text)]">
               {t('Ambición compartida, autonomía real y ejecución impecable.', 'Shared ambition, real ownership, and crisp execution.')}
@@ -643,7 +643,7 @@ export function CareersPage() {
                 question: t('Evaluación ágil y directa con dirección', 'Fast, direct evaluation'),
                 answer: t(
                   'Cada postulación llega sin filtros robotizados al equipo fundador para coordinar conversación o caso práctico según la vacante.',
-                  'Every brief is reviewed directly by studio leadership for a focused conversation or practical case.'
+                  'Every brief is reviewed directly by BYRALVJ leadership for a focused conversation or practical case.'
                 ),
               },
               {
@@ -716,7 +716,7 @@ export function CareersPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(`[Convocatoria byral · ${activeTargetLabel}] ${name}`)}&body=${encodeURIComponent(formattedCandidateBrief)}`}
+                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(`[Convocatoria BYRALVJ · ${activeTargetLabel}] ${name}`)}&body=${encodeURIComponent(formattedCandidateBrief)}`}
                   className="inline-flex items-center gap-2 h-10 px-4 rounded-[8px] bg-[#111318] text-[#F6F6F2] dark:bg-[#F4F5F7] dark:text-[#08090B] text-xs font-medium hover:opacity-90 transition-opacity"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -747,7 +747,7 @@ export function CareersPage() {
               <div className="pb-4 border-b border-[var(--border)]/75 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-xs text-[var(--violet)]">
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t('Postulación directa al equipo byral', 'Direct candidate brief')}</span>
+                  <span>{t('Postulación directa al equipo BYRALVJ', 'Direct candidate brief')}</span>
                 </div>
                 <span className="font-mono text-[11px] text-[var(--text-muted)]">
                   {t('* Campos obligatorios', '* Required fields')}
@@ -983,8 +983,8 @@ export function CareersPage() {
                       selectedRoleObj
                         ? selectedRoleObj.samplePitch[locale]
                         : t(
-                            'Cuéntanos qué sabes hacer, logros concretos y cómo ves tu aporte dentro de byral...',
-                            'Share your track record, key achievements, and how you plan to create impact at byral...'
+                            'Cuéntanos qué sabes hacer, logros concretos y cómo ves tu aporte dentro de BYRALVJ...',
+                            'Share your track record, key achievements, and how you plan to create impact at BYRALVJ...'
                           )
                     }
                     aria-invalid={Boolean(errors.note)}
