@@ -312,7 +312,9 @@ export function InteractiveDemosSection({
                 <div className="lg:col-span-7">
                   <div className="relative h-full min-h-[320px] rounded-[16px] border border-[var(--border)] bg-[var(--surface)] overflow-hidden p-5 sm:p-6 flex flex-col justify-between">
                     <img
-                      src="/src/assets/images/journal_nexo_cover_1795730338109.jpg"
+                      src="/src/assets/images/journal_nexo_cover_1795730338109.avif"
+                loading="lazy"
+                decoding="async"
                       alt=""
                       referrerPolicy="no-referrer"
                       aria-hidden="true"

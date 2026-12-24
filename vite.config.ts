@@ -13,8 +13,10 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'favicon.svg',
-          'favicon-light.svg',
+          'favicon-64.png',
+          'favicon-light-64.png',
+          'byral-mark-dark.png',
+          'byral-mark-light.png',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -22,8 +24,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'BYRALVJ — Build Your Reality. Advance Life.',
-          short_name: 'BYRALVJ',
+          name: 'ByralVJ — Build Your Reality. Advance Life.',
+          short_name: 'ByralVJ',
           description:
             'Empresa tecnológica nacida en Cochabamba, Bolivia, con visión global. Ecosistema: NEXO, BYLE y BYOS.',
           theme_color: '#08090B',
@@ -54,8 +56,19 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
-          maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          // Precache only the app shell. Images and other large media are cached
+          // lazily at runtime so the first visit stays light.
+          globPatterns: ['**/*.{js,css,html,webmanifest}'],
+          globIgnores: [
+            '**/src/assets/**',
+            '**/assets/*.avif',
+            '**/assets/*.jpg',
+            '**/assets/*.png',
+            '**/og_byral_card*',
+            '**/assets/three-*.js',
+            '**/assets/d3-*.js',
+          ],
+          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           cleanupOutdatedCaches: true,
@@ -63,12 +76,40 @@ export default defineConfig(() => {
           skipWaiting: true,
           runtimeCaching: [
             {
-              urlPattern: /\/src\/assets\/images\/.*\.(jpg|jpeg|png|webp)$/i,
+              urlPattern: /\/assets\/.*\.js$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'byral-journal-media-v1',
+                cacheName: 'byral-chunks-v1',
                 expiration: {
-                  maxEntries: 30,
+                  maxEntries: 40,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\/src\/assets\/images\/.*\.(jpg|jpeg|png|webp|avif)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'byral-media-v1',
+                expiration: {
+                  maxEntries: 60,
+                  maxAgeSeconds: 60 * 60 * 24 * 90,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\.(?:png|jpg|jpeg|webp|avif)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'byral-media-static-v1',
+                expiration: {
+                  maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {
@@ -151,8 +192,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -162,7 +203,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {

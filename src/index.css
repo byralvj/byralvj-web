@@ -2,22 +2,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Modo Alabastro (Claro / Galería Arquitectónica) */
-  --bg: #FAFAFC;
-  --bg-elevated: #F3F4F8;
-  --bg-inset: #ECEEF3;
-  --bg-footer: #F4F5F8;
-  --surface: #FFFFFF;
-  --surface-2: #F6F7FA;
-  --surface-chrome: #F6F7FA;
+  /* Modo Piedra Caliza / Papel Arquitectónico (Claro) */
+  --bg: #F4F3EF;
+  --bg-elevated: #EBEAE4;
+  --bg-inset: #E4E2DB;
+  --bg-footer: #ECEBE5;
+  --surface: #FAF9F6;
+  --surface-2: #F2F1EC;
+  --surface-chrome: #F3F2ED;
   --card: #FFFFFF;
-  --card-hover: #FCFCFE;
-  --border: #E2E5EC;
-  --border-strong: #C9CFD9;
-  --text: #0F1117;
-  --text-2: #525968;
-  --text-body: #2C313D;
-  --text-muted: #6C7383;
+  --card-hover: #FCFBF8;
+  --border: #E2E0D8;
+  --border-strong: #C8C5BA;
+  --text: #141413;
+  --text-2: #52504B;
+  --text-body: #2E2D29;
+  --text-muted: #6B6862;
   --violet: #6246EA;
   --violet-bright: #785FF7;
   --violet-deep: #472FC4;
@@ -25,31 +25,36 @@
   --mint: #5B5399;
   --danger: #C93756;
 
-  --glass-surface-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 249, 252, 0.94) 100%);
-  --glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(249, 250, 253, 0.96) 100%);
-  --glass-bezel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 247, 251, 0.92) 100%);
-  --glass-border: rgba(15, 17, 23, 0.085);
+  --glass-surface-bg: linear-gradient(180deg, rgba(250, 249, 246, 0.90) 0%, rgba(244, 243, 239, 0.94) 100%);
+  --glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(249, 248, 244, 0.96) 100%);
+  --glass-bezel-bg: linear-gradient(180deg, rgba(250, 249, 246, 0.94) 0%, rgba(242, 241, 236, 0.92) 100%);
+  --glass-border: rgba(20, 20, 19, 0.085);
   --glass-specular: rgba(255, 255, 255, 0.98);
-  --surface-shadow: 0 12px 32px -18px rgba(15, 17, 23, 0.12);
-  --card-shadow: 0 16px 36px -18px rgba(15, 17, 23, 0.11);
+  --surface-shadow: 0 12px 32px -18px rgba(20, 20, 19, 0.11);
+  --card-shadow: 0 16px 36px -18px rgba(20, 20, 19, 0.10);
   --bezel-shadow:
-    0 0 0 1px rgba(15, 17, 23, 0.06),
-    0 24px 60px -22px rgba(15, 17, 23, 0.14);
+    0 0 0 1px rgba(20, 20, 19, 0.06),
+    0 24px 60px -22px rgba(20, 20, 19, 0.13);
 
-  --dot-grid-color: rgba(15, 17, 23, 0.065);
-  --hairline-mid: rgba(98, 70, 234, 0.24);
-  --hairline-edge: rgba(210, 214, 222, 0.85);
-  --kbd-bg: linear-gradient(180deg, #FFFFFF 0%, #F0F1F5 100%);
-  --kbd-border: #D2D6DF;
-  --kbd-bottom: #B8BECA;
-  --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 17, 23, 0.07);
-  --metallic-sheen: linear-gradient(180deg, #0D0F14 0%, #1F2230 62%, #4739A8 100%);
+  --dot-grid-color: rgba(20, 20, 19, 0.048);
+  --hairline-mid: rgba(98, 70, 234, 0.22);
+  --hairline-edge: rgba(210, 207, 198, 0.85);
+  --kbd-bg: linear-gradient(180deg, #FFFFFF 0%, #EFECE6 100%);
+  --kbd-border: #D5D2C8;
+  --kbd-bottom: #BDB9AE;
+  --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 20, 19, 0.07);
+  --metallic-sheen: linear-gradient(180deg, #141413 0%, #262522 62%, #4739A8 100%);
   --hero-glow:
-    radial-gradient(ellipse 68% 46% at 62% 10%, rgba(98, 70, 234, 0.10) 0%, transparent 72%);
-  --wordmark-fade: linear-gradient(180deg, rgba(15, 17, 23, 0.08) 0%, rgba(98, 70, 234, 0.06) 55%, rgba(244, 245, 248, 0) 96%);
-  --scrollbar-track: #FAFAFC;
-  --scrollbar-thumb: #CFD4DD;
-  --scrollbar-thumb-hover: #AEB5C2;
+    radial-gradient(ellipse 68% 48% at 64% 6%, rgba(98, 70, 234, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 38% at 18% 18%, rgba(120, 95, 247, 0.05) 0%, transparent 70%);
+  --page-ambient:
+    radial-gradient(ellipse 75% 42% at 50% -10%, rgba(98, 70, 234, 0.055) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 40% at 88% 92%, rgba(120, 95, 247, 0.035) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 36% at 10% 72%, rgba(181, 167, 255, 0.04) 0%, transparent 70%);
+  --wordmark-fade: linear-gradient(180deg, rgba(20, 20, 19, 0.08) 0%, rgba(98, 70, 234, 0.05) 55%, rgba(236, 235, 229, 0) 96%);
+  --scrollbar-track: #F4F3EF;
+  --scrollbar-thumb: #D1CEC5;
+  --scrollbar-thumb-hover: #B5B1A6;
   --focus-ring: #6246EA;
   --focus-halo: rgba(98, 70, 234, 0.22);
   --focus-halo-mint: rgba(120, 95, 247, 0.16);
@@ -61,22 +66,22 @@
 }
 
 :root.dark {
-  /* Modo Nocturno (Obsidiana Profunda) */
-  --bg: #06070A;
-  --bg-elevated: #0B0D12;
-  --bg-inset: #0E1117;
-  --bg-footer: #06070A;
-  --surface: #10131B;
-  --surface-2: #161A24;
-  --surface-chrome: #131720;
-  --card: #141822;
-  --card-hover: #1A1F2C;
-  --border: #252B37;
-  --border-strong: #374051;
-  --text: #F5F6FA;
-  --text-2: #9CA3B2;
-  --text-body: #C7CCD7;
-  --text-muted: #757C8C;
+  /* Modo Basalto / Grafito Neutro (Oscuro) */
+  --bg: #0B0C0E;
+  --bg-elevated: #101114;
+  --bg-inset: #131418;
+  --bg-footer: #090A0C;
+  --surface: #141519;
+  --surface-2: #1A1B20;
+  --surface-chrome: #15161B;
+  --card: #17181D;
+  --card-hover: #1D1F25;
+  --border: #272930;
+  --border-strong: #3A3D47;
+  --text: #F4F3F0;
+  --text-2: #A1A09C;
+  --text-body: #CFCEC9;
+  --text-muted: #7C7B76;
   --violet: #8C7CFF;
   --violet-bright: #A99DFF;
   --violet-deep: #5B46E8;
@@ -84,31 +89,36 @@
   --mint: #A99DFF;
   --danger: #FF8E9E;
 
-  --glass-surface-bg: linear-gradient(180deg, rgba(20, 24, 34, 0.78) 0%, rgba(13, 16, 22, 0.88) 100%);
-  --glass-card-bg: linear-gradient(180deg, rgba(22, 26, 36, 0.76) 0%, rgba(14, 17, 24, 0.86) 100%);
-  --glass-bezel-bg: linear-gradient(180deg, rgba(22, 26, 36, 0.82) 0%, rgba(11, 13, 18, 0.92) 100%);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-specular: rgba(255, 255, 255, 0.11);
+  --glass-surface-bg: linear-gradient(180deg, rgba(23, 24, 29, 0.80) 0%, rgba(16, 17, 20, 0.90) 100%);
+  --glass-card-bg: linear-gradient(180deg, rgba(25, 26, 31, 0.78) 0%, rgba(17, 18, 22, 0.88) 100%);
+  --glass-bezel-bg: linear-gradient(180deg, rgba(26, 27, 33, 0.84) 0%, rgba(14, 15, 18, 0.94) 100%);
+  --glass-border: rgba(244, 243, 240, 0.085);
+  --glass-specular: rgba(244, 243, 240, 0.10);
   --surface-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.72);
   --card-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.82);
   --bezel-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(244, 243, 240, 0.06),
     0 32px 80px -24px rgba(0, 0, 0, 0.92);
 
-  --dot-grid-color: rgba(255, 255, 255, 0.055);
-  --hairline-mid: rgba(140, 124, 255, 0.28);
-  --hairline-edge: rgba(40, 46, 58, 0.85);
-  --kbd-bg: linear-gradient(180deg, #1E2330 0%, #13161E 100%);
-  --kbd-border: #2C3342;
-  --kbd-bottom: #171A23;
+  --dot-grid-color: rgba(244, 243, 240, 0.042);
+  --hairline-mid: rgba(140, 124, 255, 0.24);
+  --hairline-edge: rgba(44, 46, 54, 0.85);
+  --kbd-bg: linear-gradient(180deg, #212228 0%, #15161A 100%);
+  --kbd-border: #30323B;
+  --kbd-bottom: #191A1F;
   --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45);
-  --metallic-sheen: linear-gradient(180deg, #FFFFFF 0%, #EEF0F6 58%, #B4A8FF 100%);
+  --metallic-sheen: linear-gradient(180deg, #FFFFFF 0%, #F0EFEA 58%, #B4A8FF 100%);
   --hero-glow:
-    radial-gradient(ellipse 68% 46% at 62% 10%, rgba(140, 124, 255, 0.13) 0%, transparent 72%);
-  --wordmark-fade: linear-gradient(180deg, rgba(245, 246, 250, 0.085) 0%, rgba(140, 124, 255, 0.06) 55%, rgba(6, 7, 10, 0) 96%);
-  --scrollbar-track: #06070A;
-  --scrollbar-thumb: #252B37;
-  --scrollbar-thumb-hover: #374051;
+    radial-gradient(ellipse 68% 50% at 62% 8%, rgba(140, 124, 255, 0.13) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 36% at 18% 22%, rgba(91, 70, 232, 0.09) 0%, transparent 72%);
+  --page-ambient:
+    radial-gradient(ellipse 76% 44% at 50% -10%, rgba(140, 124, 255, 0.085) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 40% at 88% 92%, rgba(91, 70, 232, 0.055) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 36% at 10% 70%, rgba(169, 157, 255, 0.035) 0%, transparent 72%);
+  --wordmark-fade: linear-gradient(180deg, rgba(244, 243, 240, 0.085) 0%, rgba(140, 124, 255, 0.05) 55%, rgba(9, 10, 12, 0) 96%);
+  --scrollbar-track: #0B0C0E;
+  --scrollbar-thumb: #272930;
+  --scrollbar-thumb-hover: #3A3D47;
   --focus-ring: #9D8FFF;
   --focus-halo: rgba(140, 124, 255, 0.24);
   --focus-halo-mint: rgba(169, 157, 255, 0.16);
@@ -197,6 +207,57 @@ html[data-reading-mode="true"] .byral-site-footer {
   animation: byral-violet-flow 7s ease-in-out infinite;
 }
 
+@keyframes byral-btn-shimmer {
+  0%, 62% {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.byral-btn-shimmer {
+  animation: byral-btn-shimmer 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes byral-drawer-item {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.byral-drawer-item {
+  animation: byral-drawer-item 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes byral-eyebrow-scan {
+  0%, 100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  70% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.byral-eyebrow-scan {
+  animation: byral-eyebrow-scan 5.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 @keyframes byral-d3-flow {
   from {
     stroke-dashoffset: 36;
@@ -217,7 +278,10 @@ html[data-reading-mode="true"] .byral-site-footer {
     background-position: 0% 50%;
   }
 
-  .byral-d3-flow-line {
+  .byral-d3-flow-line,
+  .byral-btn-shimmer,
+  .byral-drawer-item,
+  .byral-eyebrow-scan {
     animation: none;
   }
 }
@@ -272,6 +336,21 @@ html[data-reading-mode="true"] .byral-site-footer {
   -webkit-backdrop-filter: blur(12px) saturate(180%);
 }
 
+/* Mobile performance: lighter blur radius and no full-screen grain layer */
+@media (max-width: 767px) {
+  .byral-surface,
+  .byral-card,
+  .byral-studio-bezel,
+  .byral-glass-nav {
+    backdrop-filter: blur(6px) saturate(140%);
+    -webkit-backdrop-filter: blur(6px) saturate(140%);
+  }
+
+  .byral-grain {
+    display: none;
+  }
+}
+
 .byral-card-interactive:hover {
   border-color: color-mix(in srgb, var(--violet) 45%, transparent);
   transform: translateY(-2px);
@@ -320,6 +399,22 @@ html[data-reading-mode="true"] .byral-site-footer {
 /* Multi-layered atmospheric hero lighting */
 .byral-violet-glow {
   background: var(--hero-glow);
+}
+
+/* Global architectural ambient backdrop (zero JS, GPU-light) */
+.byral-ambient-bg {
+  background: var(--page-ambient);
+}
+
+.byral-ambient-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.36;
+  mask-image: radial-gradient(ellipse 72% 58% at 50% 18%, black 8%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 58% at 50% 18%, black 8%, transparent 78%);
 }
 
 /* Subtle anti-banding SVG grain overlay */

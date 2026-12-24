@@ -14,10 +14,14 @@ interface RipplePulse {
 }
 
 /**
- * Escenario lumínico arquitectónico del Hero (60fps):
- * - Cintas volumétricas de seda paramétrica, doble onda resonante violeta y haz diagonal lento.
- * - Brújula orbital alrededor del cursor orientada dinámicamente al vector de movimiento.
- * - Filamentos efímeros de resonancia entre partículas cercanas y doble onda expansiva al hacer clic.
+ * Fondo del Hero — Signature · Edición Maestra (armonía 3:1, 60fps):
+ * - Proporción cristalográfica exacta 3:1 entre el panal macro (estructura) y el fino (textura),
+ *   de modo que sus centros y ejes coinciden con precisión geométrica.
+ * - Respuesta diferenciada al cursor: el panal fino recibe un halo suave; la celda macro exacta
+ *   se define con aristas nítidas, anillo interior y sus 6 vértices iluminados.
+ * - Ola de clic en dos tiempos claramente separables: onda rápida y sutil en el panal fino,
+ *   seguida por una onda estructural más lenta (retardo 0.18s) sobre las aristas y vértices macro.
+ * - Pulso autónomo sereno en la red macro + brillos asimétricos lejos del menú superior.
  */
 export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) {
   const prefersReduced = useReducedMotion();
@@ -50,19 +54,61 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
 
     const mouse = {
       tx: 0.68,
-      ty: 0.42,
+      ty: 0.48,
       cx: 0.68,
-      cy: 0.42,
-      vx: 0,
-      vy: 0,
-      angle: 0,
+      cy: 0.48,
       active: 0,
       targetActive: 0,
     };
 
+    const isCompactViewport = () => window.matchMedia('(max-width: 767px)').matches;
+
+    const traceHexPath = (cx: number, cy: number, rad: number) => {
+      for (let k = 0; k < 6; k++) {
+        const a = (Math.PI / 3) * k;
+        const vx = cx + Math.cos(a) * rad;
+        const vy = cy + Math.sin(a) * rad;
+        if (k === 0) ctx.moveTo(vx, vy);
+        else ctx.lineTo(vx, vy);
+      }
+      ctx.closePath();
+    };
+
+    const forEachHex = (
+      r: number,
+      ox: number,
+      oy: number,
+      cb: (cx: number, cy: number, c: number, row: number) => void
+    ) => {
+      const dxStep = r * 1.5;
+      const dyStep = r * Math.sqrt(3);
+      const cStart = Math.floor((-r - ox) / dxStep) - 1;
+      const cEnd = Math.ceil((width + r - ox) / dxStep) + 1;
+      const rStart = Math.floor((-r - oy) / dyStep) - 1;
+      const rEnd = Math.ceil((height + r - oy) / dyStep) + 1;
+      for (let c = cStart; c <= cEnd; c++) {
+        const cx = ox + c * dxStep;
+        const yShift = Math.abs(c) % 2 === 1 ? dyStep * 0.5 : 0;
+        for (let row = rStart; row <= rEnd; row++) {
+          cb(cx, oy + row * dyStep + yShift, c, row);
+        }
+      }
+    };
+
+    const drawOpticalCross = (x: number, y: number, arm: number, color: string) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(x - arm, y);
+      ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, isCompactViewport() ? 1.4 : 2);
       width = Math.max(320, rect.width);
       height = Math.max(320, rect.height);
       canvas.width = Math.floor(width * dpr);
@@ -77,21 +123,9 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
     const onPointerMove = (e: PointerEvent) => {
       if (!target) return;
       const rect = target.getBoundingClientRect();
-      const lx = e.clientX - rect.left;
-      const ly = e.clientY - rect.top;
-
       if (rect.width > 0 && rect.height > 0) {
-        const nx = Math.max(0, Math.min(1, lx / rect.width));
-        const ny = Math.max(0, Math.min(1, ly / rect.height));
-        const dvx = (nx - mouse.tx) * 2.0;
-        const dvy = (ny - mouse.ty) * 2.0;
-        mouse.vx = dvx;
-        mouse.vy = dvy;
-        if (Math.hypot(dvx, dvy) > 0.002) {
-          mouse.angle = Math.atan2(dvy, dvx);
-        }
-        mouse.tx = nx;
-        mouse.ty = ny;
+        mouse.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        mouse.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
         mouse.targetActive = 1;
       }
     };
@@ -104,330 +138,291 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
         y: e.clientY - rect.top,
         startTime: time,
       });
-      if (ripples.length > 5) ripples.shift();
+      if (ripples.length > 4) ripples.shift();
     };
 
     const onPointerLeave = () => {
       mouse.targetActive = 0;
       mouse.tx = 0.68;
-      mouse.ty = 0.42;
+      mouse.ty = 0.48;
     };
 
     target?.addEventListener('pointermove', onPointerMove, { passive: true });
     target?.addEventListener('pointerdown', onPointerDown, { passive: true });
     target?.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-    const strandCount = 18;
+    /* Brillo ambiental suave y asimétrico (alejado del menú superior) */
+    const drawAmbientFrame = (dark: boolean) => {
+      const drift = time * 0.14;
+      const pools = [
+        {
+          x: width * (0.94 + Math.sin(drift) * 0.03),
+          y: height * (0.58 + Math.cos(drift * 0.8) * 0.05),
+          r: Math.max(width, height) * 0.42,
+          a: dark ? 0.13 : 0.085,
+        },
+        {
+          x: width * (0.10 + Math.cos(drift * 0.7) * 0.03),
+          y: height * (0.86 + Math.sin(drift * 0.6) * 0.04),
+          r: Math.max(width, height) * 0.34,
+          a: dark ? 0.09 : 0.055,
+        },
+      ];
+
+      for (const p of pools) {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(
+          0,
+          dark ? `rgba(140, 124, 255, ${p.a.toFixed(3)})` : `rgba(98, 70, 234, ${p.a.toFixed(3)})`
+        );
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+    };
 
     const drawFrame = () => {
       const dark = isDarkRef.current;
       ctx.clearRect(0, 0, width, height);
 
-      mouse.cx += (mouse.tx - mouse.cx) * 0.065;
-      mouse.cy += (mouse.ty - mouse.cy) * 0.065;
-      mouse.vx *= 0.91;
-      mouse.vy *= 0.91;
-      mouse.active += (mouse.targetActive - mouse.active) * 0.06;
+      mouse.cx += (mouse.tx - mouse.cx) * 0.085;
+      mouse.cy += (mouse.ty - mouse.cy) * 0.085;
+      mouse.active += (mouse.targetActive - mouse.active) * 0.07;
 
       for (let r = ripples.length - 1; r >= 0; r--) {
-        if (time - ripples[r].startTime > 2.4) {
-          ripples.splice(r, 1);
-        }
+        if (time - ripples[r].startTime > 3.1) ripples.splice(r, 1);
       }
 
       const mx = mouse.cx * width;
       const my = mouse.cy * height;
-      const speedBoost = Math.min(1, Math.hypot(mouse.vx, mouse.vy) * 20);
 
-      // Barrido luminoso diagonal muy sutil recorriendo todo el fondo
-      const sweepPos = ((time * 0.045) % 1.6) - 0.3;
-      const sweepGrad = ctx.createLinearGradient(
-        width * (sweepPos - 0.18),
-        0,
-        width * (sweepPos + 0.18),
-        height
-      );
-      sweepGrad.addColorStop(0, 'rgba(140, 124, 255, 0)');
-      sweepGrad.addColorStop(0.5, dark ? 'rgba(169, 157, 255, 0.035)' : 'rgba(98, 70, 234, 0.025)');
-      sweepGrad.addColorStop(1, 'rgba(140, 124, 255, 0)');
-      ctx.fillStyle = sweepGrad;
-      ctx.fillRect(0, 0, width, height);
+      drawAmbientFrame(dark);
 
-      // Arco arquitectónico del horizonte + marcas radiales lentas
-      ctx.save();
-      const arcCenterX = width * 0.56;
-      const arcCenterY = height * 1.38;
-      const arcRadius = Math.max(width, height) * 0.92;
+      const compact = isCompactViewport();
+      // Proporción exacta 3:1 para que ambos panales se aniden de forma simétrica
+      const rFront = compact ? 18 : 22;
+      const rBack = rFront * 3; // 54 en móvil, 66 en desktop
+
+      const ox = width * 0.5;
+      const oy = height * 0.52;
+
+      // Pulso autónomo sereno en la red macro (mantiene viva la escala grande sin distraer)
+      const ambientPeriod = 8.5;
+      const ambAge = time % ambientPeriod;
+      const ambOriginX = width * 0.72;
+      const ambOriginY = height * 0.48;
+      const ambFront = ambAge * 210;
+      const ambFade =
+        ambAge < 4.8 ? Math.sin((ambAge / 4.8) * Math.PI) * 0.42 : 0;
+
+      /* ──────────────────────────────────────────────────────────
+       * 1. CAPA DELANTERA FINA (base) — textura sutil y estable
+       * ────────────────────────────────────────────────────────── */
       ctx.beginPath();
-      ctx.arc(arcCenterX, arcCenterY, arcRadius, Math.PI * 1.14, Math.PI * 1.86);
-      const horizonGrad = ctx.createLinearGradient(width * 0.08, 0, width * 0.96, 0);
-      horizonGrad.addColorStop(0, 'rgba(140, 124, 255, 0)');
-      horizonGrad.addColorStop(0.5, dark ? 'rgba(169, 157, 255, 0.28)' : 'rgba(98, 70, 234, 0.22)');
-      horizonGrad.addColorStop(1, 'rgba(140, 124, 255, 0)');
-      ctx.strokeStyle = horizonGrad;
-      ctx.lineWidth = 1.25;
+      forEachHex(rFront, ox, oy, (cx, cy) => traceHexPath(cx, cy, rFront - 1.1));
+      ctx.strokeStyle = dark ? 'rgba(244, 243, 240, 0.044)' : 'rgba(20, 20, 19, 0.048)';
+      ctx.lineWidth = 0.62;
       ctx.stroke();
 
-      const phaseShift = (time * 0.014) % 0.085;
-      for (let a = Math.PI * 1.24 + phaseShift; a <= Math.PI * 1.76; a += 0.085) {
-        const cos = Math.cos(a);
-        const sin = Math.sin(a);
-        ctx.beginPath();
-        ctx.moveTo(arcCenterX + cos * (arcRadius - 5), arcCenterY + sin * (arcRadius - 5));
-        ctx.lineTo(arcCenterX + cos * (arcRadius + 5), arcCenterY + sin * (arcRadius + 5));
-        ctx.strokeStyle = dark ? 'rgba(244, 245, 247, 0.14)' : 'rgba(17, 19, 24, 0.11)';
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
+      /* 2. Iluminación táctil bajo el cursor sobre el panal fino (más sutil para no tapar el macro) */
+      if (mouse.active > 0.02) {
+        const hoverMicroRad = compact ? 135 : 175;
+        forEachHex(rFront, ox, oy, (cx, cy) => {
+          const dc = Math.hypot(cx - mx, cy - my);
+          if (dc < hoverMicroRad) {
+            const v = Math.pow(1 - dc / hoverMicroRad, 2.0) * mouse.active;
+            ctx.beginPath();
+            traceHexPath(cx, cy, rFront - 1.4);
+            ctx.fillStyle = dark
+              ? `rgba(148, 132, 255, ${(v * 0.085).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(v * 0.065).toFixed(3)})`;
+            ctx.fill();
+            ctx.strokeStyle = dark
+              ? `rgba(210, 198, 255, ${(v * 0.22).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(v * 0.19).toFixed(3)})`;
+            ctx.lineWidth = 0.68;
+            ctx.stroke();
+          }
+        });
       }
-      ctx.restore();
 
-      const step = width > 960 ? 24 : 18;
-
-      const computeY = (x: number, i: number) => {
-        const ratio = i / (strandCount - 1);
-        const diagonalLift = (x / width - 0.5) * -height * 0.15;
-        const baseY = height * (0.21 + ratio * 0.6) + diagonalLift;
-        const wave1 = Math.sin((x / width) * 3.7 + time * (0.48 + ratio * 0.18) + i * 0.4) * (19 + ratio * 23);
-        const wave2 = Math.cos((x / width) * 1.9 - time * 0.34 + i * 0.25) * 16;
-
-        const dx = x - mx;
-        const dy = baseY - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const radius = 340;
-        let warp = 0;
-        if (dist < radius) {
-          const falloff = Math.pow(1 - dist / radius, 2.1);
-          warp = (dy >= 0 ? 1 : -1) * falloff * (36 + 38 * mouse.active + 22 * speedBoost);
-        }
-
-        let rippleOffset = 0;
-        for (let r = 0; r < ripples.length; r++) {
-          const rip = ripples[r];
+      /* 3. Ola RÁPIDA (1.er tiempo) al hacer clic sobre el panal fino */
+      if (ripples.length > 0) {
+        for (const rip of ripples) {
           const age = time - rip.startTime;
-          const waveFront = age * 470;
-          const d = Math.hypot(x - rip.x, baseY - rip.y);
-          const band = Math.abs(d - waveFront);
-          if (band < 110) {
-            const env = (1 - band / 110) * Math.max(0, 1 - age / 2.4);
-            rippleOffset += Math.sin((d - waveFront) * 0.085) * env * 26;
-          }
-        }
+          if (age > 1.9) continue;
+          const fade = Math.max(0, 1 - age / 1.9);
+          const front = age * 490; // Rápida y ágil
 
-        return baseY + wave1 + wave2 + warp + rippleOffset;
-      };
-
-      // Velo de seda translúcido entre las hebras 4 y 11
-      ctx.save();
-      ctx.beginPath();
-      for (let x = -step; x <= width + step; x += step) {
-        const y = computeY(x, 4);
-        if (x === -step) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      for (let x = width + step; x >= -step; x -= step) {
-        const y = computeY(x, 11);
-        ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      const veilGrad = ctx.createLinearGradient(0, height * 0.22, width, height * 0.8);
-      if (dark) {
-        veilGrad.addColorStop(0, 'rgba(91, 70, 232, 0.015)');
-        veilGrad.addColorStop(0.5, 'rgba(140, 124, 255, 0.072)');
-        veilGrad.addColorStop(1, 'rgba(169, 157, 255, 0.015)');
-      } else {
-        veilGrad.addColorStop(0, 'rgba(98, 70, 234, 0.012)');
-        veilGrad.addColorStop(0.5, 'rgba(98, 70, 234, 0.054)');
-        veilGrad.addColorStop(1, 'rgba(120, 95, 247, 0.012)');
-      }
-      ctx.fillStyle = veilGrad;
-      ctx.fill();
-      ctx.restore();
-
-      const crestNodes: Array<{ x: number; y: number; dist: number }> = [];
-
-      for (let i = 0; i < strandCount; i++) {
-        const isHeroViolet = i === 5 || i === 8 || i === 12;
-        const isSoftLavender = i % 3 === 1;
-
-        const points: Array<{ x: number; y: number }> = [];
-        for (let x = -step; x <= width + step; x += step) {
-          const py = computeY(x, i);
-          points.push({ x, y: py });
-          if (isHeroViolet && x > width * 0.06 && x < width * 0.95 && Math.abs((x / step) % 5) < 0.5) {
-            const dist = Math.hypot(x - mx, py - my);
-            crestNodes.push({ x, y: py, dist });
-          }
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(points[0].x, points[0].y);
-        for (let p = 1; p < points.length - 1; p++) {
-          const xc = (points[p].x + points[p + 1].x) * 0.5;
-          const yc = (points[p].y + points[p + 1].y) * 0.5;
-          ctx.quadraticCurveTo(points[p].x, points[p].y, xc, yc);
-        }
-        const last = points[points.length - 1];
-        ctx.lineTo(last.x, last.y);
-
-        const alphaBase = dark
-          ? isHeroViolet
-            ? 0.45
-            : isSoftLavender
-              ? 0.2
-              : 0.09
-          : isHeroViolet
-            ? 0.4
-            : isSoftLavender
-              ? 0.18
-              : 0.085;
-
-        const strokeGrad = ctx.createLinearGradient(0, 0, width, 0);
-        const focusStop = Math.max(0.12, Math.min(0.88, mouse.cx));
-
-        if (isHeroViolet) {
-          strokeGrad.addColorStop(0, dark ? 'rgba(140, 124, 255, 0)' : 'rgba(98, 70, 234, 0)');
-          strokeGrad.addColorStop(0.2, dark ? `rgba(140, 124, 255, ${alphaBase})` : `rgba(98, 70, 234, ${alphaBase})`);
-          strokeGrad.addColorStop(
-            focusStop,
-            dark
-              ? `rgba(232, 226, 255, ${alphaBase + 0.34 * mouse.active})`
-              : `rgba(120, 95, 247, ${alphaBase + 0.28 * mouse.active})`
-          );
-          strokeGrad.addColorStop(0.84, dark ? `rgba(91, 70, 232, ${alphaBase * 0.85})` : `rgba(71, 47, 196, ${alphaBase * 0.85})`);
-          strokeGrad.addColorStop(1, dark ? 'rgba(140, 124, 255, 0)' : 'rgba(98, 70, 234, 0)');
-        } else if (isSoftLavender) {
-          strokeGrad.addColorStop(0, 'rgba(169, 157, 255, 0)');
-          strokeGrad.addColorStop(
-            focusStop,
-            dark
-              ? `rgba(181, 167, 255, ${alphaBase + 0.11 * mouse.active})`
-              : `rgba(120, 95, 247, ${alphaBase + 0.08 * mouse.active})`
-          );
-          strokeGrad.addColorStop(1, 'rgba(169, 157, 255, 0)');
-        } else {
-          strokeGrad.addColorStop(0, dark ? 'rgba(244, 245, 247, 0)' : 'rgba(17, 19, 24, 0)');
-          strokeGrad.addColorStop(0.5, dark ? `rgba(244, 245, 247, ${alphaBase})` : `rgba(17, 19, 24, ${alphaBase})`);
-          strokeGrad.addColorStop(1, dark ? 'rgba(244, 245, 247, 0)' : 'rgba(17, 19, 24, 0)');
-        }
-
-        ctx.strokeStyle = strokeGrad;
-        ctx.lineWidth = isHeroViolet ? 1.85 : isSoftLavender ? 1.05 : 0.75;
-        ctx.stroke();
-
-        if (i === 8) {
-          ctx.strokeStyle = dark ? 'rgba(169, 157, 255, 0.14)' : 'rgba(98, 70, 234, 0.1)';
-          ctx.lineWidth = 5.5;
-          ctx.stroke();
-        }
-      }
-
-      // Brújula orbital direccional que acompaña al cursor sobre el fondo del Hero
-      if (mouse.active > 0.03) {
-        ctx.save();
-        ctx.translate(mx, my);
-        ctx.rotate(time * 0.24 + mouse.angle * 0.35);
-        const ringR = 48 + speedBoost * 18;
-        ctx.beginPath();
-        ctx.arc(0, 0, ringR, 0, Math.PI * 2);
-        ctx.setLineDash([4, 7]);
-        ctx.strokeStyle = dark
-          ? `rgba(181, 167, 255, ${(mouse.active * 0.28).toFixed(3)})`
-          : `rgba(98, 70, 234, ${(mouse.active * 0.24).toFixed(3)})`;
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-
-        // Dos muescas cardinales de enfoque
-        ctx.setLineDash([]);
-        for (let k = 0; k < 2; k++) {
-          const a = k * Math.PI;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * (ringR - 4), Math.sin(a) * (ringR - 4));
-          ctx.lineTo(Math.cos(a) * (ringR + 6), Math.sin(a) * (ringR + 6));
-          ctx.strokeStyle = dark
-            ? `rgba(218, 210, 255, ${(mouse.active * 0.5).toFixed(3)})`
-            : `rgba(98, 70, 234, ${(mouse.active * 0.42).toFixed(3)})`;
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Nodos calibrados, filamentos magnéticos y resonancia entre crestas próximas al puntero
-      for (let n = 0; n < crestNodes.length; n++) {
-        const node = crestNodes[n];
-        const prox = node.dist < 225 && mouse.active > 0.04 ? (1 - node.dist / 225) * mouse.active : 0;
-
-        if (prox > 0.05) {
-          ctx.beginPath();
-          ctx.moveTo(node.x, node.y);
-          ctx.lineTo(mx, my);
-          ctx.strokeStyle = dark
-            ? `rgba(181, 167, 255, ${(prox * 0.28).toFixed(3)})`
-            : `rgba(98, 70, 234, ${(prox * 0.22).toFixed(3)})`;
-          ctx.lineWidth = 0.75;
-          ctx.stroke();
-
-          if (n + 1 < crestNodes.length) {
-            const next = crestNodes[n + 1];
-            if (Math.hypot(next.x - node.x, next.y - node.y) < 165) {
+          forEachHex(rFront, ox, oy, (cx, cy) => {
+            const band = Math.abs(Math.hypot(cx - rip.x, cy - rip.y) - front);
+            if (band < 48) {
+              const e = (1 - band / 48) * fade;
               ctx.beginPath();
-              ctx.moveTo(node.x, node.y);
-              ctx.lineTo(next.x, next.y);
+              traceHexPath(cx, cy, rFront - 1.3);
+              ctx.fillStyle = dark
+                ? `rgba(169, 157, 255, ${(e * 0.14).toFixed(3)})`
+                : `rgba(98, 70, 234, ${(e * 0.1).toFixed(3)})`;
+              ctx.fill();
               ctx.strokeStyle = dark
-                ? `rgba(220, 212, 255, ${(prox * 0.22).toFixed(3)})`
-                : `rgba(98, 70, 234, ${(prox * 0.18).toFixed(3)})`;
-              ctx.lineWidth = 0.6;
+                ? `rgba(220, 212, 255, ${(e * 0.36).toFixed(3)})`
+                : `rgba(98, 70, 234, ${(e * 0.28).toFixed(3)})`;
+              ctx.lineWidth = 0.8;
               ctx.stroke();
             }
+          });
+        }
+      }
+
+      /* ──────────────────────────────────────────────────────────
+       * 4. CAPA MACRO (se dibuja ENCIMA del relleno fino para que nunca desaparezca)
+       * ────────────────────────────────────────────────────────── */
+      ctx.beginPath();
+      forEachHex(rBack, ox, oy, (cx, cy) => traceHexPath(cx, cy, rBack - 2));
+      ctx.strokeStyle = dark ? 'rgba(155, 138, 255, 0.145)' : 'rgba(98, 70, 234, 0.12)';
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+
+      // Localizamos la celda macro exacta bajo el cursor para darle protagonismo de lente arquitectónica
+      let focusedMacro: { cx: number; cy: number; dist: number } | null = null;
+
+      forEachHex(rBack, ox, oy, (cx, cy, c, row) => {
+        const dc = Math.hypot(cx - mx, cy - my);
+        if (mouse.active > 0.05 && (!focusedMacro || dc < focusedMacro.dist)) {
+          focusedMacro = { cx, cy, dist: dc };
+        }
+
+        // Respuesta diferenciada en el radio del cursor: aristas macro se realzan con nitidez
+        const hoverMacroRad = compact ? 185 : 240;
+        const hoverE =
+          mouse.active > 0.02 && dc < hoverMacroRad
+            ? Math.pow(1 - dc / hoverMacroRad, 1.6) * mouse.active
+            : 0;
+
+        // Pulso autónomo sereno
+        let ambE = 0;
+        if (ambFade > 0.01) {
+          const band = Math.abs(Math.hypot(cx - ambOriginX, cy - ambOriginY) - ambFront);
+          if (band < 72) {
+            ambE = (1 - band / 72) * ambFade;
           }
         }
 
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, 1.35 + prox * 1.65, 0, Math.PI * 2);
-        ctx.fillStyle = dark
-          ? `rgba(228, 222, 255, ${(0.24 + prox * 0.72).toFixed(3)})`
-          : `rgba(98, 70, 234, ${(0.24 + prox * 0.64).toFixed(3)})`;
-        ctx.fill();
-      }
+        // Ola LENTA Y ESTRUCTURAL (2.º tiempo, retardo real de 0.18s)
+        let clickE = 0;
+        for (const rip of ripples) {
+          const macroAge = time - rip.startTime - 0.18;
+          if (macroAge < 0 || macroAge > 2.8) continue;
+          const macroFade = Math.max(0, 1 - macroAge / 2.8);
+          const macroFront = macroAge * 320; // Claramente más lenta y profunda que la fina (490 px/s)
+          const band = Math.abs(Math.hypot(cx - rip.x, cy - rip.y) - macroFront);
+          if (band < 74) {
+            clickE = Math.max(clickE, (1 - band / 74) * macroFade);
+          }
+        }
 
-      // Partículas luminosas flotando a lo largo de la escena (sin cuadrícula)
-      for (let s = 0; s < 24; s++) {
-        const px = ((s * 0.161 + time * (0.008 + (s % 4) * 0.0035)) % 1.08 - 0.04) * width;
-        const py = height * (0.14 + ((s * 0.31) % 0.72)) + Math.sin(time * 0.68 + s) * 16;
-        const dist = Math.hypot(px - mx, py - my);
-        const boost = dist < 230 && mouse.active > 0.05 ? (1 - dist / 230) * 0.52 * mouse.active : 0;
-        const dotAlpha = (dark ? 0.18 : 0.15) + boost;
-        ctx.beginPath();
-        ctx.arc(px, py, (s % 2 === 0 ? 1.2 : 0.85) + boost * 1.25, 0, Math.PI * 2);
-        ctx.fillStyle = dark
-          ? `rgba(220, 212, 255, ${dotAlpha.toFixed(3)})`
-          : `rgba(98, 70, 234, ${dotAlpha.toFixed(3)})`;
-        ctx.fill();
-      }
+        const edgeEnergy = Math.min(1, Math.max(hoverE * 0.72, ambE, clickE));
 
-      // Doble onda de choque al hacer clic
-      for (let r = 0; r < ripples.length; r++) {
-        const rip = ripples[r];
-        const age = time - rip.startTime;
-        const radius = age * 470;
-        const alpha = Math.max(0, 1 - age / 2.4) * 0.48;
-        if (alpha > 0.01) {
+        if (edgeEnergy > 0.06) {
           ctx.beginPath();
-          ctx.arc(rip.x, rip.y, radius, 0, Math.PI * 2);
+          traceHexPath(cx, cy, rBack - 2);
           ctx.strokeStyle = dark
-            ? `rgba(181, 167, 255, ${alpha.toFixed(3)})`
-            : `rgba(98, 70, 234, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.25;
+            ? `rgba(218, 210, 255, ${(0.14 + edgeEnergy * 0.54).toFixed(3)})`
+            : `rgba(98, 70, 234, ${(0.12 + edgeEnergy * 0.46).toFixed(3)})`;
+          ctx.lineWidth = 1.05 + edgeEnergy * 0.9;
           ctx.stroke();
 
-          if (radius > 34) {
+          // Contorno interior sutil únicamente durante la ola de clic (distingue aún más el macro)
+          if (clickE > 0.18) {
             ctx.beginPath();
-            ctx.arc(rip.x, rip.y, radius - 26, 0, Math.PI * 2);
+            traceHexPath(cx, cy, (rBack - 2) * 0.82);
             ctx.strokeStyle = dark
-              ? `rgba(244, 245, 247, ${(alpha * 0.42).toFixed(3)})`
-              : `rgba(71, 47, 196, ${(alpha * 0.35).toFixed(3)})`;
+              ? `rgba(181, 167, 255, ${(clickE * 0.32).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(clickE * 0.25).toFixed(3)})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
+          }
+        }
+
+        // Vértice estructural simétrico sobre la red macro
+        const vx = cx + (rBack - 2);
+        const vy = cy;
+        const isPrimaryVertex = Math.abs(c + row) % 2 === 0;
+        const tw = 0.58 + 0.42 * Math.sin(time * 0.75 + c * 1.1 + row * 0.9);
+        const vertexBoost = Math.max(hoverE * 0.65, ambE * 0.8, clickE);
+
+        if (isPrimaryVertex || vertexBoost > 0.12) {
+          const alpha = Math.min(0.95, (isPrimaryVertex ? 0.26 * tw : 0) + vertexBoost * 0.72);
+          const rad = (isPrimaryVertex ? 1.15 + tw * 0.45 : 0.95) + vertexBoost * 1.35;
+          ctx.fillStyle = dark
+            ? `rgba(232, 226, 255, ${alpha.toFixed(3)})`
+            : `rgba(98, 70, 234, ${(alpha * 0.88).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(vx, vy, rad, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (clickE > 0.24) {
+            drawOpticalCross(
+              vx,
+              vy,
+              rad * 2.8,
+              dark
+                ? `rgba(228, 222, 255, ${(clickE * 0.58).toFixed(3)})`
+                : `rgba(98, 70, 234, ${(clickE * 0.48).toFixed(3)})`
+            );
+          }
+        }
+      });
+
+      /* 5. Enfoque de precisión sobre la celda macro exacta bajo el cursor (anillo interior + 6 vértices) */
+      if (focusedMacro !== null) {
+        const fm: { cx: number; cy: number; dist: number } = focusedMacro;
+        if (fm.dist < rBack * 1.15) {
+          const focusStrength = Math.max(0, 1 - fm.dist / (rBack * 1.15)) * mouse.active;
+          if (focusStrength > 0.08) {
+            const rad = rBack - 2;
+
+            // Arista exterior clara
+            ctx.beginPath();
+            traceHexPath(fm.cx, fm.cy, rad);
+            ctx.strokeStyle = dark
+              ? `rgba(232, 226, 255, ${(focusStrength * 0.55).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(focusStrength * 0.48).toFixed(3)})`;
+            ctx.lineWidth = 1.45;
+            ctx.stroke();
+
+            // Anillo interior arquitectónico (74%)
+            ctx.beginPath();
+            traceHexPath(fm.cx, fm.cy, rad * 0.74);
+            ctx.strokeStyle = dark
+              ? `rgba(181, 167, 255, ${(focusStrength * 0.28).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(focusStrength * 0.24).toFixed(3)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+
+            // Sus 6 vértices reales encendidos (3 con mini-cruz óptica)
+            for (let k = 0; k < 6; k++) {
+              const a = (Math.PI / 3) * k;
+              const kx = fm.cx + Math.cos(a) * rad;
+              const ky = fm.cy + Math.sin(a) * rad;
+              ctx.beginPath();
+              ctx.arc(kx, ky, 1.5 + focusStrength * 0.9, 0, Math.PI * 2);
+              ctx.fillStyle = dark
+                ? `rgba(244, 240, 255, ${(focusStrength * 0.85).toFixed(3)})`
+                : `rgba(98, 70, 234, ${(focusStrength * 0.75).toFixed(3)})`;
+              ctx.fill();
+
+              if (k % 2 === 0) {
+                drawOpticalCross(
+                  kx,
+                  ky,
+                  4.5,
+                  dark
+                    ? `rgba(220, 212, 255, ${(focusStrength * 0.42).toFixed(3)})`
+                    : `rgba(98, 70, 234, ${(focusStrength * 0.36).toFixed(3)})`
+                );
+              }
+            }
           }
         }
       }
@@ -435,20 +430,48 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
 
     drawFrameRef.current = drawFrame;
 
-    if (prefersReduced) {
-      drawFrame();
-    } else {
+    let onScreen = true;
+    const startLoop = () => {
+      if (prefersReduced || rafId) return;
       const loop = () => {
         time += 0.015;
         drawFrame();
         rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
+    };
+    const stopLoop = () => {
+      if (!rafId) return;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+    const syncLoop = () => {
+      if (onScreen && !document.hidden) startLoop();
+      else stopLoop();
+    };
+    const onVisibilityChange = () => syncLoop();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    let io: IntersectionObserver | null = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          onScreen = entries[0]?.isIntersecting ?? true;
+          syncLoop();
+        },
+        { threshold: 0.01 }
+      );
+      io.observe(canvas);
     }
+
+    if (prefersReduced) drawFrame();
+    else startLoop();
 
     return () => {
       drawFrameRef.current = null;
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       ro.disconnect();
       target?.removeEventListener('pointermove', onPointerMove);
       target?.removeEventListener('pointerdown', onPointerDown);
@@ -461,8 +484,10 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
       style={{
-        maskImage: 'linear-gradient(to bottom, black 78%, rgba(0, 0, 0, 0.5) 94%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(to bottom, black 78%, rgba(0, 0, 0, 0.5) 94%, transparent 100%)',
+        maskImage:
+          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.22) 11%, black 22%, black 78%, rgba(0, 0, 0, 0.45) 94%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.22) 11%, black 22%, black 78%, rgba(0, 0, 0, 0.45) 94%, transparent 100%)',
       }}
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />

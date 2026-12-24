@@ -27,10 +27,28 @@ function XBrandMark({ className = 'w-3 h-3' }: { className?: string }) {
   );
 }
 
+function TikTokMark({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2 6.34 6.34 0 009.49 21.5a6.34 6.34 0 006.34-6.34V8.76a8.26 8.26 0 004.76 1.5v-3.4a4.85 4.85 0 01-1-.17z" />
+    </svg>
+  );
+}
+
+function FacebookMark({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.96c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.16H7.7v3h2.66v8h3.14z" />
+    </svg>
+  );
+}
+
 function ModalSocialIcon({ platform }: { platform: ProjectSocialPlatform }) {
   if (platform === 'x') return <XBrandMark className="w-3 h-3" />;
   if (platform === 'instagram') return <Instagram className="w-3.5 h-3.5" aria-hidden="true" />;
   if (platform === 'youtube') return <Youtube className="w-3.5 h-3.5" aria-hidden="true" />;
+  if (platform === 'tiktok') return <TikTokMark className="w-3.5 h-3.5" />;
+  if (platform === 'facebook') return <FacebookMark className="w-3.5 h-3.5" />;
   return <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />;
 }
 

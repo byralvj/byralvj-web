@@ -37,7 +37,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'La geografía no limita el criterio técnico ni la ambición ética. Construir desde Bolivia nos obliga a mirar el software desde necesidades reales.',
       en: 'Geography does not limit technical rigor or ethical ambition. Building from Bolivia keeps software grounded in real human needs.',
     },
-    coverImage: '/src/assets/images/journal_cochabamba_cover_1795730338228.jpg',
+    coverImage: '/src/assets/images/journal_cochabamba_cover_1795730338228.avif',
     coverAlt: {
       es: 'Estudio de arquitectura y madera frente a las montañas del Tunari entre niebla al amanecer en Cochabamba',
       en: 'Concrete and timber studio overlooking the misty Tunari mountains at dawn in Cochabamba',
@@ -56,11 +56,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         paragraphs: {
           es: [
             'Gran parte de la industria tecnológica contemporánea se diseña en burbujas desconectadas de la vida cotidiana de la mayoría del planeta. Cuando un producto nace lejos de esos centros habituales, la primera pregunta deja de ser cómo replicar tendencias y pasa a ser qué problema real merece atención.',
-            'En Cochabamba convivimos con redes comunitarias cercanas, comercios locales que sostienen barrios enteros y una relación directa con nuestro entorno natural. Esa escala humana moldea la manera en que pensamos cada proyecto en BYRALVJ. Nacida en Bolivia, construida para el mundo: nuestra ambición es global sin perder las raíces.',
+            'En Cochabamba convivimos con redes comunitarias cercanas, comercios locales que sostienen barrios enteros y una relación directa con nuestro entorno natural. Esa escala humana moldea la manera en que pensamos cada proyecto en ByralVJ. Nacida en Bolivia, construida para el mundo: nuestra ambición es global sin perder las raíces.',
           ],
           en: [
             'Much of modern software is designed inside bubbles detached from everyday life across most of the world. When technology starts outside traditional hubs, the first question stops being how to copy trends and becomes which real problem deserves care.',
-            'In Cochabamba, we live alongside tight-knit communities, neighborhood businesses, and a direct relationship with our natural surroundings. That human scale shapes every decision inside BYRALVJ. Born in Bolivia, built for the world: our ambition is global without losing our roots.',
+            'In Cochabamba, we live alongside tight-knit communities, neighborhood businesses, and a direct relationship with our natural surroundings. That human scale shapes every decision inside ByralVJ. Born in Bolivia, built for the world: our ambition is global without losing our roots.',
           ],
         },
       },
@@ -96,7 +96,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'NEXO busca conectar personas, empresas, actividades, oportunidades, productos, servicios y lugares. Definir sus límites actuales es tan importante como imaginar su alcance.',
       en: 'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places. Defining its current limits matters as much as imagining its reach.',
     },
-    coverImage: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
+    coverImage: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
     coverAlt: {
       es: 'Mesa de taller de cerámica artesanal con vasijas de gres y lino natural bajo luz de ventana',
       en: 'Artisan ceramic studio table with stoneware vessels and natural linen under soft window light',
@@ -155,7 +155,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'BYLE es una iniciativa de investigación y construcción sobre sintaxis, semántica, modelo de ejecución, compiladores y herramientas. Sin afirmaciones de rendimiento sin evidencia.',
       en: 'BYLE is a research and build initiative on syntax, semantics, execution model, compilers, and tooling. No performance claims without evidence.',
     },
-    coverImage: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
+    coverImage: '/src/assets/images/journal_byle_cover_1795730338262.avif',
     coverAlt: {
       es: 'Estudio isométrico de bloques metálicos anodizados y retículas estructurales sobre superficie oscura',
       en: 'Isometric architectural study of anodized metal blocks and precision lattice structures on dark matte surface',
@@ -190,7 +190,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           es: [
-            'Todo ejemplo mostrado en BYRALVJ sobre BYLE es ilustrativo. Aún no existe un compilador público ni una especificación definitiva; exploramos sintaxis, semántica, ejecución y herramientas antes de fijar decisiones irreversibles.',
+            'Todo ejemplo mostrado en ByralVJ sobre BYLE es ilustrativo. Aún no existe un compilador público ni una especificación definitiva; exploramos sintaxis, semántica, ejecución y herramientas antes de fijar decisiones irreversibles.',
           ],
           en: [
             'Every example of BYLE shown on this site is illustrative. There is no public compiler or final specification yet; we explore syntax, semantics, execution, and tooling before locking in irreversible decisions.',
@@ -212,7 +212,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'BYOS es la visión futura de un sistema operativo o entorno computacional propio, con espacios de trabajo, componentes combinables y objetos digitales.',
       en: 'BYOS is the future vision for an operating system or computational environment of our own, with workspaces, combinable components, and digital objects.',
     },
-    coverImage: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
+    coverImage: '/src/assets/images/journal_byos_cover_1795730338815.avif',
     coverAlt: {
       es: 'Planos de vidrio esmerilado translúcido y monolitos oscuros en equilibrio espacial bajo luz cenital',
       en: 'Frosted translucent glass planes and dark matte monoliths balanced in soft gallery skylight',
@@ -269,7 +269,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'La precisión visual no es adorno: es respeto por el tiempo, la vista y la comprensión de quien está frente a la pantalla.',
       en: 'Visual precision is not ornament: it is respect for the time, attention, and comprehension of the person at the screen.',
     },
-    coverImage: '/src/assets/images/journal_people_cover_1795730339430.jpg',
+    coverImage: '/src/assets/images/journal_people_cover_1795730339430.avif',
     coverAlt: {
       es: 'Luz natural de la mañana sobre una mesa de nogal oscuro con un cuaderno abierto junto a una ventana',
       en: 'Morning daylight falling across a dark walnut desk with an open linen notebook beside a tall window',
@@ -287,11 +287,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           es: [
-            'Las personas deben ser protagonistas de la tecnología, no recursos que compiten por atención. En BYRALVJ procuramos que los productos ayuden a actuar, decidir, aprender y colaborar, con autonomía, privacidad y control.',
+            'Las personas deben ser protagonistas de la tecnología, no recursos que compiten por atención. En ByralVJ procuramos que los productos ayuden a actuar, decidir, aprender y colaborar, con autonomía, privacidad y control.',
             'Una jerarquía clara, el respeto al teclado y la reducción de ruido visual son formas concretas de cuidar el tiempo y la comprensión de quien usa una herramienta.',
           ],
           en: [
-            'People should be protagonists of technology, not resources competing for attention. At BYRALVJ we aim for products that help people act, decide, learn, and collaborate, with autonomy, privacy, and control.',
+            'People should be protagonists of technology, not resources competing for attention. At ByralVJ we aim for products that help people act, decide, learn, and collaborate, with autonomy, privacy, and control.',
             'Clear hierarchy, keyboard respect, and reduced visual noise are concrete ways to care for people’s time and understanding.',
           ],
         },

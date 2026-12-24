@@ -31,7 +31,7 @@ import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { STUDIO_LOCATION_CONFIG, StudioLocationMap } from '../components/ui/StudioLocationMap';
 import { CircuitTraceDivider2D, SiliconPinMicro2D } from '../components/ui/TechSvgDetails';
 import { CAREER_OPEN_ROLES, type CareerCategory } from '../content/careers';
-import { CONTACT_EMAIL_PLACEHOLDER } from '../content/site';
+import { CONTACT_EMAIL } from '../content/site';
 import { useI18n } from '../lib/i18n';
 import { Link, useRouter } from '../lib/router';
 import { useSound } from '../lib/sound';
@@ -125,10 +125,10 @@ export function ContactPage() {
     {
       id: 'general',
       label: t('General', 'General'),
-      subEs: 'BYRALVJ',
-      subEn: 'BYRALVJ',
-      placeholderEs: 'Ej. Hola equipo BYRALVJ, me gustaría conversar sobre sus servicios, productos o una reunión presencial...',
-      placeholderEn: 'e.g. Hello BYRALVJ team, I would like to discuss your products, services, or a meeting...',
+      subEs: 'ByralVJ',
+      subEn: 'ByralVJ',
+      placeholderEs: 'Ej. Hola equipo ByralVJ, me gustaría conversar sobre sus servicios, productos o una reunión presencial...',
+      placeholderEn: 'e.g. Hello ByralVJ team, I would like to discuss your products, services, or a meeting...',
     },
     {
       id: 'nexo',
@@ -159,7 +159,7 @@ export function ContactPage() {
       label: t('Alianza', 'Partner'),
       subEs: 'Empresa / Prensa',
       subEn: 'Business / Press',
-      placeholderEs: 'Ej. Represento a una empresa o institución y queremos proponer una alianza estratégica con BYRALVJ...',
+      placeholderEs: 'Ej. Represento a una empresa o institución y queremos proponer una alianza estratégica con ByralVJ...',
       placeholderEn: 'e.g. I represent an organization or company and would like to propose a strategic partnership...',
     },
     {
@@ -167,8 +167,8 @@ export function ContactPage() {
       label: t('Convocatoria', 'Careers'),
       subEs: 'Postular a puesto',
       subEn: 'Open roles',
-      placeholderEs: 'Ej. Quiero postular a una de las convocatorias activas de BYRALVJ...',
-      placeholderEn: 'e.g. I would like to apply for one of BYRALVJ’s open positions...',
+      placeholderEs: 'Ej. Quiero postular a una de las convocatorias activas de ByralVJ...',
+      placeholderEn: 'e.g. I would like to apply for one of ByralVJ’s open positions...',
     },
   ];
 
@@ -210,7 +210,7 @@ export function ContactPage() {
       playCue('confirm');
       showToast(
         t('Mensaje preparado', 'Message prepared'),
-        t('Gracias por escribir a BYRALVJ.', 'Thank you for reaching out to BYRALVJ.'),
+        t('Gracias por escribir a ByralVJ.', 'Thank you for reaching out to ByralVJ.'),
         'success'
       );
     }, 420);
@@ -239,7 +239,7 @@ export function ContactPage() {
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--violet)]">
               <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <ScrambleText
-                text={t('Ubicación & Contacto Directo · Cochabamba, Bolivia', 'Location & Direct Contact · Cochabamba, Bolivia')}
+                text={t('Contacto Directo · Cochabamba, Bolivia', 'Direct Contact · Cochabamba, Bolivia')}
                 mode="scramble"
                 trigger="mount"
                 duration={380}
@@ -250,7 +250,7 @@ export function ContactPage() {
 
             <h1 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-balance">
               <ScrambleText
-                text={t('Encuéntranos y comunícate directo con BYRALVJ.', 'Find us and reach BYRALVJ directly.')}
+                text={t('Comunícate directo con ByralVJ.', 'Reach ByralVJ directly.')}
                 mode="typewriter"
                 trigger="mount"
                 delay={30}
@@ -301,27 +301,50 @@ export function ContactPage() {
                   </span>
                   <div className="space-y-1 min-w-0">
                     <p className="font-mono text-[11px] text-[var(--violet)]">
-                      {t('Ubicación', 'Location')}
+                      {t('Ubicación física', 'Physical location')}
                     </p>
-                    <p className="font-display font-medium text-base text-[var(--text)]">
-                      {locale === 'es' ? STUDIO_LOCATION_CONFIG.districtEs : STUDIO_LOCATION_CONFIG.districtEn}
-                    </p>
-                    <p className="font-mono text-xs text-[var(--text-muted)]">
-                      {STUDIO_LOCATION_CONFIG.city} · {STUDIO_LOCATION_CONFIG.lat.toFixed(4)}°, {STUDIO_LOCATION_CONFIG.lng.toFixed(4)}°
-                    </p>
+                    {STUDIO_LOCATION_CONFIG.hasPhysicalStudio ? (
+                      <>
+                        <p className="font-display font-medium text-base text-[var(--text)]">
+                          {locale === 'es' ? STUDIO_LOCATION_CONFIG.districtEs : STUDIO_LOCATION_CONFIG.districtEn}
+                        </p>
+                        <p className="font-mono text-xs text-[var(--text-muted)]">
+                          {STUDIO_LOCATION_CONFIG.city} · {STUDIO_LOCATION_CONFIG.lat.toFixed(4)}°, {STUDIO_LOCATION_CONFIG.lng.toFixed(4)}°
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-display font-medium text-base text-[var(--text)]">
+                          {t('Estudio físico · Próximamente', 'Physical studio · Coming soon')}
+                        </p>
+                        <p className="text-xs text-[var(--text-2)] leading-relaxed">
+                          {t(
+                            'Todavía no tenemos un local abierto al público. Publicaremos la dirección exacta y el mapa cuando inauguremos nuestro espacio en Cochabamba.',
+                            'We do not have a space open to the public yet. The exact address and map will be published once our studio opens in Cochabamba.'
+                          )}
+                        </p>
+                      </>
+                    )}
                   </div>
                 </div>
 
-                <a
-                  href={STUDIO_LOCATION_CONFIG.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playCue('tap')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--violet)]/60 font-mono text-[11px] text-[var(--text)] transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Navigation className="w-3 h-3 text-[var(--violet)]" aria-hidden="true" />
-                  <span>{t('Cómo llegar', 'Directions')}</span>
-                </a>
+                {STUDIO_LOCATION_CONFIG.hasPhysicalStudio ? (
+                  <a
+                    href={STUDIO_LOCATION_CONFIG.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => playCue('tap')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--violet)]/60 font-mono text-[11px] text-[var(--text)] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Navigation className="w-3 h-3 text-[var(--violet)]" aria-hidden="true" />
+                    <span>{t('Cómo llegar', 'Directions')}</span>
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[var(--violet)]/35 bg-[var(--violet)]/10 font-mono text-[11px] text-[var(--violet)] whitespace-nowrap shrink-0">
+                    <Clock className="w-3 h-3" aria-hidden="true" />
+                    <span>{t('Próximamente', 'Coming soon')}</span>
+                  </span>
+                )}
               </div>
 
               {/* 2. Correo y contacto directo */}
@@ -335,10 +358,10 @@ export function ContactPage() {
                       {t('Correo electrónico oficial', 'Official email')}
                     </p>
                     <a
-                      href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="font-mono text-base font-medium text-[var(--text)] hover:text-[var(--violet)] transition-colors block truncate mt-0.5"
                     >
-                      {CONTACT_EMAIL_PLACEHOLDER}
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -346,14 +369,14 @@ export function ContactPage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={() => handleCopyText(CONTACT_EMAIL_PLACEHOLDER, t('Correo copiado', 'Email copied'))}
+                    onClick={() => handleCopyText(CONTACT_EMAIL, t('Correo copiado', 'Email copied'))}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[var(--border)] bg-[var(--bg-inset)] font-mono text-[11px] text-[var(--text-2)] hover:text-[var(--text)] hover:border-[var(--violet)]/55 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Copy className="w-3 h-3" aria-hidden="true" />
                     <span>{t('Copiar', 'Copy')}</span>
                   </button>
                   <a
-                    href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
+                    href={`mailto:${CONTACT_EMAIL}`}
                     onClick={() => playCue('tap')}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] bg-[#111318] text-[#F6F6F2] dark:bg-[#F4F5F7] dark:text-[#08090B] font-mono text-[11px] font-medium hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
                   >
@@ -418,10 +441,10 @@ export function ContactPage() {
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 font-mono text-xs text-[var(--violet)]">
               <SiliconPinMicro2D className="w-3.5 h-3.5 shrink-0" />
-              <span>{t('Convocatoria abierta · Únete al equipo BYRALVJ', 'Active recruitment · Join the BYRALVJ team')}</span>
+              <span>{t('Convocatoria abierta · Únete al equipo ByralVJ', 'Active recruitment · Join the ByralVJ team')}</span>
             </div>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-              {t('Puestos en convocatoria para escalar BYRALVJ', 'Open positions shaping what BYRALVJ builds next')}
+              {t('Puestos en convocatoria para escalar ByralVJ', 'Open positions shaping what ByralVJ builds next')}
             </h2>
             <p className="text-sm text-[var(--text-2)] leading-relaxed">
               {t(
@@ -562,7 +585,7 @@ export function ContactPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <p className="font-mono text-xs text-[var(--violet)]">
-              {t('Mensaje directo · BYRALVJ', 'Direct message · BYRALVJ')}
+              {t('Mensaje directo · ByralVJ', 'Direct message · ByralVJ')}
             </p>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
               {t('Envíanos una consulta o propuesta', 'Send us an inquiry or proposal')}
@@ -604,8 +627,8 @@ export function ContactPage() {
                 </h3>
                 <p className="text-sm text-[var(--text-2)] max-w-md mx-auto leading-relaxed">
                   {t(
-                    'Hemos estructurado tu consulta para BYRALVJ. Ábrela directamente en tu cliente de correo o copia el resumen completo.',
-                    'We structured your note for BYRALVJ. Open it directly in your mail app or copy the complete brief.'
+                    'Hemos estructurado tu consulta para ByralVJ. Ábrela directamente en tu cliente de correo o copia el resumen completo.',
+                    'We structured your note for ByralVJ. Open it directly in your mail app or copy the complete brief.'
                   )}
                 </p>
               </div>
@@ -616,7 +639,7 @@ export function ContactPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <a
-                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(`[BYRALVJ · ${activeTopicObj.label}] ${name}`)}&body=${encodeURIComponent(formattedBrief)}`}
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[ByralVJ · ${activeTopicObj.label}] ${name}`)}&body=${encodeURIComponent(formattedBrief)}`}
                   className="inline-flex items-center gap-2 h-10 px-4 rounded-[8px] bg-[#111318] text-[#F6F6F2] dark:bg-[#F4F5F7] dark:text-[#08090B] text-xs font-medium hover:opacity-90 transition-opacity"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -887,7 +910,7 @@ export function ContactPage() {
                 </Button>
                 <span className="font-mono text-[11px] text-[var(--text-muted)]">
                   {t('Canal directo:', 'Direct inbox:')}{' '}
-                  <span className="text-[var(--text-2)]">{CONTACT_EMAIL_PLACEHOLDER}</span>
+                  <span className="text-[var(--text-2)]">{CONTACT_EMAIL}</span>
                 </span>
               </div>
             </form>

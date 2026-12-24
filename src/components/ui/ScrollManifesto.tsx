@@ -31,14 +31,18 @@ function ManifestoWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.28, 1]);
-  const y = useTransform(progress, range, [8, 0]);
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  const y = useTransform(progress, range, [14, 0]);
+  const scale = useTransform(progress, range, [0.95, 1]);
+  const rotateX = useTransform(progress, range, [26, 0]);
+  const blur = useTransform(progress, range, [8, 0]);
+  const filter = useTransform(blur, (value) => `blur(${value}px)`);
   const isAccent = ACCENT_TERMS.has(word.toLowerCase());
 
   return (
     <motion.span
-      style={{ opacity, y }}
-      className={`inline-block mr-[0.26em] will-change-transform ${
+      style={{ opacity, y, scale, rotateX, filter, transformPerspective: 700 }}
+      className={`inline-block mr-[0.26em] will-change-transform origin-bottom ${
         isAccent ? 'text-[var(--violet)] dark:text-[var(--violet-soft)]' : 'text-[var(--text)]'
       }`}
     >

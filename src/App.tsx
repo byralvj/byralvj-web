@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
@@ -12,18 +12,23 @@ import { RouterProvider, useRouter } from './lib/router';
 import { SoundProvider, useSound } from './lib/sound';
 import { ThemeProvider } from './lib/theme';
 import { ToastProvider, useToast } from './lib/toast';
-import { AboutPage } from './pages/AboutPage';
-import { BylePage } from './pages/BylePage';
-import { ByosPage } from './pages/ByosPage';
-import { CareersPage } from './pages/CareersPage';
-import { ContactPage } from './pages/ContactPage';
-import { DesignSystemPage } from './pages/DesignSystemPage';
-import { EcosystemPage } from './pages/EcosystemPage';
 import { HomePage } from './pages/HomePage';
-import { JournalArticlePage, JournalPage } from './pages/JournalPage';
-import { NexoPage } from './pages/NexoPage';
-import { TechnologyPage } from './pages/TechnologyPage';
-import { NotFoundPage, PrivacyPage, TermsPage } from './pages/UtilityPages';
+
+// Secondary routes are code-split so the landing page only ships what it needs.
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const BylePage = lazy(() => import('./pages/BylePage').then((m) => ({ default: m.BylePage })));
+const ByosPage = lazy(() => import('./pages/ByosPage').then((m) => ({ default: m.ByosPage })));
+const CareersPage = lazy(() => import('./pages/CareersPage').then((m) => ({ default: m.CareersPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const DesignSystemPage = lazy(() => import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })));
+const EcosystemPage = lazy(() => import('./pages/EcosystemPage').then((m) => ({ default: m.EcosystemPage })));
+const JournalPage = lazy(() => import('./pages/JournalPage').then((m) => ({ default: m.JournalPage })));
+const JournalArticlePage = lazy(() => import('./pages/JournalPage').then((m) => ({ default: m.JournalArticlePage })));
+const NexoPage = lazy(() => import('./pages/NexoPage').then((m) => ({ default: m.NexoPage })));
+const TechnologyPage = lazy(() => import('./pages/TechnologyPage').then((m) => ({ default: m.TechnologyPage })));
+const NotFoundPage = lazy(() => import('./pages/UtilityPages').then((m) => ({ default: m.NotFoundPage })));
+const PrivacyPage = lazy(() => import('./pages/UtilityPages').then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/UtilityPages').then((m) => ({ default: m.TermsPage })));
 
 function AppShell() {
   const { pathname, navigate, setDocumentMeta } = useRouter();
@@ -47,7 +52,7 @@ function AppShell() {
   // Subtle console greeting (M31)
   useEffect(() => {
     console.info(
-      '%cBYRALVJ%c — Build Your Reality. Advance Life.\nNacida en Bolivia. Construida para el mundo. Desde Cochabamba, explora /ecosystem o /about.',
+      '%cByralVJ%c — Build Your Reality. Advance Life.\nNacida en Bolivia. Construida para el mundo. Desde Cochabamba, explora /ecosystem o /about.',
       'font-weight:700;color:#8C7CFF;font-size:14px;',
       'color:#979EAA;font-size:12px;'
     );
@@ -56,57 +61,57 @@ function AppShell() {
   // Per-route SEO metadata + aria-live focus management (M04, M07, M08)
   useEffect(() => {
     const descBase = t(
-      'BYRALVJ es una empresa tecnológica nacida en Bolivia con visión global. Desarrollamos tecnología para construir nuevas posibilidades, resolver problemas y hacer avanzar la vida.',
-      'BYRALVJ is a technology company born in Bolivia with a global vision. We build technology to create new possibilities, solve real problems, and advance life.'
+      'ByralVJ es una empresa tecnológica nacida en Bolivia con visión global. Desarrollamos tecnología para construir nuevas posibilidades, resolver problemas y hacer avanzar la vida.',
+      'ByralVJ is a technology company born in Bolivia with a global vision. We build technology to create new possibilities, solve real problems, and advance life.'
     );
 
-    let title = 'BYRALVJ';
+    let title = 'ByralVJ';
     if (pathname === '/') {
-      title = t('BYRALVJ — Build Your Reality. Advance Life.', 'BYRALVJ — Build Your Reality. Advance Life.');
+      title = t('ByralVJ — Build Your Reality. Advance Life.', 'ByralVJ — Build Your Reality. Advance Life.');
       setDocumentMeta(title, descBase);
     } else if (pathname === '/about') {
-      title = `BYRALVJ — ${t('Nosotros', 'About')}`;
+      title = `ByralVJ — ${t('Nosotros', 'About')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/ecosystem') {
-      title = `BYRALVJ — ${t('Ecosistema', 'Ecosystem')}`;
-      setDocumentMeta(title, t('NEXO, BYLE y BYOS: el ecosistema de iniciativas de BYRALVJ.', 'NEXO, BYLE, and BYOS: the BYRALVJ ecosystem of initiatives.'));
+      title = `ByralVJ — ${t('Ecosistema', 'Ecosystem')}`;
+      setDocumentMeta(title, t('NEXO, BYLE y BYOS: el ecosistema de iniciativas de ByralVJ.', 'NEXO, BYLE, and BYOS: the ByralVJ ecosystem of initiatives.'));
     } else if (pathname === '/products/nexo') {
-      title = 'NEXO — BYRALVJ';
+      title = 'NEXO — ByralVJ';
       setDocumentMeta(title, t('NEXO, plataforma de conexión entre personas y empresas, en desarrollo.', 'NEXO, a connection platform for people and businesses, in development.'));
     } else if (pathname === '/projects/byle') {
-      title = 'BYLE — BYRALVJ';
+      title = 'BYLE — ByralVJ';
       setDocumentMeta(title, t('BYLE: iniciativa de investigación hacia un lenguaje de programación propio.', 'BYLE: research initiative toward an original programming language.'));
     } else if (pathname === '/vision/byos') {
-      title = 'BYOS — BYRALVJ';
+      title = 'BYOS — ByralVJ';
       setDocumentMeta(title, t('BYOS: visión futura de un sistema operativo y entorno digital centrado en las personas.', 'BYOS: future vision for an operating system and digital environment centered on people.'));
     } else if (pathname === '/technology') {
-      title = `BYRALVJ — ${t('Tecnología', 'Technology')}`;
+      title = `ByralVJ — ${t('Tecnología', 'Technology')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/journal') {
-      title = 'Journal — BYRALVJ';
+      title = 'Journal — ByralVJ';
       setDocumentMeta(title, t('Ensayos sobre tecnología, ingeniería y criterio propio.', 'Essays on technology, engineering, and independent judgment.'));
     } else if (pathname.startsWith('/journal/')) {
       const slug = pathname.replace('/journal/', '');
       const found = JOURNAL_ARTICLES.find((a) => a.slug === slug);
-      title = found ? `${found.title[locale]} — BYRALVJ` : 'Journal — BYRALVJ';
+      title = found ? `${found.title[locale]} — ByralVJ` : 'Journal — ByralVJ';
       setDocumentMeta(title, found ? found.excerpt[locale] : descBase);
     } else if (pathname === '/careers') {
-      title = `BYRALVJ — ${t('Carreras', 'Careers')}`;
+      title = `ByralVJ — ${t('Carreras', 'Careers')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/contact') {
-      title = `BYRALVJ — ${t('Contacto', 'Contact')}`;
+      title = `ByralVJ — ${t('Contacto', 'Contact')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/design') {
-      title = `BYRALVJ — ${t('Sistema de diseño', 'Design System')}`;
+      title = `ByralVJ — ${t('Sistema de diseño', 'Design System')}`;
       setDocumentMeta(title, descBase, true);
     } else if (pathname === '/privacy') {
-      title = `BYRALVJ — ${t('Privacidad', 'Privacy')}`;
+      title = `ByralVJ — ${t('Privacidad', 'Privacy')}`;
       setDocumentMeta(title, descBase);
     } else if (pathname === '/terms') {
-      title = `BYRALVJ — ${t('Términos', 'Terms')}`;
+      title = `ByralVJ — ${t('Términos', 'Terms')}`;
       setDocumentMeta(title, descBase);
     } else {
-      title = '404 — BYRALVJ';
+      title = '404 — ByralVJ';
       setDocumentMeta(title, descBase);
     }
 
@@ -126,7 +131,7 @@ function AppShell() {
     const onVisibility = () => {
       if (document.hidden) {
         savedTitleRef.current = document.title;
-        document.title = t('BYRALVJ — La nave sigue en órbita', 'BYRALVJ — Still in orbit');
+        document.title = t('ByralVJ — La nave sigue en órbita', 'ByralVJ — Still in orbit');
       } else if (savedTitleRef.current) {
         document.title = savedTitleRef.current;
       }
@@ -234,6 +239,7 @@ function AppShell() {
     <div className="relative min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
       <Preloader />
       <CustomCursor />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 byral-ambient-bg" />
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 byral-grain" />
 
       {/* Polite live announcement on SPA route transitions (M04 / M07) */}
@@ -269,7 +275,7 @@ function AppShell() {
 
       <Header onOpenCommandPalette={() => setPaletteOpen(true)} />
 
-      <main ref={mainRef} id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main ref={mainRef} id="main-content" tabIndex={-1} className="relative z-10 flex-1 focus:outline-none">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -278,7 +284,9 @@ function AppShell() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            {renderPage()}
+            <Suspense fallback={<div aria-hidden="true" className="min-h-[70vh]" />}>
+              {renderPage()}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

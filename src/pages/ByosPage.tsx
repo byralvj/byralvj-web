@@ -1,5 +1,5 @@
 import { ArrowRight, Box } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ProjectHeroGallery,
   ProjectRoadmapAndJournal,
@@ -12,10 +12,13 @@ import { Reveal } from '../components/ui/Reveal';
 import { ScrambleText } from '../components/ui/ScrambleText';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
 import { StatusBadge } from '../components/ui/StatusBadge';
-import { StealthWatchPrototype } from '../components/ui/StealthWatchPrototype';
 import { ECOSYSTEM_PROJECTS } from '../content/site';
 import { useI18n } from '../lib/i18n';
 import { useSound } from '../lib/sound';
+
+const StealthWatchPrototype = lazy(() =>
+  import('../components/ui/StealthWatchPrototype').then((m) => ({ default: m.StealthWatchPrototype }))
+);
 
 export function ByosPage() {
   const { t } = useI18n();
@@ -178,7 +181,9 @@ export function ByosPage() {
             </div>
 
             <div className="md:col-span-5 flex flex-col items-center justify-center py-2">
-              <StealthWatchPrototype />
+              <Suspense fallback={<div aria-hidden="true" className="w-full min-h-[320px] rounded-[18px] byral-surface" />}>
+                <StealthWatchPrototype />
+              </Suspense>
             </div>
           </div>
         </section>

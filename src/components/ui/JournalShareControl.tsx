@@ -7,7 +7,7 @@ import { useToast } from '../../lib/toast';
 import { PRECISION_EASE } from './Reveal';
 
 /**
- * Minimalist geometric share glyph tailored to BYRALVJ's 1.5px architectural line language.
+ * Minimalist geometric share glyph tailored to ByralVJ's 1.5px architectural line language.
  */
 export function MinimalShareIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   return (
@@ -96,7 +96,7 @@ export function JournalShareControl({
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: `${title} — BYRALVJ`,
+          title: `${title} — ByralVJ`,
           text: excerpt,
           url,
         });
@@ -115,7 +115,7 @@ export function JournalShareControl({
   };
 
   const shareUrl = encodeURIComponent(getShareUrl());
-  const shareText = encodeURIComponent(`${title} — BYRALVJ`);
+  const shareText = encodeURIComponent(`${title} — ByralVJ`);
 
   const socialTargets = [
     {

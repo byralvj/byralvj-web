@@ -23,20 +23,20 @@ interface StudioSlide {
 const STUDIO_SLIDES: StudioSlide[] = [
   {
     id: 'studio-twilight',
-    src: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
-    mobileSrc: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
+    src: '/src/assets/images/about_studio_architecture_1796571563495.avif',
+    mobileSrc: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
     tagEs: '01 · Raíz en Cochabamba',
     tagEn: '01 · Rooted in Cochabamba',
     titleEs: 'Trabajo con raíz en Cochabamba',
     titleEn: 'Work rooted in Cochabamba',
     coord: '17°23′S · 2.570 m',
-    altEs: 'Interior minimalista de BYRALVJ en Cochabamba frente a montañas al atardecer',
-    altEn: 'Minimalist BYRALVJ interior in Cochabamba facing Andean mountains at twilight',
+    altEs: 'Interior minimalista de ByralVJ en Cochabamba frente a montañas al atardecer',
+    altEn: 'Minimalist ByralVJ interior in Cochabamba facing Andean mountains at twilight',
   },
   {
     id: 'craft-desk',
-    src: '/src/assets/images/about_craft_workspace_1796571563897.jpg',
-    mobileSrc: '/src/assets/images/journal_people_cover_1795730339430.jpg',
+    src: '/src/assets/images/about_craft_workspace_1796571563897.avif',
+    mobileSrc: '/src/assets/images/journal_people_cover_1795730339430.avif',
     tagEs: '02 · Mesa de oficio',
     tagEn: '02 · Craft & prototyping',
     titleEs: 'Software, prototipos físicos y trazos sin ruido',
@@ -47,8 +47,8 @@ const STUDIO_SLIDES: StudioSlide[] = [
   },
   {
     id: 'mobile-valley',
-    src: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
-    mobileSrc: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
+    src: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
+    mobileSrc: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
     tagEs: '03 · Entorno vivo',
     tagEn: '03 · Living environment',
     titleEs: 'Tecnología conectada con el mundo real',
@@ -59,8 +59,8 @@ const STUDIO_SLIDES: StudioSlide[] = [
   },
   {
     id: 'tunari-dawn',
-    src: '/src/assets/images/journal_cochabamba_cover_1795730338228.jpg',
-    mobileSrc: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
+    src: '/src/assets/images/journal_cochabamba_cover_1795730338228.avif',
+    mobileSrc: '/src/assets/images/about_studio_architecture_1796571563495.avif',
     tagEs: '04 · Raíz local',
     tagEn: '04 · Local roots',
     titleEs: 'Construir con estándar global desde los Andes bolivianos',
@@ -71,8 +71,8 @@ const STUDIO_SLIDES: StudioSlide[] = [
   },
   {
     id: 'byle-lattice',
-    src: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
-    mobileSrc: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
+    src: '/src/assets/images/journal_byle_cover_1795730338262.avif',
+    mobileSrc: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
     tagEs: '05 · Investigación BYLE',
     tagEn: '05 · BYLE research',
     titleEs: 'Exploración de lenguaje, herramientas y sistemas',
@@ -83,8 +83,8 @@ const STUDIO_SLIDES: StudioSlide[] = [
   },
   {
     id: 'byos-space',
-    src: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
-    mobileSrc: '/src/assets/images/about_craft_workspace_1796571563897.jpg',
+    src: '/src/assets/images/journal_byos_cover_1795730338815.avif',
+    mobileSrc: '/src/assets/images/about_craft_workspace_1796571563897.avif',
     tagEs: '06 · Horizonte BYOS',
     tagEn: '06 · BYOS horizon',
     titleEs: 'Visión de entorno computacional centrado en personas',
@@ -301,7 +301,9 @@ export function AboutHeroVisualStage() {
               transition={{ duration: 0.35, ease: PRECISION_EASE }}
               className="hidden sm:block absolute left-3 top-10 w-24 h-32 rounded-[8px] overflow-hidden border border-[var(--border-strong)] bg-[#0B0C10] shadow-lg z-0 cursor-pointer"
             >
-              <img src={prevSlide.src} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
+              <img src={prevSlide.src}
+                loading="lazy"
+                decoding="async" alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
             </motion.button>
 
             <motion.button
@@ -318,7 +320,9 @@ export function AboutHeroVisualStage() {
               transition={{ duration: 0.35, ease: PRECISION_EASE }}
               className="hidden sm:block absolute right-3 top-12 w-24 h-32 rounded-[8px] overflow-hidden border border-[var(--border-strong)] bg-[#0B0C10] shadow-lg z-0 cursor-pointer"
             >
-              <img src={nextSlide.src} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
+              <img src={nextSlide.src}
+                loading="lazy"
+                decoding="async" alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
             </motion.button>
           </>
         )}
@@ -510,6 +514,8 @@ export function AboutHeroVisualStage() {
             >
               <img
                 src={slide.src}
+                loading="lazy"
+                decoding="async"
                 alt=""
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"

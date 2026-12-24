@@ -6,10 +6,16 @@ import { useSound } from '../../lib/sound';
 import { useTheme } from '../../lib/theme';
 
 /**
- * Configuración editable de ubicación del estudio BYRALVJ:
+ * Configuración editable de ubicación del estudio ByralVJ:
  * Puedes actualizar estas coordenadas y dirección cuando definas la ubicación exacta.
  */
 export const STUDIO_LOCATION_CONFIG = {
+  /**
+   * Cambia a `true` cuando exista un espacio físico abierto al público.
+   * Mientras sea `false`, el sitio muestra un aviso de "próximamente" y
+   * oculta el mapa, la dirección exacta y las indicaciones.
+   */
+  hasPhysicalStudio: false,
   city: 'Cochabamba, Bolivia',
   districtEs: 'Zona Norte · Av. América y Circunvalación',
   districtEn: 'Zona Norte · Av. América & Circunvalación',
@@ -20,6 +26,63 @@ export const STUDIO_LOCATION_CONFIG = {
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=-17.3728,-66.1567',
   embedUrl: 'https://maps.google.com/maps?q=-17.3728,-66.1567&z=15&output=embed',
 };
+
+/**
+ * Estado "próximamente" del estudio físico: se muestra en lugar del mapa
+ * hasta que ByralVJ abra un espacio físico al público.
+ */
+function StudioLocationComingSoon() {
+  const { t } = useI18n();
+
+  return (
+    <div className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--surface)]">
+      <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-inset)]/70 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-2)]">
+          <MapPin className="w-3.5 h-3.5 text-[var(--violet)]" aria-hidden="true" />
+          <span>{t('Estudio físico · Próximamente', 'Physical studio · Coming soon')}</span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--violet)]/40 bg-[var(--violet)]/10 px-2.5 py-1 font-mono text-[10.5px] text-[var(--violet)]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--violet)]" aria-hidden="true" />
+          {t('Próximamente', 'Coming soon')}
+        </span>
+      </div>
+
+      <div className="relative h-[260px] w-full overflow-hidden bg-[var(--bg-elevated)] flex items-center justify-center px-6">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 byral-dot-grid opacity-40"
+          style={{
+            maskImage: 'radial-gradient(ellipse 62% 70% at 50% 50%, black 10%, transparent 78%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 62% 70% at 50% 50%, black 10%, transparent 78%)',
+          }}
+        />
+        <div className="relative max-w-sm text-center space-y-3">
+          <span className="mx-auto flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--violet)] shadow-[0_12px_30px_-14px_rgba(98,70,234,0.55)]">
+            <MapPin className="w-5 h-5" aria-hidden="true" />
+          </span>
+          <p className="font-display font-semibold text-lg text-[var(--text)] leading-snug">
+            {t('Estamos preparando nuestro espacio físico.', 'We are preparing our physical space.')}
+          </p>
+          <p className="text-sm text-[var(--text-2)] leading-relaxed">
+            {t(
+              'Aún no contamos con un local abierto al público. Cuando inauguremos el estudio en Cochabamba, publicaremos aquí la dirección exacta, el mapa y las indicaciones para llegar.',
+              'We do not have a physical studio open to the public yet. Once our space opens in Cochabamba, the exact address, map, and directions will be published here.'
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div className="p-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p className="font-mono text-[11px] text-[var(--text-muted)]">
+          {t('Atención remota activa · Cochabamba, Bolivia', 'Remote collaboration active · Cochabamba, Bolivia')}
+        </p>
+        <p className="font-mono text-[11px] text-[var(--violet)]">
+          {t('Disponible muy pronto', 'Available very soon')}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Mapa interactivo de ubicación del estudio en Cochabamba:
@@ -34,6 +97,10 @@ export function StudioLocationMap() {
 
   const [showLiveEmbed, setShowLiveEmbed] = useState(false);
   const [zoom, setZoom] = useState(1);
+
+  if (!STUDIO_LOCATION_CONFIG.hasPhysicalStudio) {
+    return <StudioLocationComingSoon />;
+  }
 
   const adjustZoom = (delta: number) => {
     playCue('tap');
@@ -76,7 +143,7 @@ export function StudioLocationMap() {
       <div className="relative h-[260px] w-full overflow-hidden bg-[var(--bg-elevated)]">
         {showLiveEmbed ? (
           <iframe
-            title={t('Mapa de ubicación de BYRALVJ en Google Maps', 'BYRALVJ location on Google Maps')}
+            title={t('Mapa de ubicación de ByralVJ en Google Maps', 'ByralVJ location on Google Maps')}
             src={STUDIO_LOCATION_CONFIG.embedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -188,7 +255,7 @@ export function StudioLocationMap() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playCue('tap')}
-              aria-label={t('Abrir ubicación de BYRALVJ en Google Maps', 'Open BYRALVJ studio location in Google Maps')}
+              aria-label={t('Abrir ubicación de ByralVJ en Google Maps', 'Open ByralVJ studio location in Google Maps')}
               className="group/pin absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] rounded-lg p-1"
             >
               <span className="relative flex items-center justify-center w-11 h-11">
@@ -205,7 +272,7 @@ export function StudioLocationMap() {
                 </span>
               </span>
               <span className="mt-1 px-2.5 py-1 rounded-[6px] border border-[var(--border)] bg-[var(--surface)]/95 shadow-sm font-mono text-[10.5px] text-[var(--text)] whitespace-nowrap group-hover/pin:border-[var(--violet)] group-hover/pin:text-[var(--violet)] transition-colors">
-                BYRALVJ Studio · Google Maps ↗
+                ByralVJ Studio · Google Maps ↗
               </span>
             </a>
 

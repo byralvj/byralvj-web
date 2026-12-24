@@ -19,7 +19,7 @@ type ButtonProps = BaseProps & React.ButtonHTMLAttributes<HTMLButtonElement> & {
 type LinkButtonProps = BaseProps & { to: string; title?: string; 'aria-label'?: string; onClick?: () => void };
 
 /**
- * Sistema de botones arquitectónicos de BYRALVJ:
+ * Sistema de botones arquitectónicos de ByralVJ:
  * - Borde luminoso reactivo al puntero (maskComposite) que recorre el perímetro al acercar el cursor.
  * - Desplazamiento magnético suave, foco radial violeta y barrido especular diagonal.
  */
@@ -78,6 +78,16 @@ function ButtonEffects({ variant }: { variant: ButtonVariant }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] bg-gradient-to-r from-transparent via-[var(--violet)]/28 to-transparent"
       />
+
+      {/* Destello automático periódico para señalar la acción principal */}
+      {variant === 'primary' && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="byral-btn-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[var(--violet-bright)]/35 to-transparent" />
+        </span>
+      )}
     </>
   );
 }

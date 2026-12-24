@@ -53,15 +53,15 @@ export function AboutPage() {
       tag: t('Fundación y propósito', 'Foundation & purpose'),
       status: 'development' as const,
       summary: t(
-        'Definición de la identidad y el propósito de BYRALVJ: crear tecnología que amplíe posibilidades y contribuya al avance de la vida. BYRAL significa Build Your Reality. Advance Life.; VJ añade Vitality & Joy y homenajea a Vicente y Josefina.',
-        'Defining BYRALVJ’s identity and purpose: creating technology that expands possibilities and contributes to the advancement of life. BYRAL means Build Your Reality. Advance Life.; VJ adds Vitality & Joy and honors Vicente and Josefina.'
+        'Definición de la identidad y el propósito de ByralVJ: crear tecnología que amplíe posibilidades y contribuya al avance de la vida. BYRAL significa Build Your Reality. Advance Life.; VJ añade Vitality & Joy y homenajea a Vicente y Josefina.',
+        'Defining ByralVJ’s identity and purpose: creating technology that expands possibilities and contributes to the advancement of life. BYRAL means Build Your Reality. Advance Life.; VJ adds Vitality & Joy and honors Vicente and Josefina.'
       ),
       detail: t(
         'El origen es Cochabamba, Bolivia. La ambición es global: construir una empresa tecnológica capaz de investigar, diseñar y desarrollar productos y soluciones propias.',
         'Our origin is Cochabamba, Bolivia. Our ambition is global: to build a technology company capable of researching, designing, and developing its own products and solutions.'
       ),
-      image: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
-      alt: t('BYRALVJ en Cochabamba frente a la cordillera del Tunari al anochecer', 'BYRALVJ in Cochabamba facing the Tunari mountains at twilight'),
+      image: '/src/assets/images/about_studio_architecture_1796571563495.avif',
+      alt: t('ByralVJ en Cochabamba frente a la cordillera del Tunari al anochecer', 'ByralVJ in Cochabamba facing the Tunari mountains at twilight'),
       route: '/journal/por-que-construimos-desde-cochabamba',
       cta: t('Leer ensayo fundacional', 'Read foundational essay'),
     },
@@ -78,7 +78,7 @@ export function AboutPage() {
         'El Mapa Vivo y los entornos de NEXO se construyen por etapas. Los ejemplos de BYLE son ilustrativos y no se anuncian ventajas de rendimiento sin pruebas reproducibles.',
         'NEXO’s Mapa Vivo and environments are built in stages. BYLE examples are illustrative, and no performance advantages are claimed without reproducible benchmarks.'
       ),
-      image: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
+      image: '/src/assets/images/journal_byle_cover_1795730338262.avif',
       alt: t('Composición estructural de bloques metálicos y retículas para BYLE', 'Structural composition of metallic blocks and precision lattices for BYLE'),
       route: '/ecosystem',
       cta: t('Explorar el ecosistema', 'Explore ecosystem'),
@@ -96,7 +96,7 @@ export function AboutPage() {
         'BYOS no es un sistema terminado ni un producto disponible. Avanzará mediante investigación y prototipos verificables, con representaciones 2D, 2.5D y 3D cuando aporten utilidad.',
         'BYOS is not a finished system or an available product. It will advance through research and verifiable prototypes, using 2D, 2.5D, and 3D representations when they add utility.'
       ),
-      image: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
+      image: '/src/assets/images/journal_byos_cover_1795730338815.avif',
       alt: t('Planos translúcidos y monolitos oscuros en equilibrio espacial para BYOS', 'Translucent glass planes and dark monoliths balanced for BYOS'),
       route: '/vision/byos',
       cta: t('Conocer la visión BYOS', 'Explore BYOS vision'),
@@ -161,7 +161,7 @@ export function AboutPage() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[var(--violet)]">
               <ScrambleText
-                text={t('Sobre BYRALVJ · Cochabamba, Bolivia', 'About BYRALVJ · Cochabamba, Bolivia')}
+                text={t('Sobre ByralVJ · Cochabamba, Bolivia', 'About ByralVJ · Cochabamba, Bolivia')}
                 mode="scramble"
                 trigger="mount"
                 duration={440}
@@ -187,8 +187,8 @@ export function AboutPage() {
 
           <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[46ch]">
             {t(
-              'BYRALVJ es una empresa tecnológica e innovadora que investiga, diseña y desarrolla soluciones digitales propias. Su nombre expresa la filosofía BYRAL —Build Your Reality. Advance Life.— y VJ añade Vitality & Joy: vitalidad y alegría.',
-              'BYRALVJ is a technology and innovation company that researches, designs, and develops its own digital solutions. Its name expresses the BYRAL philosophy —Build Your Reality. Advance Life.— while VJ adds Vitality & Joy and honors Vicente and Josefina.'
+              'ByralVJ es una empresa tecnológica e innovadora que investiga, diseña y desarrolla soluciones digitales propias. Su nombre expresa la filosofía BYRAL —Build Your Reality. Advance Life.— y VJ añade Vitality & Joy: vitalidad y alegría.',
+              'ByralVJ is a technology and innovation company that researches, designs, and develops its own digital solutions. Its name expresses the BYRAL philosophy —Build Your Reality. Advance Life.— while VJ adds Vitality & Joy and honors Vicente and Josefina.'
             )}
           </p>
 
@@ -252,7 +252,7 @@ export function AboutPage() {
               <span>{t('Trayectoria por etapas reales', 'Trajectory through honest stages')}</span>
             </p>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text)]">
-              {t('Cómo avanza BYRALVJ sin fechas ficticias', 'How BYRALVJ advances without fabricated milestones')}
+              {t('Cómo avanza ByralVJ sin fechas ficticias', 'How ByralVJ advances without fabricated milestones')}
             </h2>
           </div>
         </div>
@@ -307,6 +307,8 @@ export function AboutPage() {
             <div className="lg:col-span-5 relative aspect-[16/10] overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)]">
               <img
                 src={activeStage.image}
+                loading="lazy"
+                decoding="async"
                 alt={activeStage.alt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -357,8 +359,8 @@ export function AboutPage() {
           </div>
           <p className="lg:col-span-5 text-sm text-[var(--text-2)]">
             {t(
-              'Cada elección técnica en BYRALVJ responde a una ética explícita sobre lo que la tecnología le debe a las personas.',
-              'Every technical choice inside BYRALVJ reflects an explicit stance on what technology owes humanity.'
+              'Cada elección técnica en ByralVJ responde a una ética explícita sobre lo que la tecnología le debe a las personas.',
+              'Every technical choice inside ByralVJ reflects an explicit stance on what technology owes humanity.'
             )}
           </p>
         </div>
@@ -367,7 +369,7 @@ export function AboutPage() {
           <div className="hidden md:grid grid-cols-12 gap-6 py-3 font-mono text-[11px] text-[var(--text-muted)]">
             <span className="col-span-3">{t('Criterio', 'Dimension')}</span>
             <span className="col-span-4">{t('Práctica que rechazamos', 'What we leave behind')}</span>
-            <span className="col-span-5 text-[var(--violet)]">{t('Estándar BYRALVJ', 'The BYRALVJ standard')}</span>
+            <span className="col-span-5 text-[var(--violet)]">{t('Estándar ByralVJ', 'The ByralVJ standard')}</span>
           </div>
 
           {ethosContrast.map((row) => (

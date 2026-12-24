@@ -70,7 +70,7 @@ export function SiteAnnouncementBar({ hidden = false }: SiteAnnouncementBarProps
         <motion.div
           key="header-attached-dispatch"
           role="region"
-          aria-label={t('Avisos de BYRALVJ', 'BYRALVJ announcements')}
+          aria-label={t('Avisos de ByralVJ', 'ByralVJ announcements')}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}

@@ -13,8 +13,8 @@ export function PrivacyPage() {
       id: 'alcance',
       title: t('1. Alcance y filosofía de datos', '1. Scope & data philosophy'),
       body: t(
-        'Este sitio corporativo de BYRALVJ no utiliza rastreadores publicitarios de terceros, perfiles comerciales ni cookies de seguimiento invasivas. Las preferencias técnicas básicas (como idioma o estado de atajos) se guardan exclusivamente de manera local en el navegador del usuario.',
-        'This BYRALVJ corporate site uses no third-party ad trackers, behavioral profiling, or invasive tracking cookies. Basic technical preferences (such as language or shortcut settings) are stored solely locally in your browser.'
+        'Este sitio corporativo de ByralVJ no utiliza rastreadores publicitarios de terceros, perfiles comerciales ni cookies de seguimiento invasivas. Las preferencias técnicas básicas (como idioma o estado de atajos) se guardan exclusivamente de manera local en el navegador del usuario.',
+        'This ByralVJ corporate site uses no third-party ad trackers, behavioral profiling, or invasive tracking cookies. Basic technical preferences (such as language or shortcut settings) are stored solely locally in your browser.'
       ),
     },
     {
@@ -29,8 +29,8 @@ export function PrivacyPage() {
       id: 'analitica',
       title: t('3. Medición técnica y privacidad', '3. Technical measurement & privacy'),
       body: t(
-        'En caso de habilitar analítica agregada en producción, BYRALVJ prioriza soluciones sin cookies y sin huellas digitales individuales para conocer únicamente visitas agregadas y rendimiento técnico.',
-        'Whenever aggregate analytics are enabled in production, BYRALVJ prioritizes cookie-free, non-fingerprinting metrics limited to aggregate traffic and technical performance.'
+        'En caso de habilitar analítica agregada en producción, ByralVJ prioriza soluciones sin cookies y sin huellas digitales individuales para conocer únicamente visitas agregadas y rendimiento técnico.',
+        'Whenever aggregate analytics are enabled in production, ByralVJ prioritizes cookie-free, non-fingerprinting metrics limited to aggregate traffic and technical performance.'
       ),
     },
     {
@@ -117,8 +117,8 @@ export function TermsPage() {
       id: 'naturaleza',
       title: t('1. Naturaleza informativa del sitio', '1. Informational nature of this site'),
       body: t(
-        'Todo el contenido, interfaces conceptuales y fragmentos ilustrativos sobre NEXO, BYLE y BYOS se publican con fines informativos para explicar la dirección técnica y filosófica de BYRALVJ.',
-        'All content, interface concepts, and illustrative code snippets regarding NEXO, BYLE, and BYOS are published solely for informational clarity regarding BYRALVJ’s technical and philosophical direction.'
+        'Todo el contenido, interfaces conceptuales y fragmentos ilustrativos sobre NEXO, BYLE y BYOS se publican con fines informativos para explicar la dirección técnica y filosófica de ByralVJ.',
+        'All content, interface concepts, and illustrative code snippets regarding NEXO, BYLE, and BYOS are published solely for informational clarity regarding ByralVJ’s technical and philosophical direction.'
       ),
     },
     {
@@ -133,8 +133,8 @@ export function TermsPage() {
       id: 'propiedad',
       title: t('3. Marca y contenidos editoriales', '3. Brand & editorial materials'),
       body: t(
-        'Los recursos oficiales disponibles en la página de Marca pueden citarse fielmente respetando la atribución a BYRALVJ y sin alterar el significado ni el estado real de los proyectos.',
-        'Official assets available on our Brand page may be referenced faithfully with attribution to BYRALVJ without altering the meaning or actual development stage of our projects.'
+        'Los recursos oficiales disponibles en la página de Marca pueden citarse fielmente respetando la atribución a ByralVJ y sin alterar el significado ni el estado real de los proyectos.',
+        'Official assets available on our Brand page may be referenced faithfully with attribution to ByralVJ without altering the meaning or actual development stage of our projects.'
       ),
     },
   ];
@@ -188,8 +188,8 @@ export function TermsPage() {
         <div className="lg:col-span-8 space-y-8 max-w-[65ch]">
           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 text-xs text-[var(--text-2)] leading-relaxed">
             {t(
-              'Alcance público: estos términos describen de manera directa el carácter informativo del ecosistema BYRALVJ y la etapa actual de cada proyecto.',
-              'Public scope: these terms directly describe the informational nature of the BYRALVJ ecosystem and the current stage of each initiative.'
+              'Alcance público: estos términos describen de manera directa el carácter informativo del ecosistema ByralVJ y la etapa actual de cada proyecto.',
+              'Public scope: these terms directly describe the informational nature of the ByralVJ ecosystem and the current stage of each initiative.'
             )}
           </div>
 

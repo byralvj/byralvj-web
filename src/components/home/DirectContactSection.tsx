@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import React, { useState } from 'react';
-import { CONTACT_EMAIL_PLACEHOLDER, ECOSYSTEM_PROJECTS } from '../../content/site';
+import { CONTACT_EMAIL, ECOSYSTEM_PROJECTS } from '../../content/site';
 import { useI18n } from '../../lib/i18n';
 import { Link } from '../../lib/router';
 import { useSound } from '../../lib/sound';
@@ -34,7 +34,7 @@ export function DirectContactSection() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL_PLACEHOLDER);
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       playCue('tap');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
@@ -70,13 +70,17 @@ export function DirectContactSection() {
     setSubmitted(true);
   };
 
+  const nameInvalid = Boolean(errorMsg) && name.trim().length < 2;
+  const emailInvalid = Boolean(errorMsg) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const messageInvalid = Boolean(errorMsg) && message.trim().length < 10;
+
   const selectedTopicLabel = topics.find((item) => item.id === topic)?.label ?? topics[0].label;
-  const mailtoHref = `mailto:${CONTACT_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(
-    `[BYRALVJ] ${selectedTopicLabel} — ${name.trim() || 'Contacto'}`
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `[ByralVJ] ${selectedTopicLabel} — ${name.trim() || 'Contacto'}`
   )}&body=${encodeURIComponent(message.trim())}`;
 
   const formattedNote = [
-    `Para: ${CONTACT_EMAIL_PLACEHOLDER}`,
+    `Para: ${CONTACT_EMAIL}`,
     `Motivo: ${selectedTopicLabel}`,
     `De: ${name.trim()} (${email.trim()})`,
     '',
@@ -147,12 +151,12 @@ export function DirectContactSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 font-mono text-xs text-[var(--text)]">
                     <Mail className="w-4 h-4 text-[var(--violet)]" aria-hidden="true" />
-                    <span>{CONTACT_EMAIL_PLACEHOLDER}</span>
+                    <span>{CONTACT_EMAIL}</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[7px] border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] text-[var(--text-2)] hover:text-[var(--violet)] hover:border-[var(--violet)]/45 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[7px] border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] text-[var(--text-2)] hover:text-[var(--violet)] hover:border-[var(--violet)]/45 hover:bg-[var(--violet)]/[0.05] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {copied ? (
                       <>
@@ -175,18 +179,18 @@ export function DirectContactSection() {
                     href={ECOSYSTEM_PROJECTS[0].githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors whitespace-nowrap shrink-0"
+                    className="group/link inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
+                    <ArrowUpRight className="w-3 h-3 opacity-60 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100" aria-hidden="true" />
                   </a>
                   <span aria-hidden="true">·</span>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors whitespace-nowrap shrink-0"
+                    className="group/link inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>{t('Página de contacto', 'Full contact page')}</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -205,14 +209,14 @@ export function DirectContactSection() {
                   </h3>
                   <p className="text-sm text-[var(--text-2)] leading-relaxed">
                     {t(
-                      'Tu mensaje está listo para enviarse directamente a través de tu cliente de correo al equipo de BYRALVJ en Cochabamba.',
-                      'Your note is ready to send directly through your mail client to the BYRALVJ team in Cochabamba.'
+                      'Tu mensaje está listo para enviarse directamente a través de tu cliente de correo al equipo de ByralVJ en Cochabamba.',
+                      'Your note is ready to send directly through your mail client to the ByralVJ team in Cochabamba.'
                     )}
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[var(--violet)] text-white text-xs font-medium hover:brightness-110 transition-[filter] whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[var(--violet)] text-white text-xs font-medium hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_12px_28px_-14px_rgba(98,70,234,0.65)] transition-all duration-200 whitespace-nowrap shrink-0"
                     >
                       <span>{t('Enviar ahora por correo', 'Open in mail client')}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -220,7 +224,7 @@ export function DirectContactSection() {
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--violet)]/45 text-xs font-mono text-[var(--text)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--violet)]/45 hover:bg-[var(--violet)]/[0.05] hover:-translate-y-0.5 active:scale-[0.98] text-xs font-mono text-[var(--text)] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {copiedBrief ? (
                         <>
@@ -251,7 +255,7 @@ export function DirectContactSection() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="rounded-[14px] border border-[var(--border)] bg-[var(--surface)]/85 p-5 sm:p-7 space-y-5"
+                  className="rounded-[14px] border border-[var(--border)] bg-[var(--surface)]/85 p-5 sm:p-7 space-y-5 transition-[border-color,box-shadow] duration-300 focus-within:border-[var(--violet)]/35 focus-within:shadow-[0_24px_60px_-30px_rgba(98,70,234,0.45)]"
                 >
                   <div className="space-y-2">
                     <span className="block font-mono text-[11px] text-[var(--text-muted)]">
@@ -268,10 +272,10 @@ export function DirectContactSection() {
                               playCue('tap');
                               setTopic(item.id);
                             }}
-                            className={`px-3 py-1.5 rounded-[8px] font-mono text-[11px] border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                            className={`px-3 py-1.5 rounded-[8px] font-mono text-[11px] border hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                               active
-                                ? 'border-[var(--violet)] bg-[var(--violet)]/12 text-[var(--violet)] font-medium'
-                                : 'border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text-2)] hover:text-[var(--text)]'
+                                ? 'border-[var(--violet)] bg-[var(--violet)]/12 text-[var(--violet)] font-medium shadow-[0_6px_16px_-10px_rgba(98,70,234,0.6)]'
+                                : 'border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text-2)] hover:text-[var(--text)] hover:border-[var(--violet)]/35'
                             }`}
                           >
                             {item.label}
@@ -288,10 +292,15 @@ export function DirectContactSection() {
                       </span>
                       <input
                         type="text"
+                        name="name"
+                        autoComplete="name"
+                        required
                         value={name}
+                        aria-invalid={nameInvalid || undefined}
+                        aria-describedby={nameInvalid ? 'contact-form-error' : undefined}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t('Tu nombre o organización', 'Your name or organization')}
-                        className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--violet)] transition-colors"
+                        className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] hover:border-[var(--border-strong)] focus:outline-none focus:border-[var(--violet)] focus:shadow-[0_0_0_4px_var(--focus-halo)] transition-[border-color,box-shadow] duration-200"
                       />
                     </label>
 
@@ -301,10 +310,16 @@ export function DirectContactSection() {
                       </span>
                       <input
                         type="email"
+                        name="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        required
                         value={email}
+                        aria-invalid={emailInvalid || undefined}
+                        aria-describedby={emailInvalid ? 'contact-form-error' : undefined}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="nombre@dominio.com"
-                        className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--violet)] transition-colors"
+                        className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] hover:border-[var(--border-strong)] focus:outline-none focus:border-[var(--violet)] focus:shadow-[0_0_0_4px_var(--focus-halo)] transition-[border-color,box-shadow] duration-200"
                       />
                     </label>
                   </div>
@@ -315,18 +330,22 @@ export function DirectContactSection() {
                     </span>
                     <textarea
                       rows={3}
+                      name="message"
+                      required
                       value={message}
+                      aria-invalid={messageInvalid || undefined}
+                      aria-describedby={messageInvalid ? 'contact-form-error' : undefined}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t(
-                        'Cuéntanos sobre tu idea, consulta o interés en el ecosistema BYRALVJ...',
-                        'Tell us about your idea, technical note, or interest in the BYRALVJ ecosystem...'
+                        'Cuéntanos sobre tu idea, consulta o interés en el ecosistema ByralVJ...',
+                        'Tell us about your idea, technical note, or interest in the ByralVJ ecosystem...'
                       )}
-                      className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--violet)] transition-colors resize-none"
+                      className="w-full rounded-[9px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] hover:border-[var(--border-strong)] focus:outline-none focus:border-[var(--violet)] focus:shadow-[0_0_0_4px_var(--focus-halo)] transition-[border-color,box-shadow] duration-200 resize-none"
                     />
                   </label>
 
                   {errorMsg && (
-                    <p role="alert" className="font-mono text-xs text-rose-500">
+                    <p id="contact-form-error" role="alert" className="font-mono text-xs text-rose-500">
                       {errorMsg}
                     </p>
                   )}

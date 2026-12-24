@@ -118,9 +118,9 @@ function useNavMagnet() {
 }
 
 const MEGA_PREVIEWS: Record<'nexo' | 'byle' | 'byos', string> = {
-  nexo: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
-  byle: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
-  byos: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
+  nexo: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
+  byle: '/src/assets/images/journal_byle_cover_1795730338262.avif',
+  byos: '/src/assets/images/journal_byos_cover_1795730338815.avif',
 };
 
 export function Header({ onOpenCommandPalette }: HeaderProps) {
@@ -261,22 +261,41 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
             onMouseEnter={() => playCue('hover')}
             onClick={() => playCue('tap')}
             data-cursor="nav"
-            aria-label={t('BYRALVJ · Inicio', 'BYRALVJ · Home')}
-            className="group inline-flex items-center gap-2.5 text-[var(--text)] whitespace-nowrap shrink-0"
+            aria-label={t('ByralVJ · Inicio', 'ByralVJ · Home')}
+            className="group relative inline-flex h-16 items-center gap-2.5 text-[var(--text)] whitespace-nowrap shrink-0 leading-none"
           >
-            <span className="relative inline-flex items-center justify-center">
+            <span className="relative inline-flex h-6 w-6 items-center justify-center self-center">
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-[var(--violet)]/0 blur-md transition-colors duration-300 group-hover:bg-[var(--violet)]/35"
+                className="absolute inset-0 rounded-full bg-[var(--violet)]/0 blur-md transition-all duration-500 group-hover:bg-[var(--violet)]/40 group-hover:scale-125"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-[var(--violet)]/0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.45] group-hover:border-[var(--violet)]/45"
               />
               <ByralMark
-                size={20}
-                className="relative text-[var(--violet)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-6 group-hover:scale-110"
+                size={21}
+                className="relative block text-[var(--violet)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12 group-hover:scale-[1.14]"
               />
             </span>
-            <span className="font-display font-semibold text-[16.5px] tracking-[-0.03em] transition-colors duration-200 group-hover:text-[var(--violet)]">
-              BYRALVJ
+            <span
+              aria-hidden="true"
+              className="inline-flex h-6 items-center font-display font-semibold text-[16px] leading-none tracking-[-0.015em]"
+            >
+              {Array.from('ByralVJ').map((letter, idx) => (
+                <span
+                  key={`${letter}-${idx}`}
+                  className="inline-block transition-[transform,color,text-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[2px] group-hover:text-[var(--violet)]"
+                  style={{ transitionDelay: `${idx * 22}ms` }}
+                >
+                  {letter}
+                </span>
+              ))}
             </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 left-0 right-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[var(--violet)] via-[var(--violet-soft)] to-transparent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+            />
           </Link>
 
           {/* Zona 2: Enlaces tipográficos abiertos con haz óptico seguidor del cursor */}
@@ -568,10 +587,15 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               <div className="max-w-[1340px] mx-auto px-5 sm:px-8 py-7">
                 <div className="grid grid-cols-12 gap-0 divide-x divide-[var(--border)]/80 items-stretch">
                   {/* Columna 1: Rutas del ecosistema y navegación directa */}
-                  <div className="col-span-3 pr-7 flex flex-col justify-between gap-6">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.03, ease: PRECISION_EASE }}
+                    className="col-span-3 pr-7 flex flex-col justify-between gap-6"
+                  >
                     <div className="space-y-2">
                       <p className="font-mono text-[11px] text-[var(--violet)]">
-                        {t('Arquitectura BYRALVJ', 'BYRALVJ Architecture')}
+                        {t('Arquitectura ByralVJ', 'ByralVJ Architecture')}
                       </p>
                       <p className="text-sm text-[var(--text)] font-medium leading-snug">
                         {t(
@@ -623,22 +647,30 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Columna 2: Índice editorial interactivo de iniciativas (cero cajas repetitivas) */}
-                  <div className="col-span-5 px-7 flex flex-col justify-between divide-y divide-[var(--border)]/70">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.07, ease: PRECISION_EASE }}
+                    className="col-span-5 px-7 flex flex-col justify-between divide-y divide-[var(--border)]/70"
+                  >
                     {ECOSYSTEM_PROJECTS.map((proj, idx) => {
                       const isHovered = activeMegaProj.id === proj.id;
                       return (
-                        <div
+                        <motion.div
                           key={proj.id}
+                          initial={prefersReduced ? false : { opacity: 0, x: -8 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.28, delay: 0.08 + idx * 0.045, ease: PRECISION_EASE }}
                           onMouseEnter={() => {
                             if (hoveredMegaProject !== proj.id) {
                               playCue('hover');
                               setHoveredMegaProject(proj.id);
                             }
                           }}
-                          className={`relative py-3.5 first:pt-1 last:pb-1 px-3 -mx-3 rounded-[9px] transition-colors ${
+                          className={`group/megarow relative py-3.5 first:pt-1 last:pb-1 px-3 -mx-3 rounded-[9px] transition-colors ${
                             isHovered ? 'bg-[var(--violet)]/[0.06]' : 'hover:bg-[var(--bg-inset)]/45'
                           }`}
                         >
@@ -668,6 +700,14 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                               <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
                                 · {proj.layer[locale]}
                               </span>
+                              <ArrowUpRight
+                                className={`w-3.5 h-3.5 transition-all duration-200 ${
+                                  isHovered
+                                    ? 'text-[var(--violet)] opacity-100 translate-x-0 translate-y-0'
+                                    : 'opacity-0 -translate-x-1 translate-y-1'
+                                }`}
+                                aria-hidden="true"
+                              />
                             </Link>
                             <StatusBadge status={proj.status} compact />
                           </div>
@@ -716,13 +756,18 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                               </>
                             )}
                           </div>
-                        </div>
+                        </motion.div>
                       );
                     })}
-                  </div>
+                  </motion.div>
 
                   {/* Columna 3: Vista fotográfica en vivo + especificaciones técnicas sincronizadas */}
-                  <div className="col-span-4 pl-7 flex flex-col justify-between gap-3.5">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.11, ease: PRECISION_EASE }}
+                    className="col-span-4 pl-7 flex flex-col justify-between gap-3.5"
+                  >
                     <Link
                       to={activeMegaProj.route}
                       onClick={() => {
@@ -748,6 +793,10 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/18 to-transparent"
                       />
+                      <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/45 backdrop-blur-md px-2.5 py-1 font-mono text-[9.5px] text-white opacity-0 translate-y-1 transition-all duration-300 group-hover/preview:opacity-100 group-hover/preview:translate-y-0">
+                        {t('Abrir', 'Open')}
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </span>
                       <div className="absolute bottom-2.5 left-3 right-3 flex items-baseline justify-between gap-2 text-white">
                         <span className="font-display font-semibold text-sm">{activeMegaProj.name}</span>
                         <span className="font-mono text-[10px] text-white/80 truncate">{activeMegaProj.websiteLabel}</span>
@@ -762,7 +811,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                         </div>
                       ))}
                     </dl>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </motion.div>
@@ -788,7 +837,8 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 <Link
                   to="/"
                   onClick={() => setMobileOpen(false)}
-                  className={`group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
+                  style={{ animationDelay: '20ms' }}
+                  className={`byral-drawer-item group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
                     pathname === '/' ? 'text-[var(--violet)]' : 'text-[var(--text)] hover:text-[var(--violet)]'
                   }`}
                 >
@@ -801,7 +851,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 </Link>
 
                 {/* Opción desglosable real de Ecosistema en Mobile */}
-                <div className="py-1">
+                <div className="py-1 byral-drawer-item" style={{ animationDelay: '65ms' }}>
                   <button
                     type="button"
                     aria-expanded={mobileEcoOpen}
@@ -899,12 +949,13 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                   { label: 'Journal', to: '/journal' },
                   { label: t('Carreras', 'Careers'), to: '/careers' },
                   { label: t('Contacto', 'Contact'), to: '/contact' },
-                ].map((link) => (
+                ].map((link, idx) => (
                   <Link
                     key={link.to}
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
-                    className={`group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
+                    style={{ animationDelay: `${110 + idx * 38}ms` }}
+                    className={`byral-drawer-item group/mob relative flex items-center justify-between py-3.5 text-lg font-display font-medium transition-all duration-200 active:scale-[0.99] ${
                       pathname === link.to ? 'text-[var(--violet)]' : 'text-[var(--text)] hover:text-[var(--violet)]'
                     }`}
                   >
@@ -918,7 +969,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-[var(--border)] space-y-3">
+              <div className="byral-drawer-item pt-4 border-t border-[var(--border)] space-y-3" style={{ animationDelay: '330ms' }}>
                 <p className="font-mono text-[11px] text-[var(--text-2)]">
                   {t('Tema, idioma y sonido', 'Theme, language & audio')}
                 </p>
@@ -975,7 +1026,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-2)]">
+            <div className="byral-drawer-item pt-6 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-2)]" style={{ animationDelay: '390ms' }}>
               <span>Cochabamba, Bolivia</span>
               <button
                 type="button"

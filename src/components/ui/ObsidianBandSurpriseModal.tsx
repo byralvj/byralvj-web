@@ -82,8 +82,8 @@ export function ObsidianBandSurpriseModal({ open, onClose }: ObsidianBandSurpris
                 </h2>
                 <p className="text-xs text-[#9EA4B4] leading-relaxed hidden sm:block">
                   {t(
-                    'Exploración conceptual de una manilla física dentro de la línea de investigación en hardware e IoT de BYRALVJ. No es un producto disponible ni una promesa de lanzamiento.',
-                    'A conceptual exploration of a physical wristband within BYRALVJ’s hardware and IoT research track. It is not an available product or a release promise.'
+                    'Exploración conceptual de una manilla física dentro de la línea de investigación en hardware e IoT de ByralVJ. No es un producto disponible ni una promesa de lanzamiento.',
+                    'A conceptual exploration of a physical wristband within ByralVJ’s hardware and IoT research track. It is not an available product or a release promise.'
                   )}
                 </p>
               </div>
@@ -112,7 +112,9 @@ export function ObsidianBandSurpriseModal({ open, onClose }: ObsidianBandSurpris
               ) : (
                 <div className="relative w-full h-full flex items-center justify-center bg-[#060709]">
                   <img
-                    src="/src/assets/images/secret_obsidian_wristband_1796571565117.jpg"
+                    src="/src/assets/images/secret_obsidian_wristband_1796571565117.avif"
+                loading="lazy"
+                decoding="async"
                     alt={t(
                       'Fotografía macro de la manilla futurista en negro mate con perfil ergonómico y borde zafiro',
                       'Macro studio photo of the futuristic matte-black ergonomic wristband with sapphire edge'

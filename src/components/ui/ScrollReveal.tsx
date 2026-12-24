@@ -9,6 +9,8 @@ export interface ScrollRevealProps {
   scaleRange?: [number, number] | [number, number, number];
   opacityRange?: [number, number] | [number, number, number];
   yRange?: [number, number] | [number, number, number];
+  blurRange?: [number, number];
+  rotateRange?: [number, number];
   inputRange?: number[];
   offset?: ScrollOffset;
 }
@@ -20,9 +22,11 @@ export interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   className = '',
-  scaleRange = [0.955, 1],
-  opacityRange = [0.42, 1],
-  yRange = [16, 0],
+  scaleRange = [0.9, 1],
+  opacityRange = [0.22, 1],
+  yRange = [30, 0],
+  blurRange = [12, 0],
+  rotateRange = [1.4, 0],
   inputRange,
   offset = ['start 0.94', 'center 0.52'],
 }: ScrollRevealProps) {
@@ -40,6 +44,9 @@ export function ScrollReveal({
   const scale = useTransform(scrollYProgress, resolvedInput, scaleRange);
   const opacity = useTransform(scrollYProgress, resolvedInput, opacityRange);
   const y = useTransform(scrollYProgress, resolvedInput, yRange);
+  const rotate = useTransform(scrollYProgress, resolvedInput, rotateRange);
+  const blur = useTransform(scrollYProgress, resolvedInput, blurRange);
+  const filter = useTransform(blur, (value) => `blur(${value}px)`);
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -48,7 +55,7 @@ export function ScrollReveal({
   return (
     <div ref={targetRef} className={className}>
       <motion.div
-        style={{ scale, opacity, y }}
+        style={{ scale, opacity, y, rotate, filter }}
         className="h-full will-change-transform origin-center"
       >
         {children}

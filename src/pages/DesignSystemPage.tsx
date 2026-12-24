@@ -14,12 +14,12 @@ export function DesignSystemPage() {
   const [loadingDemo, setLoadingDemo] = useState(false);
 
   const tokens = [
-    { name: '--bg', hex: isDark ? '#08090B' : '#F6F6F2', role: t('Fondo principal', 'Primary background') },
-    { name: '--surface', hex: isDark ? '#101216' : '#FFFFFF', role: t('Superficies', 'Surfaces') },
-    { name: '--card', hex: isDark ? '#191D24' : '#FFFFFF', role: t('Tarjetas', 'Cards') },
-    { name: '--border', hex: isDark ? '#282D37' : '#DCDFE4', role: t('Bordes 1px', 'Hairline borders') },
-    { name: '--text', hex: isDark ? '#F4F5F7' : '#111318', role: t('Texto principal', 'Primary text') },
-    { name: '--text-2', hex: isDark ? '#979EAA' : '#525866', role: t('Texto secundario', 'Secondary text') },
+    { name: '--bg', hex: isDark ? '#0B0C0E' : '#F4F3EF', role: t('Fondo principal', 'Primary background') },
+    { name: '--surface', hex: isDark ? '#141519' : '#FAF9F6', role: t('Superficies', 'Surfaces') },
+    { name: '--card', hex: isDark ? '#17181D' : '#FFFFFF', role: t('Tarjetas', 'Cards') },
+    { name: '--border', hex: isDark ? '#272930' : '#E2E0D8', role: t('Bordes 1px', 'Hairline borders') },
+    { name: '--text', hex: isDark ? '#F4F3F0' : '#141413', role: t('Texto principal', 'Primary text') },
+    { name: '--text-2', hex: isDark ? '#A1A09C' : '#52504B', role: t('Texto secundario', 'Secondary text') },
     { name: '--violet', hex: isDark ? '#8C7CFF' : '#6246EA', role: t('Acento principal', 'Primary accent') },
     { name: '--violet-bright', hex: isDark ? '#A99DFF' : '#785FF7', role: t('Acento secundario / estados activos', 'Secondary accent / active states') },
   ];
@@ -34,7 +34,7 @@ export function DesignSystemPage() {
             /design · {isDark ? t('Modo Nocturno', 'Nocturnal Mode') : t('Modo Alabastro', 'Alabaster Mode')}
           </p>
           <h1 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text)]">
-            {t('Sistema de diseño de BYRALVJ', 'BYRALVJ Design System')}
+            {t('Sistema de diseño de ByralVJ', 'ByralVJ Design System')}
           </h1>
         </div>
         <SegmentedTabs

@@ -1,5 +1,5 @@
-import darkLogoUrl from '../../../logo-byral.svg?url';
-import lightLogoUrl from '../../../logo-byral-light.svg?url';
+const darkLogoUrl = '/byral-mark-dark.png';
+const lightLogoUrl = '/byral-mark-light.png';
 import { useTheme } from '../../lib/theme';
 
 interface ByralMarkProps {
@@ -18,6 +18,9 @@ export function ByralMark({ className = '', size = 22 }: ByralMarkProps) {
       alt=""
       aria-hidden="true"
       draggable={false}
+      decoding="async"
+      loading="eager"
+      fetchPriority="auto"
       className={`shrink-0 object-contain ${className}`}
     />
   );

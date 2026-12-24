@@ -89,6 +89,8 @@ export function JournalPreviewSection() {
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[var(--bg-inset)] border border-[var(--border)] transition-[border-color,box-shadow] duration-300 group-hover:border-[var(--violet)]/45 group-hover:shadow-[0_24px_56px_-28px_rgba(98,70,234,0.5)]">
                       <img
                         src={featured.coverImage}
+                loading="lazy"
+                decoding="async"
                         alt={featured.coverAlt[locale]}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"

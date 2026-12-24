@@ -206,7 +206,7 @@ export function MicrochipProcessor2D({
 
 /**
  * Pequeño robot compañero 2D minimalista en SVG:
- * - Chasis geométrico limpio acorde a la estética arquitectónica de BYRALVJ.
+ * - Chasis geométrico limpio acorde a la estética arquitectónica de ByralVJ.
  * - Parpadeo sutil, antena reactiva en hover y salto + escaneo feliz al hacer clic.
  */
 export function MiniBot2D({ onClick }: { onClick?: () => void }) {

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Box, ChevronLeft, ChevronRight, Globe, Maximize2, RefreshCw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Box, ChevronLeft, ChevronRight, Globe, Maximize2, Pause, Play, RefreshCw } from 'lucide-react';
 import {
   AnimatePresence,
   motion,
@@ -225,7 +225,9 @@ export function HeroArchitecturePanel({
   const { playCue } = useSound();
   const prefersReduced = useReducedMotion();
   const [frameIdx, setFrameIdx] = useState(0);
-  const [stagePaused, setStagePaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const stagePaused = hoverPaused || userPaused;
   const photoCardRef = useRef<HTMLDivElement>(null);
 
   const project: EcosystemItem =
@@ -278,7 +280,7 @@ export function HeroArchitecturePanel({
   const handlePointerLeave = () => {
     rawX.set(0);
     rawY.set(0);
-    setStagePaused(false);
+    setHoverPaused(false);
     if (photoCardRef.current) {
       photoCardRef.current.style.removeProperty('--pmx');
       photoCardRef.current.style.removeProperty('--pmy');
@@ -308,13 +310,13 @@ export function HeroArchitecturePanel({
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      aria-label={t('Exhibición abierta del ecosistema BYRALVJ', 'Open BYRALVJ ecosystem exhibition')}
+      aria-label={t('Exhibición abierta del ecosistema ByralVJ', 'Open ByralVJ ecosystem exhibition')}
       className="relative w-full flex flex-col gap-3 sm:gap-5 focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] rounded-[12px]"
     >
       {/* Escenario visual abierto de capas con paralaje espacial */}
       <motion.div
-        onMouseEnter={() => setStagePaused(true)}
-        onMouseLeave={() => setStagePaused(false)}
+        onMouseEnter={() => setHoverPaused(true)}
+        onMouseLeave={() => setHoverPaused(false)}
         style={
           prefersReduced
             ? undefined
@@ -370,14 +372,19 @@ export function HeroArchitecturePanel({
               transition={{ duration: 0.52, ease: PRECISION_EASE }}
               className="w-full h-full"
             >
-              <motion.img
-                src={primaryFrame.src}
-                alt={locale === 'es' ? primaryFrame.altEs : primaryFrame.altEn}
-                referrerPolicy="no-referrer"
-                animate={prefersReduced ? undefined : { scale: [1, 1.045, 1] }}
-                transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/stage:scale-[1.035]"
-              />
+              <div className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/stage:scale-[1.04]">
+                <motion.img
+                  src={primaryFrame.src}
+                  alt={locale === 'es' ? primaryFrame.altEs : primaryFrame.altEn}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
+                  animate={prefersReduced ? undefined : { scale: [1, 1.045, 1] }}
+                  transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+                  className="w-full h-full object-cover will-change-transform"
+                />
+              </div>
             </motion.div>
           </AnimatePresence>
 
@@ -425,6 +432,19 @@ export function HeroArchitecturePanel({
               className="w-6 h-6 rounded-full bg-black/55 hover:bg-[var(--violet)] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playCue('switch');
+                setUserPaused((prev) => !prev);
+              }}
+              aria-label={userPaused ? t('Reanudar rotación automática', 'Resume automatic rotation') : t('Pausar rotación automática', 'Pause automatic rotation')}
+              aria-pressed={userPaused}
+              title={userPaused ? t('Reanudar rotación', 'Resume rotation') : t('Pausar rotación', 'Pause rotation')}
+              className="ml-1 w-6 h-6 rounded-full bg-black/55 hover:bg-[var(--violet)] border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {userPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
             </button>
           </div>
 
@@ -522,6 +542,8 @@ export function HeroArchitecturePanel({
               key={`slice-${project.id}-${secondaryFrame.src}`}
               src={secondaryFrame.src}
               alt=""
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               aria-hidden="true"
               initial={prefersReduced ? false : { opacity: 0.2, scale: 1.06 }}

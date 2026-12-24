@@ -1,11 +1,12 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check, Share2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import React from 'react';
+import React, { useState } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { useSound } from '../../lib/sound';
+import { useToast } from '../../lib/toast';
 
 export interface SocialNetworkItem {
-  id: 'github' | 'twitter' | 'instagram' | 'facebook' | 'tiktok';
+  id: 'github' | 'twitter' | 'instagram' | 'facebook' | 'tiktok' | 'youtube';
   name: string;
   handle: string;
   url: string;
@@ -41,7 +42,7 @@ export const BYRAL_SOCIALS: SocialNetworkItem[] = [
   {
     id: 'facebook',
     name: 'Facebook',
-    handle: '/byralvj',
+    handle: '@byralvj',
     url: 'https://facebook.com/byralvj',
     noteEs: 'Comunidad local',
     noteEn: 'Local community',
@@ -53,6 +54,14 @@ export const BYRAL_SOCIALS: SocialNetworkItem[] = [
     url: 'https://tiktok.com/@byralvj',
     noteEs: 'Avances en video',
     noteEn: 'Short motion clips',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    handle: '@byralvj',
+    url: 'https://youtube.com/@byralvj',
+    noteEs: 'Demos y recorridos',
+    noteEn: 'Demos & walkthroughs',
   },
 ];
 
@@ -90,75 +99,146 @@ function SocialBrandIcon({ id, className = 'w-4 h-4' }: { id: SocialNetworkItem[
           <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2 6.34 6.34 0 009.49 21.5a6.34 6.34 0 006.34-6.34V8.76a8.26 8.26 0 004.76 1.5v-3.4a4.85 4.85 0 01-1-.17z" />
         </svg>
       );
+    case 'youtube':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.6 15.6V8.4l6.23 3.6L9.6 15.6z" />
+        </svg>
+      );
   }
 }
 
 /**
  * Muro arquitectónico de redes sociales en cabecera de Contacto:
- * - GitHub, X/Twitter, Instagram, Facebook y TikTok visibles desde el primer vistazo.
- * - Micro-elevación y haz violeta deslizante al interactuar sin encerrar con cápsulas saturadas.
+ * cada red ofrece una acción clara para visitarla y otra para compartir su enlace.
  */
 export function ContactSocialWall() {
   const { locale, t } = useI18n();
   const { playCue } = useSound();
+  const { showToast } = useToast();
   const prefersReduced = useReducedMotion();
+  const [sharedId, setSharedId] = useState<SocialNetworkItem['id'] | null>(null);
+
+  const handleShare = async (soc: SocialNetworkItem) => {
+    playCue('tap');
+    const shareData = {
+      title: `ByralVJ · ${soc.name}`,
+      text: t(`Sigue a ByralVJ en ${soc.name}`, `Follow ByralVJ on ${soc.name}`),
+      url: soc.url,
+    };
+
+    const markShared = () => {
+      setSharedId(soc.id);
+      showToast(t('Enlace copiado', 'Link copied'), soc.url, 'success');
+      window.setTimeout(() => setSharedId((curr) => (curr === soc.id ? null : curr)), 2200);
+    };
+
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share(shareData);
+        return;
+      }
+      await navigator.clipboard.writeText(soc.url);
+      markShared();
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') return;
+      try {
+        await navigator.clipboard.writeText(soc.url);
+        markShared();
+      } catch {
+        showToast(t('No se pudo compartir', 'Could not share'), soc.url);
+      }
+    }
+  };
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <span className="font-mono text-[11px] text-[var(--violet)]">
           {t('Canales y redes oficiales', 'Official social channels')}
         </span>
         <span className="font-mono text-[11px] text-[var(--text-muted)]">
-          {t('Presencia directa en cinco redes', 'Direct presence across 5 platforms')}
+          {t('Presencia directa en seis redes', 'Direct presence across 6 platforms')}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        {BYRAL_SOCIALS.map((soc, idx) => (
-          <motion.a
-            key={soc.id}
-            href={soc.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playCue('tap')}
-            onMouseEnter={() => playCue('hover')}
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={prefersReduced ? undefined : { y: -3 }}
-            transition={{ duration: 0.28, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]/80 hover:border-[var(--violet)]/65 hover:bg-[var(--surface)] p-3.5 transition-colors flex flex-col justify-between gap-4"
-          >
-            {/* Línea de acento superior al hacer hover */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[var(--violet)]"
-            />
-
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-[7px] border border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text)] group-hover:border-[var(--violet)]/45 group-hover:text-[var(--violet)] transition-all duration-200 group-hover:scale-105">
-                <SocialBrandIcon id={soc.id} className="w-4 h-4" />
-              </span>
-
-              <ArrowUpRight
-                className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--violet)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {BYRAL_SOCIALS.map((soc, idx) => {
+          const isShared = sharedId === soc.id;
+          return (
+            <motion.div
+              key={soc.id}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={prefersReduced ? undefined : { y: -3 }}
+              transition={{ duration: 0.28, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]/80 hover:border-[var(--violet)]/55 hover:bg-[var(--surface)] p-3.5 transition-colors flex flex-col justify-between gap-3"
+            >
+              {/* Línea de acento superior al hacer hover */}
+              <span
                 aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[var(--violet)]"
               />
-            </div>
 
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex items-center justify-between gap-1">
-                <span className="font-display font-medium text-sm text-[var(--text)] group-hover:text-[var(--violet)] transition-colors truncate">
-                  {soc.name}
-                </span>
+              <div className="min-w-0 space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex shrink-0 items-center justify-center w-8 h-8 rounded-[7px] border border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text)] group-hover:border-[var(--violet)]/45 group-hover:text-[var(--violet)] transition-all duration-200 group-hover:scale-105">
+                    <SocialBrandIcon id={soc.id} className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-display font-medium text-sm text-[var(--text)] group-hover:text-[var(--violet)] transition-colors truncate">
+                      {soc.name}
+                    </span>
+                    <span className="block font-mono text-[11px] text-[var(--text-2)] truncate">{soc.handle}</span>
+                  </div>
+                </div>
+                <p className="text-[10.5px] text-[var(--text-muted)] leading-snug">
+                  {locale === 'es' ? soc.noteEs : soc.noteEn}
+                </p>
               </div>
-              <p className="font-mono text-[11px] text-[var(--text-2)] truncate">{soc.handle}</p>
-              <p className="text-[10.5px] text-[var(--text-muted)] truncate">
-                {locale === 'es' ? soc.noteEs : soc.noteEn}
-              </p>
-            </div>
-          </motion.a>
-        ))}
+
+              <div className="flex flex-col gap-1.5">
+                <a
+                  href={soc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playCue('tap')}
+                  onMouseEnter={() => playCue('hover')}
+                  aria-label={t(`Ir a ${soc.name} (abre en una pestaña nueva)`, `Go to ${soc.name} (opens in a new tab)`)}
+                  className="inline-flex items-center justify-between gap-2 min-h-9 rounded-[8px] border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text)] hover:border-[var(--violet)]/60 hover:bg-[var(--violet)]/10 hover:text-[var(--violet)] transition-all duration-200"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <SocialBrandIcon id={soc.id} className="w-3.5 h-3.5" />
+                    <span>{t('Ir a', 'Go to')} {soc.name}</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleShare(soc)}
+                  aria-label={
+                    isShared
+                      ? t(`Enlace de ${soc.name} copiado`, `${soc.name} link copied`)
+                      : t(`Compartir perfil de ${soc.name}`, `Share ${soc.name} profile`)
+                  }
+                  className={`inline-flex items-center justify-center gap-2 min-h-9 rounded-[8px] border px-2.5 py-1.5 text-[11.5px] font-medium transition-all duration-200 cursor-pointer ${
+                    isShared
+                      ? 'border-[var(--violet)]/60 bg-[var(--violet)]/10 text-[var(--violet)]'
+                      : 'border-[var(--border)] text-[var(--text-2)] hover:border-[var(--violet)]/50 hover:text-[var(--violet)] hover:bg-[var(--violet)]/[0.06]'
+                  }`}
+                >
+                  {isShared ? (
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  <span>{isShared ? t('Copiado', 'Copied') : t('Compartir', 'Share')}</span>
+                </button>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

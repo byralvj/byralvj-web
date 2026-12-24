@@ -35,8 +35,8 @@ interface NetworkLinkDatum extends d3.SimulationLinkDatum<NetworkNodeDatum> {
 
 const RAW_NODES: Omit<NetworkNodeDatum, 'x' | 'y' | 'vx' | 'vy'>[] = [
   {
-    id: 'BYRALVJ',
-    label: { es: 'BYRALVJ', en: 'BYRALVJ' },
+    id: 'ByralVJ',
+    label: { es: 'ByralVJ', en: 'ByralVJ' },
     kind: 'core',
     tracks: ['nexo', 'byle', 'byos'],
     radius: 26,
@@ -205,21 +205,21 @@ const ECOSYSTEM_LINKS: Array<{
 }> = [
   {
     id: 'byral-nexo',
-    source: 'BYRALVJ',
+    source: 'ByralVJ',
     target: 'nexo',
     relation: { es: 'Conexión entre personas y empresas', en: 'Connection between people and businesses' },
     tracks: ['nexo'],
   },
   {
     id: 'byral-byle',
-    source: 'BYRALVJ',
+    source: 'ByralVJ',
     target: 'byle',
     relation: { es: 'Investigación en lenguajes y herramientas', en: 'Research in languages & tooling' },
     tracks: ['byle'],
   },
   {
     id: 'byral-byos',
-    source: 'BYRALVJ',
+    source: 'ByralVJ',
     target: 'byos',
     relation: { es: 'Horizonte de entorno computacional', en: 'Computational environment horizon' },
     tracks: ['byos'],
@@ -322,7 +322,7 @@ export function EcosystemNetworkD3() {
   const resetLayoutFnRef = useRef<(() => void) | null>(null);
 
   const [focusTrack, setFocusTrack] = useState<NetworkFocus>('all');
-  const [selectedId, setSelectedId] = useState<string>('BYRALVJ');
+  const [selectedId, setSelectedId] = useState<string>('ByralVJ');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const activeNodeId = hoveredId ?? selectedId;
@@ -722,7 +722,7 @@ export function EcosystemNetworkD3() {
   const handleReset = () => {
     playCue('switch');
     setFocusTrack('all');
-    setSelectedId('BYRALVJ');
+    setSelectedId('ByralVJ');
     resetLayoutFnRef.current?.();
   };
 
@@ -735,7 +735,7 @@ export function EcosystemNetworkD3() {
             {t('Mapa relacional · d3.js', 'Relational graph · d3.js')}
           </p>
           <h2 className="font-display font-semibold text-xl sm:text-2xl text-[var(--text)]">
-            {t('Interconexión del ecosistema BYRALVJ', 'Interconnection of the BYRALVJ ecosystem')}
+            {t('Interconexión del ecosistema ByralVJ', 'Interconnection of the ByralVJ ecosystem')}
           </h2>
         </div>
 
@@ -805,8 +805,8 @@ export function EcosystemNetworkD3() {
             className="w-full h-full min-h-[340px] sm:min-h-[420px] select-none touch-pan-y"
             role="img"
             aria-label={t(
-              'Visualización interactiva de nodos mostrando la interconexión entre BYRALVJ, NEXO, BYLE, BYOS y sus capacidades técnicas.',
-              'Interactive node network visualization showing how BYRALVJ, NEXO, BYLE, BYOS, and technical capabilities interconnect.'
+              'Visualización interactiva de nodos mostrando la interconexión entre ByralVJ, NEXO, BYLE, BYOS y sus capacidades técnicas.',
+              'Interactive node network visualization showing how ByralVJ, NEXO, BYLE, BYOS, and technical capabilities interconnect.'
             )}
           />
         </div>

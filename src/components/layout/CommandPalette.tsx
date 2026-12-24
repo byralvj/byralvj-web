@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Compass, Copy, Globe, Keyboard, Layers, Mail, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { JOURNAL_ARTICLES } from '../../content/journal';
-import { CONTACT_EMAIL_PLACEHOLDER } from '../../content/site';
+import { CONTACT_EMAIL } from '../../content/site';
 import { useI18n } from '../../lib/i18n';
 import { useRouter } from '../../lib/router';
 import { useSound } from '../../lib/sound';
@@ -73,7 +73,7 @@ export function CommandPalette({
       {
         id: 'ecosystem',
         group: ecoGroup,
-        label: t('Ecosistema BYRALVJ', 'BYRALVJ Ecosystem'),
+        label: t('Ecosistema ByralVJ', 'ByralVJ Ecosystem'),
         shortcut: 'G E',
         icon: <Layers className="w-3.5 h-3.5 text-[var(--violet)]" />,
         run: () => navigate('/ecosystem'),
@@ -206,11 +206,11 @@ export function CommandPalette({
         id: 'copy-email',
         group: sysGroup,
         label: t('Copiar correo de contacto', 'Copy contact email'),
-        hint: CONTACT_EMAIL_PLACEHOLDER,
+        hint: CONTACT_EMAIL,
         icon: <Copy className="w-3.5 h-3.5" />,
         run: () => {
-          navigator.clipboard?.writeText(CONTACT_EMAIL_PLACEHOLDER).catch(() => {});
-          showToast(t('Correo copiado', 'Email copied'), CONTACT_EMAIL_PLACEHOLDER, 'success');
+          navigator.clipboard?.writeText(CONTACT_EMAIL).catch(() => {});
+          showToast(t('Correo copiado', 'Email copied'), CONTACT_EMAIL, 'success');
         },
       },
     ];

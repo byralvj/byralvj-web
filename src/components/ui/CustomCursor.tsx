@@ -32,7 +32,7 @@ const HEADLINE_SELECTOR = '[data-cursor="headline"]';
 const ACCENT_SELECTOR = '.byral-studio-bezel, [data-cursor="accent"]';
 
 /**
- * Cursor personalizado expresivo de BYRALVJ:
+ * Cursor personalizado expresivo de ByralVJ:
  * - Física reactiva a la velocidad de desplazamiento y ondas expansivas al hacer clic.
  * - Morfología contextual con física spring:
  *   · Opciones de menú ('nav'): rombo óptico diagonal luminoso.

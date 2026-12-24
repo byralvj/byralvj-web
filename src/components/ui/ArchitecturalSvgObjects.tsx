@@ -262,7 +262,7 @@ export function EcosystemLayerDiagram2D({
       </div>
 
       <div className="lg:col-span-7">
-        <svg viewBox="0 0 560 245" className="w-full h-auto" role="img" aria-label={t('Diagrama de capas 2D del ecosistema BYRALVJ', 'BYRALVJ ecosystem 2D layer diagram')} fill="none">
+        <svg viewBox="0 0 560 245" className="w-full h-auto" role="img" aria-label={t('Diagrama de capas 2D del ecosistema ByralVJ', 'ByralVJ ecosystem 2D layer diagram')} fill="none">
           {/* Vertical signal conduits */}
           <line x1="210" y1="62" x2="210" y2="205" stroke="var(--violet)" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 4" />
           <line x1="350" y1="62" x2="350" y2="205" stroke="var(--border-strong)" strokeWidth="1.1" strokeDasharray="3 4" />

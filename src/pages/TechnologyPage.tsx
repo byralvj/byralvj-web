@@ -1,10 +1,9 @@
 import { ArrowRight, ArrowUpRight, Box, Cpu, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ByleMockup } from '../components/mockups/ByleMockup';
 import { ByosSpatialMockup } from '../components/mockups/ByosSpatialMockup';
 import { Button } from '../components/ui/Button';
-import { EcosystemNetworkD3 } from '../components/ui/EcosystemNetworkD3';
 import { Breadcrumbs } from '../components/ui/Primitives';
 import { ReadingProgress } from '../components/ui/ReadingProgress';
 import { DEFAULT_VIEWPORT, PRECISION_EASE, Reveal } from '../components/ui/Reveal';
@@ -15,6 +14,10 @@ import { TechStackHeroStage } from '../components/ui/TechStackHeroStage';
 import { useI18n } from '../lib/i18n';
 import { Link } from '../lib/router';
 import { useSound } from '../lib/sound';
+
+const EcosystemNetworkD3 = lazy(() =>
+  import('../components/ui/EcosystemNetworkD3').then((m) => ({ default: m.EcosystemNetworkD3 }))
+);
 
 type PipelineId = 'silicon' | 'runtime' | 'nexo' | 'byos';
 type NexoTabId = 'clarity' | 'quiet' | 'modest';
@@ -119,7 +122,7 @@ export function TechnologyPage() {
   > = {
     clarity: {
       label: t('Conexión cotidiana', 'Everyday connection'),
-      image: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
+      image: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
       alt: t('Taller artesanal local que inspira la cercanía humana dentro de NEXO', 'Local artisan workshop inspiring human connection in NEXO'),
       caption: t('Personas y oficios reales', 'Real people & local craft'),
       heading: t('Una capa para que las personas conecten', 'A layer for people to connect'),
@@ -132,8 +135,8 @@ export function TechnologyPage() {
     },
     quiet: {
       label: t('Consumer + Business', 'Consumer + Business'),
-      image: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
-      alt: t('BYRALVJ en Cochabamba al atardecer frente a las montañas', 'BYRALVJ in Cochabamba facing the mountains at twilight'),
+      image: '/src/assets/images/about_studio_architecture_1796571563495.avif',
+      alt: t('ByralVJ en Cochabamba al atardecer frente a las montañas', 'ByralVJ in Cochabamba facing the mountains at twilight'),
       caption: t('Dos entornos · Un mismo núcleo', 'Two environments · One shared core'),
       heading: t('Identidad, relaciones, búsqueda y mensajería', 'Identity, relationships, search & messaging'),
       detail: t(
@@ -145,7 +148,7 @@ export function TechnologyPage() {
     },
     modest: {
       label: t('Mapa Vivo', 'Living Map'),
-      image: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
+      image: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
       alt: t('Manos sosteniendo dispositivo móvil oscuro frente a paisaje andino en Cochabamba', 'Hands holding dark mobile device overlooking Andean valley in Cochabamba'),
       caption: t('Tiempo real · Geografía · Intención', 'Real time · Geography · Intent'),
       heading: t('El territorio como parte de la experiencia', 'Territory as part of the experience'),
@@ -267,7 +270,7 @@ export function TechnologyPage() {
           <div className="space-y-3.5">
             <p className="font-mono text-xs text-[var(--violet)]">
               <ScrambleText
-                text={t('Arquitectura tecnológica · BYRALVJ', 'Technology architecture · BYRALVJ')}
+                text={t('Arquitectura tecnológica · ByralVJ', 'Technology architecture · ByralVJ')}
                 mode="scramble"
                 trigger="mount"
                 duration={440}
@@ -288,8 +291,8 @@ export function TechnologyPage() {
             </h1>
             <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-[54ch]">
               {t(
-                'En BYRALVJ combinamos servicios de software, automatización y sistemas con investigación y productos propios: NEXO (en desarrollo), BYLE (en investigación) y BYOS (visión futura).',
-                'At BYRALVJ we combine software, automation, and systems services with research and our own products: NEXO (in development), BYLE (in research), and BYOS (future vision).'
+                'En ByralVJ combinamos servicios de software, automatización y sistemas con investigación y productos propios: NEXO (en desarrollo), BYLE (en investigación) y BYOS (visión futura).',
+                'At ByralVJ we combine software, automation, and systems services with research and our own products: NEXO (in development), BYLE (in research), and BYOS (future vision).'
               )}
             </p>
           </div>
@@ -427,7 +430,9 @@ export function TechnologyPage() {
             {t('Filtra por iniciativa o arrastra cualquier nodo', 'Filter by initiative or drag any node')}
           </p>
         </div>
-        <EcosystemNetworkD3 />
+        <Suspense fallback={<div aria-hidden="true" className="w-full min-h-[420px] rounded-[18px] byral-surface" />}>
+          <EcosystemNetworkD3 />
+        </Suspense>
       </section>
 
       {/* Deep Architectural Chapters */}
@@ -507,8 +512,8 @@ export function TechnologyPage() {
 
             <p className="text-base text-[var(--text-body)] leading-relaxed max-w-[64ch]">
               {t(
-                'NEXO es la iniciativa principal de BYRALVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares mediante dos entornos —Consumer y Business— y el Mapa Vivo.',
-                'NEXO is BYRALVJ’s flagship initiative, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places through two environments —Consumer and Business— and the Living Map.'
+                'NEXO es la iniciativa principal de ByralVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares mediante dos entornos —Consumer y Business— y el Mapa Vivo.',
+                'NEXO is ByralVJ’s flagship initiative, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places through two environments —Consumer and Business— and the Living Map.'
               )}
             </p>
 
@@ -556,6 +561,8 @@ export function TechnologyPage() {
                   >
                     <img
                       src={currentNexoView.image}
+                loading="lazy"
+                decoding="async"
                       alt={currentNexoView.alt}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -663,7 +670,9 @@ export function TechnologyPage() {
 
               <div className="md:col-span-5 relative overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)] min-h-[220px] group">
                 <img
-                  src="/src/assets/images/journal_byle_cover_1795730338262.jpg"
+                  src="/src/assets/images/journal_byle_cover_1795730338262.avif"
+                loading="lazy"
+                decoding="async"
                   alt={t('Arquitectura metálica y retícula de silicio representando BYLE', 'Anodized structural blocks and silicon grid representing BYLE')}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -718,7 +727,9 @@ export function TechnologyPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
               <div className="md:col-span-5 relative overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)] min-h-[210px] group">
                 <img
-                  src="/src/assets/images/journal_byos_cover_1795730338815.jpg"
+                  src="/src/assets/images/journal_byos_cover_1795730338815.avif"
+                loading="lazy"
+                decoding="async"
                   alt={t('Planos de vidrio translúcido y monolitos espaciales de BYOS', 'Translucent glass planes and architectural monoliths for BYOS')}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"

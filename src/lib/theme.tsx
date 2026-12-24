@@ -32,7 +32,7 @@ function applyThemeToDocument(theme: ThemeMode) {
 
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) {
-    themeColorMeta.setAttribute('content', isDark ? '#08090B' : '#F6F6F2');
+    themeColorMeta.setAttribute('content', isDark ? '#0B0C0E' : '#F4F3EF');
   }
 
   const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -42,7 +42,7 @@ function applyThemeToDocument(theme: ThemeMode) {
 
   const favicon = document.querySelector<HTMLLinkElement>('#app-favicon');
   if (favicon) {
-    favicon.href = isDark ? '/favicon.svg' : '/favicon-light.svg';
+    favicon.href = isDark ? '/favicon-64.png' : '/favicon-light-64.png';
   }
 }
 

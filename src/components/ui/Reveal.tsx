@@ -20,8 +20,8 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  y = 12,
-  duration = 0.45,
+  y = 22,
+  duration = 0.66,
   className = '',
   replay = false,
 }: RevealProps) {
@@ -29,9 +29,13 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={replay ? { once: false, amount: 0.18 } : DEFAULT_VIEWPORT}
+      initial={
+        prefersReduced
+          ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
+          : { opacity: 0, y, scale: 0.97, filter: 'blur(8px)' }
+      }
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={replay ? { once: false, amount: 0.16 } : DEFAULT_VIEWPORT}
       transition={{
         duration: prefersReduced ? 0 : duration,
         delay: prefersReduced ? 0 : delay,
@@ -97,19 +101,20 @@ interface StaggerItemProps {
 export function StaggerItem({
   children,
   className = '',
-  y = 14,
-  duration = 0.45,
+  y = 18,
+  duration = 0.58,
 }: StaggerItemProps) {
   const prefersReduced = useReducedMotion();
 
   const itemVariants: Variants = {
     hidden: prefersReduced
-      ? { opacity: 1, y: 0, scale: 1 }
-      : { opacity: 0, y, scale: 0.985 },
+      ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
+      : { opacity: 0, y, scale: 0.972, filter: 'blur(7px)' },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
+      filter: 'blur(0px)',
       transition: {
         duration: prefersReduced ? 0 : duration,
         ease: PRECISION_EASE,

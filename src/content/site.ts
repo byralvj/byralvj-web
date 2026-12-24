@@ -2,7 +2,7 @@ import { Locale } from '../lib/i18n';
 
 export type ProjectStatus = 'development' | 'research' | 'future' | 'concept';
 
-export type ProjectSocialPlatform = 'x' | 'instagram' | 'discord' | 'youtube';
+export type ProjectSocialPlatform = 'x' | 'instagram' | 'tiktok' | 'facebook' | 'youtube' | 'discord';
 
 export interface ProjectSocialLink {
   platform: ProjectSocialPlatform;
@@ -102,30 +102,31 @@ export const ECOSYSTEM_PROJECTS: EcosystemItem[] = [
     route: '/products/nexo',
     websiteLabel: 'nexo.byralvj.com',
     status: 'development',
-    githubRepo: 'byralvj-org/nexo',
-    githubUrl: 'https://github.com/byralvj-org/nexo',
+    githubRepo: 'byralvj/nexo',
+    githubUrl: 'https://github.com/byralvj/nexo',
     socials: [
-      { platform: 'x', label: 'X / Twitter', handle: '@nexobyralvj', url: 'https://x.com/nexobyralvj' },
-      { platform: 'instagram', label: 'Instagram', handle: '@nexo.byralvj', url: 'https://instagram.com/nexo.byralvj' },
-      { platform: 'discord', label: 'Comunidad Discord', handle: 'Discord', url: 'https://discord.gg/byralvj' },
+      { platform: 'x', label: 'X / Twitter', handle: '@byralvj', url: 'https://x.com/byralvj' },
+      { platform: 'instagram', label: 'Instagram', handle: '@byralvj', url: 'https://instagram.com/byralvj' },
+      { platform: 'tiktok', label: 'TikTok', handle: '@byralvj', url: 'https://tiktok.com/@byralvj' },
+      { platform: 'youtube', label: 'YouTube', handle: '@byralvj', url: 'https://youtube.com/@byralvj' },
     ],
     gallery: [
       {
-        src: '/src/assets/images/eco_nexo_showcase_1796575103395.jpg',
+        src: '/src/assets/images/eco_nexo_showcase_1796575103395.avif',
         captionEs: 'Conexión con escala humana',
         captionEn: 'Connection at human scale',
         altEs: 'Equipo colaborando en un patio arquitectónico luminoso frente a la cordillera',
         altEn: 'Team collaborating inside a sunlit courtyard studio facing Andean peaks',
       },
       {
-        src: '/src/assets/images/journal_nexo_cover_1795730338109.jpg',
+        src: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
         captionEs: 'Oficios reales y cercanía cotidiana',
         captionEn: 'Real craft and everyday closeness',
         altEs: 'Taller de cerámica artesanal representando el enfoque cotidiano de NEXO',
         altEn: 'Artisan ceramic workshop representing everyday human warmth behind NEXO',
       },
       {
-        src: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
+        src: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
         captionEs: 'Fluidez en dispositivos cotidianos',
         captionEn: 'Smooth flow on everyday devices',
         altEs: 'Manos sosteniendo dispositivo móvil oscuro frente a paisaje natural',
@@ -141,8 +142,8 @@ export const ECOSYSTEM_PROJECTS: EcosystemItem[] = [
       en: 'Digital platform connecting people, businesses, activities, opportunities, products, services, and places.',
     },
     summary: {
-      es: 'Proyecto principal de BYRALVJ, actualmente en desarrollo. Dos entornos diferenciados —Consumer y Business— comparten identidad, relaciones, búsqueda, mensajería, mapas y notificaciones.',
-      en: 'BYRALVJ’s flagship project, currently in development. Two distinct environments —Consumer and Business— share identity, relationships, search, messaging, maps, and notifications.',
+      es: 'Proyecto principal de ByralVJ, actualmente en desarrollo. Dos entornos diferenciados —Consumer y Business— comparten identidad, relaciones, búsqueda, mensajería, mapas y notificaciones.',
+      en: 'ByralVJ’s flagship project, currently in development. Two distinct environments —Consumer and Business— share identity, relationships, search, messaging, maps, and notifications.',
     },
     detail: {
       es: 'El Mapa Vivo busca relacionar tiempo real, geografía e intención. Comenzará por una vertical y una geografía concretas antes de ampliar cobertura; aún no hay lanzamiento público ni funciones disponibles.',
@@ -167,29 +168,30 @@ export const ECOSYSTEM_PROJECTS: EcosystemItem[] = [
     route: '/projects/byle',
     websiteLabel: 'byle-lang.org',
     status: 'research',
-    githubRepo: 'byralvj-org/byle',
-    githubUrl: 'https://github.com/byralvj-org/byle',
+    githubRepo: 'byralvj/byle',
+    githubUrl: 'https://github.com/byralvj/byle',
     socials: [
-      { platform: 'x', label: 'X / Twitter', handle: '@bylelang', url: 'https://x.com/bylelang' },
-      { platform: 'discord', label: 'Comunidad Discord', handle: 'Discord', url: 'https://discord.gg/byle' },
+      { platform: 'x', label: 'X / Twitter', handle: '@byralvj', url: 'https://x.com/byralvj' },
+      { platform: 'instagram', label: 'Instagram', handle: '@byralvj', url: 'https://instagram.com/byralvj' },
+      { platform: 'youtube', label: 'YouTube', handle: '@byralvj', url: 'https://youtube.com/@byralvj' },
     ],
     gallery: [
       {
-        src: '/src/assets/images/eco_byle_showcase_1796575103566.jpg',
+        src: '/src/assets/images/eco_byle_showcase_1796575103566.avif',
         captionEs: 'Estructura y análisis de sistemas',
         captionEn: 'Structure & systems analysis',
         altEs: 'Oblea metálica fresada en aluminio negro con trazos iridiscentes violetas',
         altEn: 'Precision milled obsidian aluminum wafer architecture with subtle violet silicon pathways',
       },
       {
-        src: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
+        src: '/src/assets/images/journal_byle_cover_1795730338262.avif',
         captionEs: 'Exploración de sintaxis y semántica',
         captionEn: 'Syntax & semantics exploration',
         altEs: 'Bloques estructurales anodizados y retícula geométrica para BYLE',
         altEn: 'Anodized structural metallic blocks representing BYLE language research',
       },
       {
-        src: '/src/assets/images/about_craft_workspace_1796571563897.jpg',
+        src: '/src/assets/images/about_craft_workspace_1796571563897.avif',
         captionEs: 'Banco de instrumentación y compilación',
         captionEn: 'Instrumentation & compiler bench',
         altEs: 'Mesa técnica oscura con calibrador y prototipos electrónicos',
@@ -231,29 +233,31 @@ export const ECOSYSTEM_PROJECTS: EcosystemItem[] = [
     route: '/vision/byos',
     websiteLabel: 'byos.byralvj.com',
     status: 'future',
-    githubRepo: 'byralvj-org/byos',
-    githubUrl: 'https://github.com/byralvj-org/byos',
+    githubRepo: 'byralvj/byos',
+    githubUrl: 'https://github.com/byralvj/byos',
     socials: [
-      { platform: 'x', label: 'X / Twitter', handle: '@byos_space', url: 'https://x.com/byos_space' },
-      { platform: 'youtube', label: 'YouTube', handle: 'YouTube', url: 'https://youtube.com/@byralvj' },
+      { platform: 'x', label: 'X / Twitter', handle: '@byralvj', url: 'https://x.com/byralvj' },
+      { platform: 'instagram', label: 'Instagram', handle: '@byralvj', url: 'https://instagram.com/byralvj' },
+      { platform: 'tiktok', label: 'TikTok', handle: '@byralvj', url: 'https://tiktok.com/@byralvj' },
+      { platform: 'youtube', label: 'YouTube', handle: '@byralvj', url: 'https://youtube.com/@byralvj' },
     ],
     gallery: [
       {
-        src: '/src/assets/images/eco_byos_showcase_1796575104507.jpg',
+        src: '/src/assets/images/eco_byos_showcase_1796575104507.avif',
         captionEs: 'Contextos y espacios conectados',
         captionEn: 'Connected contexts & spaces',
         altEs: 'Capas de vidrio ahumado y planos geométricos en suspensión con refracción violeta',
         altEn: 'Translucent smoked glass layers and hovering obsidian geometric planes with soft violet refractions',
       },
       {
-        src: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
+        src: '/src/assets/images/journal_byos_cover_1795730338815.avif',
         captionEs: 'Objetos digitales con identidad y contexto',
         captionEn: 'Digital objects with identity & context',
         altEs: 'Monolitos de vidrio translúcido equilibrados en profundidad espacial',
         altEn: 'Translucent glass monoliths balanced inside a quiet spatial gallery',
       },
       {
-        src: '/src/assets/images/about_studio_architecture_1796571563495.jpg',
+        src: '/src/assets/images/about_studio_architecture_1796571563495.avif',
         captionEs: 'Horizonte arquitectónico y proyección global',
         captionEn: 'Architectural horizon and global projection',
         altEs: 'Estudio minimalista de vidrio y piedra al ocaso frente a las montañas',
@@ -504,4 +508,4 @@ export const CAPABILITIES_LIST = {
   ],
 };
 
-export const CONTACT_EMAIL_PLACEHOLDER = 'hola@byralvj.com';
+export const CONTACT_EMAIL = 'byralvj@gmail.com';

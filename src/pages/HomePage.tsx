@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { DirectContactSection } from '../components/home/DirectContactSection';
 import { HomeSectionCompass } from '../components/home/HomeSectionCompass';
 import { InteractiveDemosSection } from '../components/home/InteractiveDemosSection';
@@ -13,7 +13,7 @@ import { HeroArchitecturePanel } from '../components/ui/HeroArchitecturePanel';
 import { HeroKineticBackdrop } from '../components/ui/HeroKineticBackdrop';
 import { HorizonEmblem } from '../components/ui/HorizonEmblem';
 import { InteractiveHeroHeadline, KineticLeadText } from '../components/ui/InteractiveHeroHeadline';
-import { ProductDetailModal, type ProductModalId } from '../components/ui/ProductDetailModal';
+import type { ProductModalId } from '../components/ui/ProductDetailModal';
 import { DEFAULT_VIEWPORT, PRECISION_EASE, StaggerGroup, StaggerItem } from '../components/ui/Reveal';
 import { ScrambleText } from '../components/ui/ScrambleText';
 import { ScrollManifesto } from '../components/ui/ScrollManifesto';
@@ -33,6 +33,10 @@ import {
 import { useI18n } from '../lib/i18n';
 import { Link } from '../lib/router';
 import { useSound } from '../lib/sound';
+
+const ProductDetailModal = lazy(() =>
+  import('../components/ui/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
+);
 
 function PhilosophyRow({
   item,
@@ -58,8 +62,12 @@ function PhilosophyRow({
   return (
     <motion.div
       ref={ref}
-      initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        prefersReduced
+          ? false
+          : { opacity: 0, y: 24, scale: 0.98, filter: 'blur(8px)' }
+      }
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       whileHover={prefersReduced ? undefined : { x: 4 }}
       onMouseEnter={() => {
         setHovered(true);
@@ -73,12 +81,18 @@ function PhilosophyRow({
           onActivate(item.index);
         }
       }}
-      viewport={{ once: false, amount: 0.22 }}
-      transition={{ duration: 0.5, delay: index * 0.05, ease: PRECISION_EASE }}
-      className={`py-10 sm:py-12 transition-opacity duration-300 space-y-3 ${
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.62, delay: index * 0.06, ease: PRECISION_EASE }}
+      className={`group relative py-10 sm:py-12 transition-opacity duration-300 space-y-3 ${
         active ? 'opacity-100' : 'opacity-45 hover:opacity-100'
       }`}
     >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute left-0 bottom-0 h-px w-full origin-left bg-gradient-to-r from-[var(--violet)] via-[var(--violet-soft)] to-transparent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+        }`}
+      />
       <div className="flex items-center gap-3">
         <span
           className={`font-mono text-xs tabular-nums transition-colors duration-300 ${
@@ -102,8 +116,8 @@ function PhilosophyRow({
   );
 }
 
-function BrandEntityGlyph({ id }: { id: 'BYRALVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial' }) {
-  if (id === 'BYRALVJ') {
+function BrandEntityGlyph({ id }: { id: 'ByralVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial' }) {
+  if (id === 'ByralVJ') {
     return <ByralMark size={18} />;
   }
   if (id === 'nexo') {
@@ -147,8 +161,12 @@ function BrandEntityGlyph({ id }: { id: 'BYRALVJ' | 'nexo' | 'byle' | 'byos' | '
 
 function EcosystemBrandMarquee({
   onSelectProject,
+  activeProject,
+  manualPaused = false,
 }: {
   onSelectProject: (id: ProductModalId) => void;
+  activeProject?: ProductModalId;
+  manualPaused?: boolean;
 }) {
   const { t } = useI18n();
   const { playCue } = useSound();
@@ -156,67 +174,94 @@ function EcosystemBrandMarquee({
   const [paused, setPaused] = useState(false);
 
   const entities: {
-    id: 'BYRALVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial';
+    id: 'ByralVJ' | 'nexo' | 'byle' | 'byos' | 'research' | 'spatial';
     name: string;
     role: string;
     route: string;
     projectId?: ProductModalId;
   }[] = [
-    { id: 'BYRALVJ', name: 'BYRALVJ', role: t('Marca matriz · Cochabamba', 'Parent brand · Cochabamba'), route: '/about' },
+    { id: 'ByralVJ', name: 'ByralVJ', role: t('Marca matriz · Cochabamba', 'Parent brand · Cochabamba'), route: '/about' },
     { id: 'nexo', name: 'NEXO', role: 'nexo.byralvj.com', route: '/products/nexo', projectId: 'nexo' },
     { id: 'byle', name: 'BYLE', role: 'byle-lang.org', route: '/projects/byle', projectId: 'byle' },
     { id: 'byos', name: 'BYOS', role: 'byos.byralvj.com', route: '/vision/byos', projectId: 'byos' },
-    { id: 'research', name: 'BYRALVJ Research', role: t('Lenguajes y sistemas', 'Languages & systems'), route: '/technology', projectId: 'byle' },
-    { id: 'spatial', name: 'BYRALVJ Spatial', role: t('Objetos digitales y contexto', 'Digital objects & context'), route: '/ecosystem', projectId: 'byos' },
+    { id: 'research', name: 'ByralVJ Research', role: t('Lenguajes y sistemas', 'Languages & systems'), route: '/technology', projectId: 'byle' },
+    { id: 'spatial', name: 'ByralVJ Spatial', role: t('Objetos digitales y contexto', 'Digital objects & context'), route: '/ecosystem', projectId: 'byos' },
   ];
 
   const renderTrack = (copyPrefix: string) => (
-    <div className="flex items-center gap-7 sm:gap-14 pr-7 sm:pr-14 shrink-0">
-      {entities.map((entity) => (
-        <Link
-          key={`${copyPrefix}-${entity.id}`}
-          to={entity.route}
-          onMouseEnter={() => {
-            playCue('hover');
-            if (entity.projectId) onSelectProject(entity.projectId);
-          }}
-          onClick={() => playCue('tap')}
-          className="group/brand inline-flex items-center gap-3 sm:gap-3.5 py-1 text-[var(--text-2)] hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0"
-        >
-          <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[9px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] group-hover/brand:border-[var(--violet)]/55 group-hover/brand:-translate-y-0.5 transition-all duration-200">
-            <BrandEntityGlyph id={entity.id} />
-          </span>
-          <div className="flex flex-col leading-tight">
-            <span className="font-display font-semibold text-[13px] sm:text-[15px] tracking-[-0.02em] text-[var(--text)] group-hover/brand:text-[var(--violet)] transition-colors">
-              {entity.name}
+    <div className="flex items-stretch gap-3 sm:gap-4 pr-3 sm:pr-4 shrink-0">
+      {entities.map((entity) => {
+        const isActive = Boolean(entity.projectId && entity.projectId === activeProject);
+        return (
+          <Link
+            key={`${copyPrefix}-${entity.id}`}
+            to={entity.route}
+            onMouseEnter={() => {
+              playCue('hover');
+              if (entity.projectId) onSelectProject(entity.projectId);
+            }}
+            onClick={() => playCue('tap')}
+            className={`group/brand relative inline-flex items-center gap-3 sm:gap-4 overflow-hidden rounded-[13px] border px-3.5 py-3 sm:px-4.5 sm:py-3.5 text-[var(--text-2)] hover:text-[var(--text)] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 whitespace-nowrap shrink-0 ${
+              isActive
+                ? 'border-[var(--violet)]/50 bg-[var(--violet)]/[0.07] shadow-[0_18px_38px_-24px_rgba(98,70,234,0.6)]'
+                : 'border-[var(--border)]/85 bg-[var(--surface)]/75 hover:border-[var(--violet)]/50 hover:bg-[var(--surface)] hover:shadow-[0_18px_38px_-24px_rgba(98,70,234,0.45)]'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[var(--violet)]/[0.09] to-transparent -skew-x-12 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/brand:translate-x-full"
+            />
+            <span className="relative z-10 flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] border border-[var(--border)] bg-[var(--bg-inset)]/80 text-[var(--text)] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/brand:border-[var(--violet)]/55 group-hover/brand:bg-[var(--violet)]/[0.12] group-hover/brand:text-[var(--violet)] group-hover/brand:-rotate-6 group-hover/brand:scale-105">
+              <BrandEntityGlyph id={entity.id} />
             </span>
-            <span className="font-mono text-[9.5px] sm:text-[10px] text-[var(--text-muted)]">
-              {entity.role}
+            <span className="relative z-10 flex flex-col leading-tight min-w-0">
+              <span className="flex items-center gap-2 font-display font-semibold text-[14px] sm:text-[16px] tracking-[-0.02em] text-[var(--text)] group-hover/brand:text-[var(--violet)] transition-colors">
+                {entity.name}
+                {isActive && (
+                  <span className="relative inline-flex h-1.5 w-1.5" aria-hidden="true">
+                    {!prefersReduced && (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--violet)]/50" />
+                    )}
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)]" />
+                  </span>
+                )}
+              </span>
+              <span className="font-mono text-[9.5px] sm:text-[10px] text-[var(--text-muted)] transition-colors group-hover/brand:text-[var(--text-2)]">
+                {entity.role}
+              </span>
             </span>
-          </div>
-        </Link>
-      ))}
+            <span
+              aria-hidden="true"
+              className="relative z-10 ml-0.5 inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] opacity-0 -translate-x-1 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/brand:opacity-100 group-hover/brand:translate-x-0 group-hover/brand:border-[var(--violet)]/50 group-hover/brand:bg-[var(--violet)] group-hover/brand:text-white"
+            >
+              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+          </Link>
+        );
+      })}
     </div>
   );
 
   return (
     <div
-      aria-label={t('Empresas e iniciativas del ecosistema BYRALVJ', 'Companies and initiatives in the BYRALVJ ecosystem')}
+      aria-label={t('Empresas e iniciativas del ecosistema ByralVJ', 'Companies and initiatives in the ByralVJ ecosystem')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-[var(--bg-elevated)]/78 byral-glass-nav py-2.5 sm:py-3.5 select-none"
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      className="relative overflow-hidden py-3 sm:py-4 select-none"
       style={{
-        maskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+        maskImage: 'linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
+        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
       }}
     >
       {prefersReduced ? (
-        <div className="max-w-[1340px] mx-auto px-5 sm:px-8 overflow-x-auto">{renderTrack('static')}</div>
+        <div className="overflow-x-auto px-1">{renderTrack('static')}</div>
       ) : (
         <motion.div
           className="flex w-max will-change-transform"
-          animate={paused ? undefined : { x: ['0%', '-50%'] }}
-          transition={{ duration: 34, repeat: Infinity, ease: 'linear' }}
+          animate={paused || manualPaused ? undefined : { x: ['0%', '-50%'] }}
+          transition={{ duration: 44, repeat: Infinity, ease: 'linear' }}
         >
           {renderTrack('a')}
           {renderTrack('b')}
@@ -234,6 +279,7 @@ export function HomePage() {
   const [activePhilosophyIdx, setActivePhilosophyIdx] = useState<'01' | '02' | '03'>('01');
   const [activeHeroProject, setActiveHeroProject] = useState<ProductModalId>('nexo');
   const [modalProjectId, setModalProjectId] = useState<ProductModalId | null>(null);
+  const [marqueeManualPaused, setMarqueeManualPaused] = useState(false);
   const [coordsAlt, setCoordsAlt] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
@@ -244,28 +290,28 @@ export function HomePage() {
     { src: string; tagEs: string; tagEn: string; altEs: string; altEn: string }
   > = {
     '01': {
-      src: '/src/assets/images/about_mobile_ecology_1796571566657.jpg',
+      src: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
       tagEs: '01 · Interfaces humanas en uso real',
       tagEn: '01 · Human interfaces in real-world use',
       altEs: 'Dispositivo móvil en entorno natural mostrando claridad cotidiana',
       altEn: 'Mobile device held outdoors showing clear everyday use',
     },
     '02': {
-      src: '/src/assets/images/about_craft_workspace_1796571563897.jpg',
+      src: '/src/assets/images/about_craft_workspace_1796571563897.avif',
       tagEs: '02 · Plataformas conectadas y mesa técnica',
       tagEn: '02 · Connected systems & engineering bench',
       altEs: 'Estación técnica de desarrollo y hardware para sistemas distribuidos',
       altEn: 'Technical workstation and hardware instruments for connected platforms',
     },
     '03': {
-      src: '/src/assets/images/journal_byle_cover_1795730338262.jpg',
+      src: '/src/assets/images/journal_byle_cover_1795730338262.avif',
       tagEs: '03 · Investigación en lenguajes y sistemas',
       tagEn: '03 · Language & systems research',
       altEs: 'Retícula estructural anodizada representando la investigación de BYLE',
       altEn: 'Anodized structural metal blocks representing BYLE language research',
     },
     '04': {
-      src: '/src/assets/images/journal_byos_cover_1795730338815.jpg',
+      src: '/src/assets/images/journal_byos_cover_1795730338815.avif',
       tagEs: '04 · Planos espaciales 3D en BYOS',
       tagEn: '04 · 3D spatial planes in BYOS',
       altEs: 'Monolitos y planos translúcidos en equilibrio espacial tridimensional',
@@ -471,12 +517,17 @@ export function HomePage() {
                     size={15}
                     className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-110 group-hover/origin:-rotate-6"
                   />
-                  <span className="relative inline-flex items-center font-mono text-[12px] sm:text-[13px] font-medium lowercase tracking-[0.07em] text-[var(--violet)] transition-colors group-hover/origin:text-[var(--text)]">
-                    <span className="relative z-10">byralvj</span>
+                  <span className="relative inline-flex items-center font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.05em] text-[var(--violet)] transition-colors group-hover/origin:text-[var(--text)]">
+                    <span className="relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:-translate-y-px">
+                      ByralVJ
+                    </span>
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[var(--violet)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-x-100"
                     />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px overflow-hidden">
+                      <span className="byral-eyebrow-scan block h-full w-full bg-gradient-to-r from-transparent via-[var(--violet-soft)] to-transparent" />
+                    </span>
                   </span>
                   <span className="text-[var(--border-strong)]" aria-hidden="true">/</span>
                   <ScrambleText
@@ -540,9 +591,21 @@ export function HomePage() {
                 to="/about"
                 className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5.5 sm:!text-[13px]"
               >
-                <span>{t('Conocer BYRALVJ', 'About BYRALVJ')}</span>
+                <span>{t('Conocer ByralVJ', 'About ByralVJ')}</span>
                 <ArrowUpRight
                   className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Button>
+              <Button
+                variant="subtle"
+                size="lg"
+                onClick={() => scrollToSection('live-demos')}
+                className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5 sm:!text-[13px]"
+              >
+                <span>{t('Ver demos', 'See demos')}</span>
+                <ArrowDown
+                  className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5"
                   aria-hidden="true"
                 />
               </Button>
@@ -662,28 +725,144 @@ export function HomePage() {
         onOpenTechnicalModal={(id) => setModalProjectId(id)}
       />
 
-      {/* Carrusel de empresas e iniciativas: oculto hasta hacer scroll y contenido al ancho del sitio */}
+      {/* Ecosistema vivo: banda editorial + carrusel interactivo de entidades */}
       <motion.section
-        aria-label={t('Empresas e iniciativas del ecosistema BYRALVJ', 'Companies and initiatives in the BYRALVJ ecosystem')}
-        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.48, ease: PRECISION_EASE }}
-        className="bg-[var(--bg)] border-b border-[var(--border)]/75 py-8 sm:py-10"
+        aria-label={t('Empresas e iniciativas del ecosistema ByralVJ', 'Companies and initiatives in the ByralVJ ecosystem')}
+        initial={prefersReduced ? false : { opacity: 0, y: 26, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: false, amount: 0.18 }}
+        transition={{ duration: 0.62, ease: PRECISION_EASE }}
+        className="relative overflow-hidden bg-[var(--bg)] border-y border-[var(--border)]/70 py-12 sm:py-16"
       >
-        <div className="max-w-[1340px] mx-auto px-4 sm:px-8 space-y-3">
-          <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-2 text-[var(--violet)]">
-              <SiliconPinMicro2D className="w-3.5 h-3.5" />
-              <span>{t('Empresas e iniciativas del ecosistema', 'Ecosystem companies & initiatives')}</span>
-            </span>
-            <span className="hidden sm:inline tabular-nums">
-              NEXO · BYLE · BYOS · Research · Spatial
-            </span>
-          </div>
-          <div className="rounded-[14px] overflow-hidden border border-[var(--border)]/85">
-            <EcosystemBrandMarquee onSelectProject={setActiveHeroProject} />
-          </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 byral-dot-grid opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-[70%] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(140,124,255,0.14), transparent 70%)',
+          }}
+        />
+        <div className="relative max-w-[1340px] mx-auto px-4 sm:px-8 space-y-7">
+          <StaggerGroup
+            stagger={0.09}
+            replay
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          >
+            <div className="max-w-2xl space-y-3">
+              <StaggerItem>
+                <p className="font-mono text-xs text-[var(--violet)] inline-flex items-center gap-2">
+                  <SiliconPinMicro2D className="w-3.5 h-3.5 shrink-0" />
+                  <ScrambleText
+                    text={t('Ecosistema vivo · 06 entidades', 'Living ecosystem · 06 entities')}
+                    mode="scramble"
+                    trigger="inView"
+                    duration={460}
+                  />
+                </p>
+              </StaggerItem>
+              <StaggerItem>
+                <h2
+                  data-cursor="headline"
+                  className="font-display font-semibold text-2xl sm:text-4xl text-balance"
+                >
+                  <ScrambleText
+                    text={t(
+                      'Empresas e iniciativas del ecosistema.',
+                      'Companies and initiatives across the ecosystem.'
+                    )}
+                    mode="typewriter"
+                    trigger="inView"
+                    delay={60}
+                    duration={640}
+                    textClassName="byral-text-metallic"
+                  />
+                </h2>
+              </StaggerItem>
+              <StaggerItem>
+                <p className="text-sm sm:text-[15px] text-[var(--text-2)] leading-relaxed max-w-[58ch]">
+                  {t(
+                    'Una marca matriz y tres frentes de trabajo conectados por una misma visión. Pasa el cursor sobre cada entidad para enfocarla y abrir su contexto.',
+                    'One parent brand and three connected work fronts shaped by a shared vision. Hover any entity to focus it and open its context.'
+                  )}
+                </p>
+              </StaggerItem>
+            </div>
+            <StaggerItem className="shrink-0">
+              <Button variant="secondary" size="md" to="/ecosystem">
+                <span>{t('Ver mapa completo', 'View full ecosystem map')}</span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Button>
+            </StaggerItem>
+          </StaggerGroup>
+
+          <StaggerItem y={22} duration={0.64}>
+            <div className="group/band relative overflow-hidden rounded-[18px] border border-[var(--border)]/85 bg-[var(--bg-elevated)]/55 byral-glass-nav shadow-[0_24px_60px_-38px_rgba(17,19,24,0.35)] dark:shadow-[0_26px_64px_-36px_rgba(0,0,0,0.85)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--violet)]/45 to-transparent"
+              />
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 pt-4 pb-1 font-mono text-[10.5px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-2 text-[var(--text-2)]">
+                  <span className="relative inline-flex h-1.5 w-1.5" aria-hidden="true">
+                    {!prefersReduced && (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--violet)]/45" />
+                    )}
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)]" />
+                  </span>
+                  {t('Red activa · en movimiento', 'Live network · in motion')}
+                </span>
+                <span className="flex items-center gap-3">
+                  <span className="hidden md:inline tabular-nums">
+                    NEXO · BYLE · BYOS · Research · Spatial
+                  </span>
+                  {!prefersReduced && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMarqueeManualPaused((prev) => !prev);
+                        playCue('tap');
+                      }}
+                      aria-pressed={marqueeManualPaused}
+                      aria-label={
+                        marqueeManualPaused
+                          ? t('Reanudar carrusel del ecosistema', 'Resume ecosystem carousel')
+                          : t('Pausar carrusel del ecosistema', 'Pause ecosystem carousel')
+                      }
+                      className="inline-flex items-center gap-1.5 min-h-8 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 text-[10px] text-[var(--text-2)] hover:border-[var(--violet)]/50 hover:text-[var(--violet)] transition-colors cursor-pointer"
+                    >
+                      {marqueeManualPaused ? (
+                        <Play className="w-3 h-3" aria-hidden="true" />
+                      ) : (
+                        <Pause className="w-3 h-3" aria-hidden="true" />
+                      )}
+                      <span>{marqueeManualPaused ? t('Reanudar', 'Resume') : t('Pausar', 'Pause')}</span>
+                    </button>
+                  )}
+                </span>
+              </div>
+              <EcosystemBrandMarquee
+                onSelectProject={setActiveHeroProject}
+                activeProject={activeHeroProject}
+                manualPaused={marqueeManualPaused}
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)]/70 px-4 sm:px-5 py-3 font-mono text-[10px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ArrowUpRight className="w-3 h-3 text-[var(--violet)]" aria-hidden="true" />
+                  {t('Haz clic en una entidad para explorar', 'Click any entity to explore')}
+                </span>
+                <span className="text-[var(--text-2)]">
+                  {t('06 entidades conectadas', '06 connected entities')}
+                </span>
+              </div>
+            </div>
+          </StaggerItem>
         </div>
       </motion.section>
 
@@ -755,7 +934,7 @@ export function HomePage() {
                   to="/about"
                   className="group inline-flex items-center gap-1.5 font-mono text-xs text-[var(--violet)] hover:text-[var(--text)] transition-colors whitespace-nowrap"
                 >
-                  <span>{t('Leer sobre BYRALVJ', 'Read about BYRALVJ')}</span>
+                  <span>{t('Leer sobre ByralVJ', 'Read about ByralVJ')}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -981,11 +1160,15 @@ export function HomePage() {
 
       <HomeSectionCompass />
 
-      <ProductDetailModal
-        projectId={modalProjectId}
-        onClose={() => setModalProjectId(null)}
-        onSelectProject={setModalProjectId}
-      />
+      {modalProjectId && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            projectId={modalProjectId}
+            onClose={() => setModalProjectId(null)}
+            onSelectProject={setModalProjectId}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -143,8 +143,8 @@ export function NexoPage() {
         <div className="lg:col-span-4 space-y-4">
           <p className="text-sm text-[var(--text-body)] leading-relaxed">
             {t(
-              'NEXO es la plataforma principal de BYRALVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares a través de los entornos Consumer y Business.',
-              'NEXO is BYRALVJ’s flagship platform, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places across its Consumer and Business environments.'
+              'NEXO es la plataforma principal de ByralVJ, actualmente en desarrollo. Conectará personas, empresas, actividades, oportunidades, productos, servicios y lugares a través de los entornos Consumer y Business.',
+              'NEXO is ByralVJ’s flagship platform, currently in development. It will connect people, businesses, activities, opportunities, products, services, and places across its Consumer and Business environments.'
             )}
           </p>
           <Button variant="primary" size="md" to="/contact?topic=nexo">

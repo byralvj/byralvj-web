@@ -53,7 +53,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
   const trackBg = isDark ? '#282D37' : '#D4D8E0';
 
   return (
-    <footer className="byral-site-footer border-t border-[var(--border)] bg-[var(--bg-footer)] overflow-hidden transition-colors duration-200">
+    <footer className="relative z-10 byral-site-footer border-t border-[var(--border)] bg-[var(--bg-footer)] overflow-hidden transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 pb-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border)]">
           {/* Brand summary + Easter Egg orbital boost on long-press */}
@@ -61,10 +61,12 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
             <Link
               to="/"
               className="group inline-flex items-center gap-2 text-[var(--text)]"
-              title="BYRALVJ"
+              title="ByralVJ"
             >
-              <ByralMark size={22} />
-              <span className="font-display font-semibold text-base tracking-[-0.03em]">BYRALVJ</span>
+              <ByralMark size={19} />
+              <span className="font-display font-semibold text-[14px] tracking-[-0.01em] transition-colors group-hover:text-[var(--violet)]">
+                ByralVJ
+              </span>
             </Link>
             <p className="text-sm text-[var(--text-2)] leading-relaxed max-w-[34ch]">
               {t(
@@ -237,7 +239,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
         {/* Bottom meta bar + Back to top circular scroll progress ring */}
         <div className="pt-6 pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-2)]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p>© {new Date().getFullYear()} BYRALVJ · Cochabamba, Bolivia</p>
+            <p>© {new Date().getFullYear()} ByralVJ · Cochabamba, Bolivia</p>
             <span className="hidden sm:inline text-[var(--border)]" aria-hidden="true">·</span>
             <p className="font-mono text-[11px] text-[var(--text-muted)]">
               {t('Proyectos comunicados con su estado real.', 'Initiatives presented with honest stages.')}
@@ -277,7 +279,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
           className="select-none pointer-events-none pt-2 -mb-8 sm:-mb-12 flex justify-center overflow-hidden"
         >
           <span
-            className="font-display font-bold text-[clamp(5.5rem,22vw,16rem)] leading-[0.82] tracking-[-0.055em]"
+            className="font-display font-bold text-[clamp(4rem,15vw,10.5rem)] leading-[0.84] tracking-[-0.045em]"
             style={{
               background: 'var(--wordmark-fade)',
               WebkitBackgroundClip: 'text',
@@ -285,7 +287,7 @@ export function Footer({ onOpenShortcuts }: FooterProps) {
               color: 'transparent',
             }}
           >
-            BYRALVJ
+            ByralVJ
           </span>
         </div>
       </div>
