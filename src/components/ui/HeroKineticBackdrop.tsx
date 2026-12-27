@@ -5,6 +5,10 @@ import { useTheme } from '../../lib/theme';
 interface HeroKineticBackdropProps {
   /** Ref to enclosing hero <section> for full-bleed pointer reaction */
   containerRef?: React.RefObject<HTMLElement | null>;
+  /** Cambia cuando el usuario alterna proyectos en el Hero para lanzar una ola 2-tiempos */
+  pulseTrigger?: string | number;
+  /** Color RGB del acento ambiental (ej. NEXO azul acero, BYLE violeta, BYOS amatista) */
+  accentRgb?: [number, number, number];
 }
 
 interface RipplePulse {
@@ -23,11 +27,18 @@ interface RipplePulse {
  *   seguida por una onda estructural más lenta (retardo 0.18s) sobre las aristas y vértices macro.
  * - Pulso autónomo sereno en la red macro + brillos asimétricos lejos del menú superior.
  */
-export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) {
+export function HeroKineticBackdrop({
+  containerRef,
+  pulseTrigger,
+  accentRgb = [140, 124, 255],
+}: HeroKineticBackdropProps) {
   const prefersReduced = useReducedMotion();
   const { isDark } = useTheme();
   const isDarkRef = useRef(isDark);
+  const accentRef = useRef<[number, number, number]>(accentRgb);
   const drawFrameRef = useRef<(() => void) | null>(null);
+  const triggerRippleRef = useRef<((nx?: number, ny?: number) => void) | null>(null);
+  const lastPulseRef = useRef<string | number | undefined>(pulseTrigger);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -36,6 +47,24 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
       drawFrameRef.current?.();
     }
   }, [isDark, prefersReduced]);
+
+  useEffect(() => {
+    accentRef.current = accentRgb;
+  }, [accentRgb]);
+
+  useEffect(() => {
+    if (pulseTrigger === undefined || pulseTrigger === lastPulseRef.current) return;
+    lastPulseRef.current = pulseTrigger;
+    if (!prefersReduced) {
+      const originById: Record<string, [number, number]> = {
+        nexo: [0.68, 0.42],
+        byle: [0.74, 0.5],
+        byos: [0.78, 0.44],
+      };
+      const [nx, ny] = originById[String(pulseTrigger)] ?? [0.73, 0.49];
+      triggerRippleRef.current?.(nx, ny);
+    }
+  }, [pulseTrigger, prefersReduced]);
 
   useEffect(() => {
     const target = containerRef?.current;
@@ -51,6 +80,16 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
     let time = 0;
 
     const ripples: RipplePulse[] = [];
+    let introProgress = prefersReduced ? 1 : 0;
+
+    triggerRippleRef.current = (nx = 0.73, ny = 0.49) => {
+      ripples.push({
+        x: width * nx,
+        y: height * ny,
+        startTime: time,
+      });
+      if (ripples.length > 4) ripples.shift();
+    };
 
     const mouse = {
       tx: 0.68,
@@ -151,21 +190,22 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
     target?.addEventListener('pointerdown', onPointerDown, { passive: true });
     target?.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-    /* Brillo ambiental suave y asimétrico (alejado del menú superior) */
+    /* Brillo ambiental suave y asimétrico (alejado del menú superior, teñido según iniciativa) */
     const drawAmbientFrame = (dark: boolean) => {
       const drift = time * 0.14;
+      const [ar, ag, ab] = accentRef.current;
       const pools = [
         {
           x: width * (0.94 + Math.sin(drift) * 0.03),
           y: height * (0.58 + Math.cos(drift * 0.8) * 0.05),
-          r: Math.max(width, height) * 0.42,
-          a: dark ? 0.13 : 0.085,
+          r: Math.max(width, height) * 0.36,
+          a: dark ? 0.095 : 0.055,
         },
         {
           x: width * (0.10 + Math.cos(drift * 0.7) * 0.03),
           y: height * (0.86 + Math.sin(drift * 0.6) * 0.04),
-          r: Math.max(width, height) * 0.34,
-          a: dark ? 0.09 : 0.055,
+          r: Math.max(width, height) * 0.28,
+          a: dark ? 0.058 : 0.036,
         },
       ];
 
@@ -173,7 +213,9 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
         g.addColorStop(
           0,
-          dark ? `rgba(140, 124, 255, ${p.a.toFixed(3)})` : `rgba(98, 70, 234, ${p.a.toFixed(3)})`
+          dark
+            ? `rgba(${ar}, ${ag}, ${ab}, ${p.a.toFixed(3)})`
+            : `rgba(98, 70, 234, ${p.a.toFixed(3)})`
         );
         g.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = g;
@@ -184,6 +226,13 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
     const drawFrame = () => {
       const dark = isDarkRef.current;
       ctx.clearRect(0, 0, width, height);
+
+      if (introProgress < 1) {
+        introProgress = Math.min(1, introProgress + 0.028);
+      }
+      const introEase = 1 - Math.pow(1 - introProgress, 3);
+      ctx.save();
+      ctx.globalAlpha = introEase;
 
       mouse.cx += (mouse.tx - mouse.cx) * 0.085;
       mouse.cy += (mouse.ty - mouse.cy) * 0.085;
@@ -216,34 +265,58 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
         ambAge < 4.8 ? Math.sin((ambAge / 4.8) * Math.PI) * 0.42 : 0;
 
       /* ──────────────────────────────────────────────────────────
-       * 1. CAPA DELANTERA FINA (base) — textura sutil y estable
+       * 1. CAPA DELANTERA FINA (base) — textura nítida y equilibrada
        * ────────────────────────────────────────────────────────── */
       ctx.beginPath();
       forEachHex(rFront, ox, oy, (cx, cy) => traceHexPath(cx, cy, rFront - 1.1));
-      ctx.strokeStyle = dark ? 'rgba(244, 243, 240, 0.044)' : 'rgba(20, 20, 19, 0.048)';
-      ctx.lineWidth = 0.62;
+      ctx.strokeStyle = dark ? 'rgba(244, 243, 240, 0.068)' : 'rgba(20, 20, 19, 0.072)';
+      ctx.lineWidth = 0.72;
       ctx.stroke();
 
-      /* 2. Iluminación táctil bajo el cursor sobre el panal fino (más sutil para no tapar el macro) */
+      /* 2. Realce nítido y contenido en radio compacto bajo el cursor (sin aura pesada) */
       if (mouse.active > 0.02) {
-        const hoverMicroRad = compact ? 135 : 175;
+        const hoverMicroRad = compact ? 92 : 124;
+        let focusedMicro: { cx: number; cy: number; dist: number } | null = null;
+
         forEachHex(rFront, ox, oy, (cx, cy) => {
           const dc = Math.hypot(cx - mx, cy - my);
+          if (dc < rFront * 1.1 && (!focusedMicro || dc < focusedMicro.dist)) {
+            focusedMicro = { cx, cy, dist: dc };
+          }
           if (dc < hoverMicroRad) {
-            const v = Math.pow(1 - dc / hoverMicroRad, 2.0) * mouse.active;
+            const v = Math.pow(1 - dc / hoverMicroRad, 1.85) * mouse.active;
             ctx.beginPath();
-            traceHexPath(cx, cy, rFront - 1.4);
+            traceHexPath(cx, cy, rFront - 1.25);
             ctx.fillStyle = dark
-              ? `rgba(148, 132, 255, ${(v * 0.085).toFixed(3)})`
-              : `rgba(98, 70, 234, ${(v * 0.065).toFixed(3)})`;
+              ? `rgba(155, 138, 255, ${(v * 0.045).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(v * 0.032).toFixed(3)})`;
             ctx.fill();
             ctx.strokeStyle = dark
-              ? `rgba(210, 198, 255, ${(v * 0.22).toFixed(3)})`
-              : `rgba(98, 70, 234, ${(v * 0.19).toFixed(3)})`;
-            ctx.lineWidth = 0.68;
+              ? `rgba(218, 210, 255, ${(0.06 + v * 0.34).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(0.055 + v * 0.28).toFixed(3)})`;
+            ctx.lineWidth = 0.72 + v * 0.28;
             ctx.stroke();
           }
         });
+
+        // Celda fina exacta bajo el cursor: contorno preciso, relleno mínimo
+        if (focusedMicro !== null) {
+          const fmCell: { cx: number; cy: number; dist: number } = focusedMicro;
+          const microStrength = Math.max(0, 1 - fmCell.dist / (rFront * 1.1)) * mouse.active;
+          if (microStrength > 0.14) {
+            ctx.beginPath();
+            traceHexPath(fmCell.cx, fmCell.cy, rFront - 1.35);
+            ctx.fillStyle = dark
+              ? `rgba(181, 167, 255, ${(microStrength * 0.075).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(microStrength * 0.055).toFixed(3)})`;
+            ctx.fill();
+            ctx.strokeStyle = dark
+              ? `rgba(232, 226, 255, ${(microStrength * 0.52).toFixed(3)})`
+              : `rgba(98, 70, 234, ${(microStrength * 0.42).toFixed(3)})`;
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+          }
+        }
       }
 
       /* 3. Ola RÁPIDA (1.er tiempo) al hacer clic sobre el panal fino */
@@ -292,11 +365,11 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
           focusedMacro = { cx, cy, dist: dc };
         }
 
-        // Respuesta diferenciada en el radio del cursor: aristas macro se realzan con nitidez
-        const hoverMacroRad = compact ? 185 : 240;
+        // Respuesta diferenciada en el radio del cursor: compacta y nítida
+        const hoverMacroRad = compact ? 140 : 180;
         const hoverE =
           mouse.active > 0.02 && dc < hoverMacroRad
-            ? Math.pow(1 - dc / hoverMacroRad, 1.6) * mouse.active
+            ? Math.pow(1 - dc / hoverMacroRad, 1.8) * mouse.active
             : 0;
 
         // Pulso autónomo sereno
@@ -321,15 +394,15 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
           }
         }
 
-        const edgeEnergy = Math.min(1, Math.max(hoverE * 0.72, ambE, clickE));
+        const edgeEnergy = Math.min(1, Math.max(hoverE * 0.62, ambE, clickE));
 
         if (edgeEnergy > 0.06) {
           ctx.beginPath();
           traceHexPath(cx, cy, rBack - 2);
           ctx.strokeStyle = dark
-            ? `rgba(218, 210, 255, ${(0.14 + edgeEnergy * 0.54).toFixed(3)})`
-            : `rgba(98, 70, 234, ${(0.12 + edgeEnergy * 0.46).toFixed(3)})`;
-          ctx.lineWidth = 1.05 + edgeEnergy * 0.9;
+            ? `rgba(210, 200, 255, ${(0.14 + edgeEnergy * 0.42).toFixed(3)})`
+            : `rgba(98, 70, 234, ${(0.12 + edgeEnergy * 0.36).toFixed(3)})`;
+          ctx.lineWidth = 1.0 + edgeEnergy * 0.68;
           ctx.stroke();
 
           // Contorno interior sutil únicamente durante la ola de clic (distingue aún más el macro)
@@ -426,6 +499,8 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
           }
         }
       }
+
+      ctx.restore();
     };
 
     drawFrameRef.current = drawFrame;
@@ -469,6 +544,7 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
 
     return () => {
       drawFrameRef.current = null;
+      triggerRippleRef.current = null;
       stopLoop();
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -485,12 +561,30 @@ export function HeroKineticBackdrop({ containerRef }: HeroKineticBackdropProps) 
       className="pointer-events-none absolute inset-0 overflow-hidden"
       style={{
         maskImage:
-          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.22) 11%, black 22%, black 78%, rgba(0, 0, 0, 0.45) 94%, transparent 100%)',
+          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.45) 17%, black 26%, black 78%, rgba(0, 0, 0, 0.42) 94%, transparent 100%)',
         WebkitMaskImage:
-          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.22) 11%, black 22%, black 78%, rgba(0, 0, 0, 0.45) 94%, transparent 100%)',
+          'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.08) 9%, rgba(0, 0, 0, 0.45) 17%, black 26%, black 78%, rgba(0, 0, 0, 0.42) 94%, transparent 100%)',
       }}
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      {/* Zona de calma tipográfica detrás del titular izquierdo (mantiene las letras nítidas) */}
+      <div
+        className="hidden lg:block absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 38% 36% at 28% 46%, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 55%, transparent 100%)',
+          opacity: 0.72,
+        }}
+      />
+      {/* Viñeta lateral suave para que el panal se funda con Basalto / Caliza sin cortarse */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to right, var(--bg) 0%, transparent 10%, transparent 90%, var(--bg) 100%)',
+          opacity: 0.65,
+        }}
+      />
     </div>
   );
 }

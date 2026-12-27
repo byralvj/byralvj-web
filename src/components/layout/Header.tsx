@@ -48,8 +48,7 @@ function LiveSoundBars({ active }: { active: boolean }) {
 }
 
 /**
- * Tipografía cinética por carácter sin bordes ni encapsulamiento:
- * Cascada vertical letra a letra con transición cromática de alta precisión.
+ * Enlace tipográfico sereno y nítido (sin salto letra por letra ni vibraciones).
  */
 function NavTypographyLabel({
   label,
@@ -60,67 +59,21 @@ function NavTypographyLabel({
   active: boolean;
   hovered: boolean;
 }) {
-  const prefersReduced = useReducedMotion();
-  const shifted = !prefersReduced && hovered;
-  const chars = Array.from(label);
-
   return (
-    <span className="relative inline-flex overflow-hidden h-[1.4em] leading-[1.4em] font-sans text-[13.5px] tracking-[-0.01em] align-middle whitespace-nowrap select-none">
-      {chars.map((char, idx) => {
-        const displayChar = char === ' ' ? '\u00A0' : char;
-        const delayMs = idx * 16;
-        return (
-          <span key={`${idx}-${char}`} className="relative inline-block overflow-hidden h-[1.4em]">
-            <span
-              style={{ transitionDelay: shifted ? `${delayMs}ms` : `${(chars.length - idx) * 8}ms` }}
-              className={`block transition-[transform,opacity] duration-260 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                shifted ? '-translate-y-full opacity-20' : 'translate-y-0 opacity-100'
-              } ${active ? 'text-[var(--text)] font-medium' : 'text-[var(--text-2)]'}`}
-            >
-              {displayChar}
-            </span>
-            <span
-              aria-hidden="true"
-              style={{ transitionDelay: shifted ? `${delayMs}ms` : `${(chars.length - idx) * 8}ms` }}
-              className={`block absolute inset-x-0 top-0 transition-[transform,opacity] duration-260 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                shifted ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-              } font-medium text-[var(--violet)] dark:text-[var(--violet-bright)]`}
-            >
-              {displayChar}
-            </span>
-          </span>
-        );
-      })}
+    <span
+      className={`font-sans text-[13.5px] tracking-[-0.01em] whitespace-nowrap select-none transition-colors duration-200 ${
+        active || hovered ? 'text-[var(--text)] font-medium' : 'text-[var(--text-2)]'
+      }`}
+    >
+      {label}
     </span>
   );
 }
 
-/**
- * Inclinación magnética sutil para cada enlace del menú (sin re-renders en pointermove).
- */
-function useNavMagnet() {
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 3.5;
-    el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-  };
-
-  const onPointerLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.transform = 'translate3d(0px, 0px, 0px)';
-  };
-
-  return { onPointerMove, onPointerLeave };
-}
-
 const MEGA_PREVIEWS: Record<'nexo' | 'byle' | 'byos', string> = {
-  nexo: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
-  byle: '/src/assets/images/journal_byle_cover_1795730338262.avif',
-  byos: '/src/assets/images/journal_byos_cover_1795730338815.avif',
+  nexo: '/src/assets/images/nexo_hero_terrain.avif',
+  byle: '/src/assets/images/byle_core_crystal.avif',
+  byos: '/src/assets/images/byos_optic_bezel.avif',
 };
 
 export function Header({ onOpenCommandPalette }: HeaderProps) {
@@ -137,9 +90,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
   const [mobileEcoOpen, setMobileEcoOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
-  const navRailRef = useRef<HTMLElement>(null);
   const megaCloseTimerRef = useRef<number | null>(null);
-  const magnetHandlers = useNavMagnet();
   const { scrollYProgress } = useScroll();
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 170, damping: 30, restDelta: 0.001 });
 
@@ -213,12 +164,6 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
     }, 170);
   };
 
-  const handleNavRailPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (!navRailRef.current || e.pointerType !== 'mouse') return;
-    const rect = navRailRef.current.getBoundingClientRect();
-    navRailRef.current.style.setProperty('--nav-mx', `${(e.clientX - rect.left).toFixed(1)}px`);
-  };
-
   const navigateHomeAnchor = (sectionId: string) => {
     playCue('tap');
     setMegaOpen(false);
@@ -245,17 +190,17 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
         {t('Saltar al contenido principal', 'Skip to main content')}
       </a>
 
-      {/* Barra superior abierta, limpia y sin encapsulados con bordes innecesarios */}
+      {/* Barra superior arquitectónica armonizada con Basalto / Piedra Caliza */}
       <header
         ref={megaRef}
-        className={`byral-site-header sticky top-0 z-40 transition-all duration-300 ${
+        className={`byral-site-header sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
           isHeroTop
-            ? 'bg-transparent border-b border-transparent'
-            : 'byral-glass-nav bg-[#FAFAFA]/85 dark:bg-[#07080B]/85 border-b border-[var(--border)]/75 shadow-[0_10px_32px_-22px_rgba(17,19,24,0.12)] dark:shadow-[0_14px_40px_-18px_rgba(0,0,0,0.86)]'
+            ? 'bg-gradient-to-b from-[var(--bg)]/84 via-[var(--bg)]/38 to-transparent'
+            : 'byral-glass-nav bg-[var(--bg)]/84 shadow-[0_12px_34px_-22px_rgba(20,20,19,0.16)] dark:shadow-[0_16px_42px_-18px_rgba(0,0,0,0.88)]'
         }`}
       >
-        <div className="max-w-[1340px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zona 1: Marca limpia en una sola línea */}
+        <div className="max-w-[1340px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+          {/* Zona 1: Marca limpia y precisa */}
           <Link
             to="/"
             onMouseEnter={() => playCue('hover')}
@@ -267,129 +212,97 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
             <span className="relative inline-flex h-6 w-6 items-center justify-center self-center">
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-[var(--violet)]/0 blur-md transition-all duration-500 group-hover:bg-[var(--violet)]/40 group-hover:scale-125"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-[var(--violet)]/0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.45] group-hover:border-[var(--violet)]/45"
+                className="absolute inset-0 rounded-full bg-[var(--violet)]/0 blur-md transition-all duration-400 group-hover:bg-[var(--violet)]/30 group-hover:scale-115"
               />
               <ByralMark
                 size={21}
-                className="relative block text-[var(--violet)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12 group-hover:scale-[1.14]"
+                className="relative block text-[var(--violet)] transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-[1.08]"
               />
             </span>
-            <span
-              aria-hidden="true"
-              className="inline-flex h-6 items-center font-display font-semibold text-[16px] leading-none tracking-[-0.015em]"
-            >
-              {Array.from('ByralVJ').map((letter, idx) => (
-                <span
-                  key={`${letter}-${idx}`}
-                  className="inline-block transition-[transform,color,text-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[2px] group-hover:text-[var(--violet)]"
-                  style={{ transitionDelay: `${idx * 22}ms` }}
-                >
-                  {letter}
-                </span>
-              ))}
+            <span className="font-display font-semibold text-[15.5px] leading-none tracking-[-0.02em] transition-colors duration-200 group-hover:text-[var(--violet)]">
+              ByralVJ
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-0 right-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[var(--violet)] via-[var(--violet-soft)] to-transparent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+              className="pointer-events-none absolute bottom-3.5 left-0 right-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[var(--violet)]/80 via-[var(--violet-soft)]/50 to-transparent transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
             />
           </Link>
 
-          {/* Zona 2: Enlaces tipográficos abiertos con haz óptico seguidor del cursor */}
+          {/* Zona 2: Enlaces limpios con cápsula deslizante serena (layoutId) */}
           <nav
-            ref={navRailRef}
             aria-label={t('Navegación principal', 'Primary navigation')}
-            onPointerMove={handleNavRailPointerMove}
             onMouseLeave={() => setHoveredNav(null)}
-            className="group/nav relative hidden md:flex items-center gap-7 lg:gap-8 h-16"
+            className="hidden md:flex items-center gap-1"
           >
-            {/* Resplandor óptico rasante que acompaña al puntero bajo los enlaces */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-px inset-x-0 h-[28px] opacity-0 group-hover/nav:opacity-100 transition-opacity duration-300"
-              style={{
-                background:
-                  'radial-gradient(120px 26px at var(--nav-mx, 50%) 100%, rgba(140, 124, 255, 0.22), transparent 76%)',
-              }}
-            />
-
             {navItems.map((item) => {
               const active = isActive(item.to);
               const hovered = hoveredNav === item.to;
-              const dimmed = hoveredNav !== null && !hovered;
-              const beamVisible = hovered || (hoveredNav === null && active);
+              const pillVisible = hovered || (hoveredNav === null && (active || (item.hasMega && megaOpen)));
 
               if (item.hasMega) {
                 return (
                   <div
                     key={item.to}
                     data-cursor="nav"
-                    className={`relative h-full flex items-center gap-1 transition-[transform,opacity] duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-                      dimmed ? 'opacity-45' : 'opacity-100'
-                    }`}
+                    className="relative flex items-center"
                     onMouseEnter={() => {
                       setHoveredNav(item.to);
                       openMegaMenu();
                     }}
-                    onMouseLeave={(e) => {
-                      magnetHandlers.onPointerLeave(e);
+                    onMouseLeave={() => {
                       setHoveredNav(null);
                       scheduleCloseMegaMenu();
                     }}
-                    onPointerMove={magnetHandlers.onPointerMove}
                   >
-                    <Link
-                      to={item.to}
-                      onMouseEnter={() => playCue('hover')}
-                      onClick={() => {
-                        playCue('tap');
-                        setMegaOpen(false);
-                      }}
-                      className="relative inline-flex items-center h-full whitespace-nowrap shrink-0"
-                    >
-                      <NavTypographyLabel
-                        label={item.label}
-                        active={active || megaOpen}
-                        hovered={hovered || megaOpen}
-                      />
-                    </Link>
-                    <button
-                      type="button"
-                      aria-expanded={megaOpen}
-                      aria-controls="ecosystem-mega-shelf"
-                      aria-label={t('Mostrar menú del ecosistema', 'Toggle ecosystem menu')}
-                      onMouseEnter={() => playCue('hover')}
-                      onClick={() => {
-                        playCue('tap');
-                        setMegaOpen((prev) => !prev);
-                      }}
-                      className="inline-flex items-center justify-center w-5 h-5 rounded-[4px] hover:bg-[var(--text)]/[0.06] cursor-pointer shrink-0 transition-colors"
-                    >
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          megaOpen
-                            ? 'rotate-180 text-[var(--violet)]'
-                            : hovered
-                              ? 'text-[var(--violet)] translate-y-[0.5px]'
-                              : 'text-[var(--text-muted)]'
-                        }`}
-                        strokeWidth={1.65}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {beamVisible && (
+                    {pillVisible && (
                       <motion.span
-                        layoutId="header-nav-beam"
-                        transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 460, damping: 32 }}
+                        layoutId="header-nav-pill"
+                        transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] bg-gradient-to-r from-[var(--violet)]/40 via-[var(--violet-bright)] to-[var(--violet)]/40 shadow-[0_0_12px_rgba(140,124,255,0.65)]"
-                      >
-                        <span className="absolute left-1/2 -top-[1.5px] -translate-x-1/2 w-1 h-1 rotate-45 bg-[var(--violet-bright)] shadow-[0_0_8px_var(--violet-bright)]" />
-                      </motion.span>
+                        className="pointer-events-none absolute inset-0 rounded-[8px] border border-[var(--border)]/65 bg-[var(--text)]/[0.048] dark:bg-[var(--text)]/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                      />
                     )}
+                    <div className="relative z-10 inline-flex items-center h-8 px-3 gap-1">
+                      <Link
+                        to={item.to}
+                        onMouseEnter={() => playCue('hover')}
+                        onClick={() => {
+                          playCue('tap');
+                          setMegaOpen(false);
+                        }}
+                        className="inline-flex items-center whitespace-nowrap shrink-0"
+                      >
+                        <NavTypographyLabel
+                          label={item.label}
+                          active={active || megaOpen}
+                          hovered={hovered || megaOpen}
+                        />
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={megaOpen}
+                        aria-controls="ecosystem-mega-shelf"
+                        aria-label={t('Mostrar menú del ecosistema', 'Toggle ecosystem menu')}
+                        onMouseEnter={() => playCue('hover')}
+                        onClick={() => {
+                          playCue('tap');
+                          setMegaOpen((prev) => !prev);
+                        }}
+                        className="inline-flex items-center justify-center w-4 h-4 cursor-pointer shrink-0 transition-colors"
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            megaOpen
+                              ? 'rotate-180 text-[var(--violet)]'
+                              : hovered
+                                ? 'text-[var(--text)]'
+                                : 'text-[var(--text-muted)]'
+                          }`}
+                          strokeWidth={1.65}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
                   </div>
                 );
               }
@@ -404,40 +317,36 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                     setMegaOpen(false);
                     playCue('hover');
                   }}
-                  onMouseLeave={magnetHandlers.onPointerLeave}
-                  onPointerMove={magnetHandlers.onPointerMove}
                   onClick={() => playCue('tap')}
-                  className={`relative inline-flex items-center h-full whitespace-nowrap shrink-0 transition-[transform,opacity] duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-                    dimmed ? 'opacity-45' : 'opacity-100'
-                  }`}
+                  className="relative inline-flex items-center h-8 px-3.5 whitespace-nowrap shrink-0"
                 >
-                  <NavTypographyLabel
-                    label={item.label}
-                    active={active}
-                    hovered={hovered}
-                  />
-                  {beamVisible && (
+                  {pillVisible && (
                     <motion.span
-                      layoutId="header-nav-beam"
-                      transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 460, damping: 32 }}
+                      layoutId="header-nav-pill"
+                      transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] bg-gradient-to-r from-[var(--violet)]/40 via-[var(--violet-bright)] to-[var(--violet)]/40 shadow-[0_0_12px_rgba(140,124,255,0.65)]"
-                    >
-                      <span className="absolute left-1/2 -top-[1.5px] -translate-x-1/2 w-1 h-1 rotate-45 bg-[var(--violet-bright)] shadow-[0_0_8px_var(--violet-bright)]" />
-                    </motion.span>
+                      className="pointer-events-none absolute inset-0 rounded-[8px] border border-[var(--border)]/65 bg-[var(--text)]/[0.048] dark:bg-[var(--text)]/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    />
                   )}
+                  <span className="relative z-10 inline-flex items-center">
+                    <NavTypographyLabel
+                      label={item.label}
+                      active={active}
+                      hovered={hovered}
+                    />
+                  </span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Zona 3: Utilidades sin marco exterior + selector de idioma desglosable + CTA */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-1.5">
+          {/* Zona 3: Utilidades con ritmo uniforme + búsqueda rápida ⌘K + CTA */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden sm:flex items-center gap-1">
               <motion.button
                 type="button"
-                whileHover={prefersReduced ? undefined : { scale: 1.08 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                whileHover={prefersReduced ? undefined : { scale: 1.06 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 onClick={(e) => {
                   playCue('switch');
                   toggleTheme(e);
@@ -480,8 +389,8 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
 
               <motion.button
                 type="button"
-                whileHover={prefersReduced ? undefined : { scale: 1.08 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                whileHover={prefersReduced ? undefined : { scale: 1.06 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 aria-pressed={soundEnabled}
                 onClick={toggleSound}
                 onMouseEnter={() => playCue('hover')}
@@ -504,10 +413,12 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
 
               <LanguageSelector variant="compact" placement="down" />
 
+              <span className="mx-1 h-4 w-px bg-[var(--border)]/80" aria-hidden="true" />
+
               <motion.button
                 type="button"
-                whileHover={prefersReduced ? undefined : { scale: 1.08 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.92 }}
+                whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 onMouseEnter={() => playCue('hover')}
                 onClick={() => {
                   playCue('tap');
@@ -515,9 +426,12 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 }}
                 aria-label={t('Abrir búsqueda rápida (Cmd+K)', 'Open quick search (Cmd+K)')}
                 title={t('Buscar (⌘K)', 'Search (⌘K)')}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-[7px] text-[var(--text-2)] hover:text-[var(--violet)] hover:bg-[var(--text)]/[0.045] transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 h-8 px-2 lg:px-2.5 rounded-[7px] text-[var(--text-2)] hover:text-[var(--text)] bg-transparent lg:bg-[var(--surface)]/55 hover:bg-[var(--surface)] border border-transparent lg:border-[var(--border)]/75 hover:border-[var(--border-strong)] transition-colors cursor-pointer shrink-0"
               >
-                <Search className="w-[15px] h-[15px]" strokeWidth={1.65} aria-hidden="true" />
+                <Search className="w-[14px] h-[14px]" strokeWidth={1.7} aria-hidden="true" />
+                <kbd className="hidden lg:inline-flex font-mono text-[10px] leading-none text-[var(--text-muted)] tracking-tight">
+                  ⌘K
+                </kbd>
               </motion.button>
             </div>
 
@@ -538,10 +452,10 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
             </div>
 
             <div className="hidden sm:block pl-1">
-              <Button variant="primary" size="sm" to="/ecosystem">
+              <Button variant="secondary" size="sm" to="/ecosystem" className="!h-8 !px-3.5 !text-[12.5px]">
                 <span>{t('Explorar', 'Explore')}</span>
                 <ArrowUpRight
-                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </Button>
@@ -559,11 +473,23 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
           </div>
         </div>
 
-        {/* Progreso de lectura global: hilo vivo bajo el header en todas las páginas */}
+        {/* Filete inferior sutil con desvanecimiento lateral (sustituye la línea dura) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-0 inset-x-0 h-px transition-opacity duration-300 ${
+            isHeroTop ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 0%, var(--border) 14%, var(--border-strong) 50%, var(--border) 86%, transparent 100%)',
+          }}
+        />
+
+        {/* Progreso de lectura global: hilo vivo bajo el header en páginas interiores */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX: smoothScrollProgress }}
-          className={`pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-[2px] origin-left bg-gradient-to-r from-[var(--violet-deep)] via-[var(--violet-bright)] to-[var(--violet-soft)] shadow-[0_0_12px_rgba(140,124,255,0.55)] transition-opacity duration-300 ${
+          className={`pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-[1.5px] origin-left bg-gradient-to-r from-[var(--violet-deep)] via-[var(--violet-bright)] to-[var(--violet-soft)] transition-opacity duration-300 ${
             scrolled && pathname !== '/' && !megaOpen && !mobileOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -582,7 +508,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               transition={{ duration: 0.22, ease: PRECISION_EASE }}
               onMouseEnter={openMegaMenu}
               onMouseLeave={scheduleCloseMegaMenu}
-              className="hidden md:block border-t border-[var(--border)]/80 bg-[#FFFFFF]/96 dark:bg-[#080A0F]/96 byral-glass-nav shadow-[0_32px_72px_-20px_rgba(17,19,24,0.2)] dark:shadow-[0_36px_80px_-20px_rgba(0,0,0,0.92)]"
+              className="hidden md:block border-t border-[var(--border)]/80 bg-[var(--surface)]/95 byral-glass-nav shadow-[0_32px_72px_-20px_rgba(20,20,19,0.18)] dark:shadow-[0_36px_80px_-20px_rgba(0,0,0,0.9)]"
             >
               <div className="max-w-[1340px] mx-auto px-5 sm:px-8 py-7">
                 <div className="grid grid-cols-12 gap-0 divide-x divide-[var(--border)]/80 items-stretch">
@@ -774,7 +700,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                         playCue('tap');
                         setMegaOpen(false);
                       }}
-                      className="group/preview relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--border)] bg-[#08090C] block"
+                      className="group/preview relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-inset)] block"
                     >
                       <AnimatePresence mode="wait">
                         <motion.img
@@ -830,7 +756,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
-            className="md:hidden fixed inset-0 top-16 z-50 bg-[#FAFAFA]/96 dark:bg-[#07080B]/95 byral-glass-nav border-t border-[var(--border)] flex flex-col justify-between p-6 overflow-y-auto"
+            className="md:hidden fixed inset-0 top-16 z-50 bg-[var(--bg)]/96 byral-glass-nav border-t border-[var(--border)] flex flex-col justify-between p-6 overflow-y-auto"
           >
             <div className="space-y-6">
               <div className="divide-y divide-[var(--border)]/60">

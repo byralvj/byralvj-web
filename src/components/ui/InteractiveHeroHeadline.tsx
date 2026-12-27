@@ -100,12 +100,12 @@ export function InteractiveHeroHeadline({
           if (distSq < radiusSq * 2.2) {
             const inf = Math.exp(-distSq / radiusSq) * p.active;
             const dist = Math.sqrt(distSq) || 1;
-            const pushX = (dx / dist) * inf * 4.4;
-            const liftY = -inf * 3.6;
-            const sc = 1 + inf * 0.08;
-            const skew = -clampedVel * inf * 0.45;
+            const pushX = (dx / dist) * inf * 2.6;
+            const liftY = -inf * 2.4;
+            const sc = 1 + inf * 0.045;
+            const skew = -clampedVel * inf * 0.25;
             el.style.transform = `translate3d(${pushX.toFixed(2)}px, ${liftY.toFixed(2)}px, 0px) scale(${sc.toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
-            el.style.filter = `brightness(${(1 + inf * 0.42).toFixed(2)})`;
+            el.style.filter = `brightness(${(1 + inf * 0.2).toFixed(2)})`;
             el.dataset.shifted = '1';
           } else if (el.dataset.shifted === '1') {
             el.style.transform = 'translate3d(0px, 0px, 0px) scale(1) skewX(0deg)';
@@ -178,11 +178,11 @@ export function InteractiveHeroHeadline({
                       WebkitBackgroundClip: 'text',
                       backgroundImage: isAccentLine
                         ? isDark
-                          ? 'linear-gradient(112deg, #F4F5F7 0%, #B5A7FF 24%, #8C7CFF 54%, #E4DEFF 80%, #8C7CFF 100%)'
-                          : 'linear-gradient(112deg, #472FC4 0%, #6246EA 38%, #8C7CFF 66%, #472FC4 100%)'
+                          ? 'linear-gradient(112deg, #F4F3F0 0%, #B8AAFF 24%, #8C7CFF 54%, #E6E0FF 80%, #8C7CFF 100%)'
+                          : 'linear-gradient(112deg, #432BBF 0%, #6246EA 38%, #8570F5 66%, #432BBF 100%)'
                         : isDark
-                          ? 'linear-gradient(180deg, #FFFFFF 0%, #EFF1F6 74%, #D2D6E2 100%)'
-                          : 'linear-gradient(180deg, #08090B 0%, #161922 72%, #313646 100%)',
+                          ? 'linear-gradient(180deg, #FFFFFF 0%, #F4F3F0 72%, #D4D2CC 100%)'
+                          : 'linear-gradient(180deg, #141413 0%, #262522 72%, #47443E 100%)',
                     }}
                     className={`block bg-clip-text text-transparent ${isAccentLine ? 'byral-violet-flow-text' : ''}`}
                   >
@@ -204,11 +204,11 @@ export function InteractiveHeroHeadline({
       aria-label={text}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative font-display font-semibold leading-[0.98] sm:leading-[0.97] tracking-[-0.04em] sm:tracking-[-0.045em] select-none ${
+      className={`relative font-display font-semibold leading-[0.96] sm:leading-[0.95] tracking-[-0.042em] sm:tracking-[-0.046em] select-none ${
         align === 'center'
           ? 'text-[clamp(2.45rem,8.2vw,6.85rem)] text-center'
           : size === 'column'
-            ? 'text-[clamp(1.85rem,7.2vw,2.9rem)] lg:text-[clamp(2.35rem,3.85vw,3.75rem)] text-left'
+            ? 'text-[clamp(1.95rem,7.4vw,3.05rem)] lg:text-[clamp(2.55rem,4.1vw,4.05rem)] text-left'
             : 'text-[clamp(2.35rem,7.4vw,5rem)] text-left'
       } ${className}`}
     >
@@ -350,7 +350,7 @@ export function KineticLeadText({
                     ease: PRECISION_EASE,
                   }}
                   className={`inline-block will-change-transform transition-colors duration-150 ${
-                    isAccent ? 'text-[var(--text)] font-medium underline decoration-[var(--violet)]/45 decoration-1 underline-offset-[5px]' : ''
+                    isAccent ? 'text-[var(--text)] font-medium' : ''
                   }`}
                 >
                   {word}

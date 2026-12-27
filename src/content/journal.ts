@@ -37,14 +37,14 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'La geografía no limita el criterio técnico ni la ambición ética. Construir desde Bolivia nos obliga a mirar el software desde necesidades reales.',
       en: 'Geography does not limit technical rigor or ethical ambition. Building from Bolivia keeps software grounded in real human needs.',
     },
-    coverImage: '/src/assets/images/journal_cochabamba_cover_1795730338228.avif',
+    coverImage: '/src/assets/images/nexo_hero_terrain.avif',
     coverAlt: {
-      es: 'Estudio de arquitectura y madera frente a las montañas del Tunari entre niebla al amanecer en Cochabamba',
-      en: 'Concrete and timber studio overlooking the misty Tunari mountains at dawn in Cochabamba',
+      es: 'Mapa isométrico del territorio andino con flujos de datos luminosos conectando montañas y ciudad',
+      en: 'Isometric map of Andean terrain with luminous data flows connecting mountains and city',
     },
     coverCaption: {
-      es: 'Fig. 01 — Perspectiva de trabajo al amanecer frente a la cordillera del Tunari, Cochabamba.',
-      en: 'Fig. 01 — Dawn studio perspective facing the Tunari mountain range in Cochabamba.',
+      es: 'Fig. 01 — Territorio y datos: construir desde los Andes con criterio global.',
+      en: 'Fig. 01 — Territory and data: building from the Andes with global rigor.',
     },
     sections: [
       {
@@ -96,14 +96,14 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'NEXO busca conectar personas, empresas, actividades, oportunidades, productos, servicios y lugares. Definir sus límites actuales es tan importante como imaginar su alcance.',
       en: 'NEXO aims to connect people, businesses, activities, opportunities, products, services, and places. Defining its current limits matters as much as imagining its reach.',
     },
-    coverImage: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
+    coverImage: '/src/assets/images/nexo_city_network.avif',
     coverAlt: {
-      es: 'Mesa de taller de cerámica artesanal con vasijas de gres y lino natural bajo luz de ventana',
-      en: 'Artisan ceramic studio table with stoneware vessels and natural linen under soft window light',
+      es: 'Red urbana de arquitectura obsidiana interconectada por rutas luminosas violeta',
+      en: 'Obsidian city architecture interconnected by luminous violet routes',
     },
     coverCaption: {
-      es: 'Fig. 02 — Oficios cotidianos y comercio local que inspiran la conexión directa dentro de NEXO.',
-      en: 'Fig. 02 — Everyday workshops and local craft inspiring direct connection inside NEXO.',
+      es: 'Fig. 02 — Ciudad y conexiones: analogía visual de la capa de conexión de NEXO.',
+      en: 'Fig. 02 — City and connections: a visual analogy for NEXO’s connection layer.',
     },
     sections: [
       {
@@ -155,10 +155,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'BYLE es una iniciativa de investigación y construcción sobre sintaxis, semántica, modelo de ejecución, compiladores y herramientas. Sin afirmaciones de rendimiento sin evidencia.',
       en: 'BYLE is a research and build initiative on syntax, semantics, execution model, compilers, and tooling. No performance claims without evidence.',
     },
-    coverImage: '/src/assets/images/journal_byle_cover_1795730338262.avif',
+    coverImage: '/src/assets/images/byle_core_crystal.avif',
     coverAlt: {
-      es: 'Estudio isométrico de bloques metálicos anodizados y retículas estructurales sobre superficie oscura',
-      en: 'Isometric architectural study of anodized metal blocks and precision lattice structures on dark matte surface',
+      es: 'Núcleo geométrico de cristal rodeado de módulos hexagonales y anillos de energía violeta',
+      en: 'Glass geometric core surrounded by hexagonal modules and glowing violet energy rings',
     },
     coverCaption: {
       es: 'Fig. 03 — Analogía estructural de la investigación de sintaxis, semántica y herramientas de BYLE.',
@@ -212,10 +212,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'BYOS es la visión futura de un sistema operativo o entorno computacional propio, con espacios de trabajo, componentes combinables y objetos digitales.',
       en: 'BYOS is the future vision for an operating system or computational environment of our own, with workspaces, combinable components, and digital objects.',
     },
-    coverImage: '/src/assets/images/journal_byos_cover_1795730338815.avif',
+    coverImage: '/src/assets/images/byos_spatial_portal.avif',
     coverAlt: {
-      es: 'Planos de vidrio esmerilado translúcido y monolitos oscuros en equilibrio espacial bajo luz cenital',
-      en: 'Frosted translucent glass planes and dark matte monoliths balanced in soft gallery skylight',
+      es: 'Persona con visor interactuando con un muro espacial de hexágonos violeta y arquitectura oscura',
+      en: 'Person wearing a visor interacting with a violet hexagonal spatial wall and dark architecture',
     },
     coverCaption: {
       es: 'Fig. 04 — Estudio visual de objetos digitales y espacios de trabajo con representación 2D, 2.5D y 3D.',
@@ -269,10 +269,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       es: 'La precisión visual no es adorno: es respeto por el tiempo, la vista y la comprensión de quien está frente a la pantalla.',
       en: 'Visual precision is not ornament: it is respect for the time, attention, and comprehension of the person at the screen.',
     },
-    coverImage: '/src/assets/images/journal_people_cover_1795730339430.avif',
+    coverImage: '/src/assets/images/people_holo_companion.avif',
     coverAlt: {
-      es: 'Luz natural de la mañana sobre una mesa de nogal oscuro con un cuaderno abierto junto a una ventana',
-      en: 'Morning daylight falling across a dark walnut desk with an open linen notebook beside a tall window',
+      es: 'Persona sentada en un mirador nocturno frente a una presencia holográfica violeta y montañas oscuras',
+      en: 'Person seated on a night overlook facing a luminous violet holographic presence and dark mountains',
     },
     coverCaption: {
       es: 'Fig. 05 — Claridad y jerarquía como base del diseño centrado en las personas.',

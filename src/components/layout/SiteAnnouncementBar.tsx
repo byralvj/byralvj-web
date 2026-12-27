@@ -79,7 +79,7 @@ export function SiteAnnouncementBar({ hidden = false }: SiteAnnouncementBarProps
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: PRECISION_EASE }}
-          className="no-print absolute top-full inset-x-0 z-30 border-t border-b border-[var(--border)]/75 bg-[#FAFAFA]/88 dark:bg-[#080A0F]/88 byral-glass-nav text-[var(--text)]"
+          className="no-print absolute top-full inset-x-0 z-30 border-b border-[var(--border)]/70 bg-[var(--bg)]/84 byral-glass-nav text-[var(--text)]"
         >
           <div className="max-w-[1340px] mx-auto px-3.5 sm:px-8 h-8 flex items-center justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">

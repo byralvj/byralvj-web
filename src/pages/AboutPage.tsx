@@ -60,8 +60,8 @@ export function AboutPage() {
         'El origen es Cochabamba, Bolivia. La ambición es global: construir una empresa tecnológica capaz de investigar, diseñar y desarrollar productos y soluciones propias.',
         'Our origin is Cochabamba, Bolivia. Our ambition is global: to build a technology company capable of researching, designing, and developing its own products and solutions.'
       ),
-      image: '/src/assets/images/about_studio_architecture_1796571563495.avif',
-      alt: t('ByralVJ en Cochabamba frente a la cordillera del Tunari al anochecer', 'ByralVJ in Cochabamba facing the Tunari mountains at twilight'),
+      image: '/src/assets/images/people_holo_companion.avif',
+      alt: t('Persona frente a una presencia holográfica violeta en un mirador nocturno', 'Person facing a violet holographic presence on a night overlook'),
       route: '/journal/por-que-construimos-desde-cochabamba',
       cta: t('Leer ensayo fundacional', 'Read foundational essay'),
     },
@@ -78,8 +78,8 @@ export function AboutPage() {
         'El Mapa Vivo y los entornos de NEXO se construyen por etapas. Los ejemplos de BYLE son ilustrativos y no se anuncian ventajas de rendimiento sin pruebas reproducibles.',
         'NEXO’s Mapa Vivo and environments are built in stages. BYLE examples are illustrative, and no performance advantages are claimed without reproducible benchmarks.'
       ),
-      image: '/src/assets/images/journal_byle_cover_1795730338262.avif',
-      alt: t('Composición estructural de bloques metálicos y retículas para BYLE', 'Structural composition of metallic blocks and precision lattices for BYLE'),
+      image: '/src/assets/images/byle_core_crystal.avif',
+      alt: t('Núcleo de cristal rodeado de módulos hexagonales y anillos violeta', 'Crystal core surrounded by hexagonal modules and violet rings'),
       route: '/ecosystem',
       cta: t('Explorar el ecosistema', 'Explore ecosystem'),
     },
@@ -96,8 +96,8 @@ export function AboutPage() {
         'BYOS no es un sistema terminado ni un producto disponible. Avanzará mediante investigación y prototipos verificables, con representaciones 2D, 2.5D y 3D cuando aporten utilidad.',
         'BYOS is not a finished system or an available product. It will advance through research and verifiable prototypes, using 2D, 2.5D, and 3D representations when they add utility.'
       ),
-      image: '/src/assets/images/journal_byos_cover_1795730338815.avif',
-      alt: t('Planos translúcidos y monolitos oscuros en equilibrio espacial para BYOS', 'Translucent glass planes and dark monoliths balanced for BYOS'),
+      image: '/src/assets/images/byos_spatial_portal.avif',
+      alt: t('Persona con visor interactuando con un muro espacial de hexágonos violeta', 'Person with a visor interacting with a violet hexagonal spatial wall'),
       route: '/vision/byos',
       cta: t('Conocer la visión BYOS', 'Explore BYOS vision'),
     },

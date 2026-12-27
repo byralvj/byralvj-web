@@ -20,8 +20,6 @@ import { ScrollManifesto } from '../components/ui/ScrollManifesto';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
 import {
   CircuitTraceDivider2D,
-  MicrochipProcessor2D,
-  MiniBot2D,
   SiliconPinMicro2D,
 } from '../components/ui/TechSvgDetails';
 import {
@@ -281,41 +279,72 @@ export function HomePage() {
   const [modalProjectId, setModalProjectId] = useState<ProductModalId | null>(null);
   const [marqueeManualPaused, setMarqueeManualPaused] = useState(false);
   const [coordsAlt, setCoordsAlt] = useState(false);
+  const [studioTime, setStudioTime] = useState(() => {
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'America/La_Paz',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      return '';
+    }
+  });
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
   );
+
+  useEffect(() => {
+    const syncClock = () => {
+      try {
+        setStudioTime(
+          new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'America/La_Paz',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).format(new Date())
+        );
+      } catch {
+        // Ignore unsupported Intl timezone
+      }
+    };
+    const id = window.setInterval(syncClock, 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const capabilityPreviews: Record<
     string,
     { src: string; tagEs: string; tagEn: string; altEs: string; altEn: string }
   > = {
     '01': {
-      src: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
-      tagEs: '01 · Interfaces humanas en uso real',
-      tagEn: '01 · Human interfaces in real-world use',
-      altEs: 'Dispositivo móvil en entorno natural mostrando claridad cotidiana',
-      altEn: 'Mobile device held outdoors showing clear everyday use',
+      src: '/src/assets/images/people_holo_companion.avif',
+      tagEs: '01 · Interfaces humanas con contexto',
+      tagEn: '01 · Human interfaces with context',
+      altEs: 'Persona contemplando el horizonte junto a una presencia holográfica violeta',
+      altEn: 'Person overlooking dark mountains beside a luminous violet holographic companion',
     },
     '02': {
-      src: '/src/assets/images/about_craft_workspace_1796571563897.avif',
-      tagEs: '02 · Plataformas conectadas y mesa técnica',
-      tagEn: '02 · Connected systems & engineering bench',
-      altEs: 'Estación técnica de desarrollo y hardware para sistemas distribuidos',
-      altEn: 'Technical workstation and hardware instruments for connected platforms',
+      src: '/src/assets/images/craft_machined_stack.avif',
+      tagEs: '02 · Plataformas conectadas y hardware de precisión',
+      tagEn: '02 · Connected platforms & precision hardware',
+      altEs: 'Capas mecanizadas oscuras con circuito luminoso violeta en cristal',
+      altEn: 'Machined dark anodized hardware layers sandwiching a glowing violet etched circuit',
     },
     '03': {
-      src: '/src/assets/images/journal_byle_cover_1795730338262.avif',
+      src: '/src/assets/images/byle_holo_desk.avif',
       tagEs: '03 · Investigación en lenguajes y sistemas',
       tagEn: '03 · Language & systems research',
-      altEs: 'Retícula estructural anodizada representando la investigación de BYLE',
-      altEn: 'Anodized structural metal blocks representing BYLE language research',
+      altEs: 'Investigadora rodeada de paneles holográficos violeta en un estudio oscuro',
+      altEn: 'Researcher surrounded by floating violet holographic panels in a dark studio',
     },
     '04': {
-      src: '/src/assets/images/journal_byos_cover_1795730338815.avif',
+      src: '/src/assets/images/tech_layered_planes.avif',
       tagEs: '04 · Planos espaciales 3D en BYOS',
       tagEn: '04 · 3D spatial planes in BYOS',
-      altEs: 'Monolitos y planos translúcidos en equilibrio espacial tridimensional',
-      altEn: 'Translucent glass planes and spatial monoliths in balanced 3D depth',
+      altEs: 'Planos de cristal suspendidos unidos por rutas luminosas violeta en profundidad espacial',
+      altEn: 'Floating glass planes connected by glowing violet data paths in spatial depth',
     },
   };
 
@@ -353,22 +382,31 @@ export function HomePage() {
   const heroStageScale = useTransform(heroParallax, [0, 1], [1, 0.972]);
   const heroContentOpacity = useTransform(heroParallax, [0, 0.68, 1], [1, 1, 0.38]);
   const scrollCueOpacity = useTransform(heroParallax, [0, 0.14], [1, 0]);
+  const backdropScrollOpacity = useTransform(heroParallax, [0, 0.85], [1, 0.08]);
 
   const scrollToSection = (id: string) => {
     playCue('tap');
     document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
-  const cycleHeroProject = () => {
-    const order: ProductModalId[] = ['nexo', 'byle', 'byos'];
-    setActiveHeroProject((curr) => order[(order.indexOf(curr) + 1) % order.length]);
-  };
-
   const renderProjectTabs = (scope: 'mobile' | 'desktop') => (
     <div
       role="tablist"
       aria-label={t('Selector de iniciativas en el Hero', 'Hero ecosystem selector')}
-      className="grid grid-cols-3 gap-1.5 sm:gap-3 border-t border-b border-[var(--border)]/80"
+      onKeyDown={(e) => {
+        const ids: ProductModalId[] = ['nexo', 'byle', 'byos'];
+        const cur = ids.indexOf(activeHeroProject);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          playCue('tap');
+          setActiveHeroProject(ids[(cur + 1) % ids.length]);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          playCue('tap');
+          setActiveHeroProject(ids[(cur - 1 + ids.length) % ids.length]);
+        }
+      }}
+      className="grid grid-cols-3 gap-3 sm:gap-6 border-t border-[var(--border)]/75 pt-3.5"
     >
       {ECOSYSTEM_PROJECTS.map((item, idx) => {
         const selected = activeHeroProject === item.id;
@@ -386,41 +424,23 @@ export function HomePage() {
                 setActiveHeroProject(item.id);
               }
             }}
-            onMouseEnter={() => {
-              if (activeHeroProject !== item.id) {
-                playCue('hover');
-                setActiveHeroProject(item.id);
-              }
-            }}
-            className="relative px-1.5 sm:px-2 py-2 sm:py-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] group/tab"
+            onMouseEnter={() => playCue('hover')}
+            className="relative pb-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] group/tab"
           >
-            {selected && !prefersReduced && (
-              <>
-                <motion.span
-                  layoutId={`home-hero-chapter-wash-${scope}`}
-                  transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[var(--violet)]/[0.05] dark:bg-[var(--violet)]/[0.09]"
-                />
-                <motion.span
-                  layoutId={`home-hero-chapter-bar-${scope}`}
-                  transition={{ type: 'spring', stiffness: 430, damping: 34 }}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--violet)]"
-                />
-              </>
-            )}
-            {!selected && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[var(--violet)]/[0.035] opacity-0 transition-opacity duration-200 group-hover/tab:opacity-100"
-              />
-            )}
+            {/* Línea base común + indicador deslizante monolítico */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[var(--violet)]/45 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/tab:scale-x-100"
+              className="pointer-events-none absolute left-0 right-0 bottom-0 h-px bg-[var(--border)]/70"
             />
-            <div className="relative z-10 flex items-baseline gap-1.5 sm:gap-2">
+            {selected && (
+              <motion.span
+                layoutId={`home-hero-chapter-bar-${scope}`}
+                transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 440, damping: 36 }}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-gradient-to-r from-[var(--violet)] to-[var(--violet-bright)]"
+              />
+            )}
+            <div className="flex items-center gap-2">
               <span
                 className={`font-mono text-[10px] sm:text-[10.5px] tabular-nums transition-colors ${
                   selected ? 'text-[var(--violet)] font-medium' : 'text-[var(--text-muted)]'
@@ -429,14 +449,26 @@ export function HomePage() {
                 0{idx + 1}
               </span>
               <span
-                className={`font-display font-semibold text-[13.5px] sm:text-[15px] tracking-[-0.02em] transition-transform duration-200 group-hover/tab:translate-x-0.5 ${
+                className={`font-display font-semibold text-[14px] sm:text-[15.5px] tracking-[-0.02em] transition-colors ${
                   selected ? 'text-[var(--text)]' : 'text-[var(--text-2)] group-hover/tab:text-[var(--text)]'
                 }`}
               >
                 {item.name}
               </span>
+              {selected && (
+                <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                  {!prefersReduced && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--violet)]/45" />
+                  )}
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)]" />
+                </span>
+              )}
             </div>
-            <p className="relative z-10 mt-0.5 font-mono text-[9.5px] sm:text-[10px] text-[var(--text-muted)] group-hover/tab:text-[var(--text-2)] transition-colors truncate">
+            <p
+              className={`mt-1 font-mono text-[10px] sm:text-[10.5px] transition-colors truncate ${
+                selected ? 'text-[var(--text-2)]' : 'text-[var(--text-muted)] group-hover/tab:text-[var(--text-2)]'
+              }`}
+            >
               {statusLabel}
             </p>
           </button>
@@ -462,27 +494,56 @@ export function HomePage() {
         ref={heroSectionRef}
         className="relative -mt-16 pt-16 min-h-[100svh] lg:min-h-[100dvh] flex flex-col justify-between overflow-hidden"
       >
-        {/* Preserved 60fps Volumetric Silk Wave Canvas & Cursor Ripples */}
-        <HeroKineticBackdrop containerRef={heroSectionRef} />
+        {/* Fondo definitivo Signature · Edición Maestra (se desvanece al bajar) */}
+        <motion.div
+          style={prefersReduced ? undefined : { opacity: backdropScrollOpacity }}
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
+          <HeroKineticBackdrop
+            containerRef={heroSectionRef}
+            pulseTrigger={activeHeroProject}
+            accentRgb={
+              activeHeroProject === 'nexo'
+                ? [120, 148, 224]
+                : activeHeroProject === 'byos'
+                  ? [172, 134, 255]
+                  : [140, 124, 255]
+            }
+          />
+        </motion.div>
 
-        {/* Deep Atmospheric Glow Layer */}
+        {/* Sutil textura de malla hexagonal que ancla el escenario obsidiana */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-screen"
+          style={{
+            backgroundImage: 'url(/src/assets/images/texture_hex_mesh.avif)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            maskImage: 'radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%)',
+          }}
+        />
+
+        {/* Iluminación atmosférica calibrada (alejada del menú superior) */}
         <motion.div
           style={prefersReduced || !isDesktop ? undefined : { y: glowParallaxY }}
-          className="absolute -inset-x-0 -top-16 bottom-0 byral-violet-glow pointer-events-none will-change-transform"
+          className="absolute -inset-x-0 top-0 bottom-0 byral-violet-glow pointer-events-none will-change-transform"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 flex-1 flex items-center max-w-[1340px] w-full mx-auto px-4 sm:px-8 pt-9 pb-3 sm:pt-10 sm:pb-8">
-          {/* Mobile: Titular -> CTAs -> Tabs + Imagenes · Desktop: 12 cols centradas verticalmente sobre el alto total */}
+        <div className="relative z-10 flex-1 flex items-center max-w-[1340px] w-full mx-auto px-4 sm:px-8 pt-10 pb-4 sm:pt-12 sm:pb-6">
+          {/* Composición alineada en 12 columnas con respiración equilibrada entre ambas mitades */}
           <motion.div
             style={
               prefersReduced || !isDesktop
                 ? undefined
                 : { y: heroHeadlineY, scale: heroStageScale, opacity: heroContentOpacity }
             }
-            className="w-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] gap-y-3 sm:gap-y-4 lg:gap-y-4 lg:gap-x-12 items-start will-change-transform"
+            className="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-14 items-center will-change-transform"
           >
-            {/* Bloque 1: Origen + Titular */}
+            {/* Columna izquierda: Origen limpio + Titular + Lead + CTAs + Tabs */}
             <motion.div
               variants={{
                 hidden: {},
@@ -495,41 +556,24 @@ export function HomePage() {
               }}
               initial={prefersReduced ? 'visible' : 'hidden'}
               animate="visible"
-              className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-2 flex flex-col gap-2.5 sm:gap-3.5"
+              className="order-1 lg:col-span-6 flex flex-col gap-5 sm:gap-6"
             >
-              {/* Clean Origin & Geographic Coordinates Eyebrow */}
+              {/* Eyebrow minimalista: origen + coordenadas sin duplicar la marca del header */}
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, ease: PRECISION_EASE }}
-                className="flex items-center justify-between gap-2 sm:gap-4"
+                className="flex items-center justify-between gap-3"
               >
-                <div className="group/origin inline-flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs text-[var(--text-2)] cursor-default min-w-0">
-                  <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs text-[var(--text-2)] min-w-0">
+                  <span className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center" aria-hidden="true">
                     <span
                       className={`absolute inline-flex h-2 w-2 rounded-full bg-[var(--violet)]/35 ${
                         prefersReduced ? 'opacity-0' : 'animate-ping'
                       }`}
                     />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)] shadow-[0_0_8px_var(--violet)]" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet)]" />
                   </span>
-                  <ByralMark
-                    size={15}
-                    className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-110 group-hover/origin:-rotate-6"
-                  />
-                  <span className="relative inline-flex items-center font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.05em] text-[var(--violet)] transition-colors group-hover/origin:text-[var(--text)]">
-                    <span className="relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:-translate-y-px">
-                      ByralVJ
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[var(--violet)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/origin:scale-x-100"
-                    />
-                    <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px overflow-hidden">
-                      <span className="byral-eyebrow-scan block h-full w-full bg-gradient-to-r from-transparent via-[var(--violet-soft)] to-transparent" />
-                    </span>
-                  </span>
-                  <span className="text-[var(--border-strong)]" aria-hidden="true">/</span>
                   <ScrambleText
                     text={t('Cochabamba, Bolivia', 'Cochabamba, Bolivia')}
                     mode="scramble"
@@ -539,84 +583,136 @@ export function HomePage() {
                   />
                 </div>
 
-                <button
-                  type="button"
-                  onMouseEnter={() => {
-                    playCue('hover');
-                    setCoordsAlt(true);
-                  }}
-                  onMouseLeave={() => setCoordsAlt(false)}
-                  onClick={() => {
-                    playCue('tap');
-                    setCoordsAlt((prev) => !prev);
-                  }}
-                  aria-label={t('Alternar coordenadas y altitud de Cochabamba', 'Toggle Cochabamba coordinates and elevation')}
-                  className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <ScrambleText
-                    key={coordsAlt ? 'elev' : 'geo'}
-                    text={coordsAlt ? '2,558 m · Andes' : '17°23′S · 66°09′W'}
-                    mode="scramble"
-                    trigger="mount"
-                    duration={320}
-                    replayOnHover
-                  />
-                </button>
+                <div className="flex items-center gap-2.5 font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[var(--text-muted)] whitespace-nowrap shrink-0">
+                  {studioTime && (
+                    <span className="hidden sm:inline text-[var(--text-muted)]/85">
+                      {studioTime} BOT
+                    </span>
+                  )}
+                  {studioTime && (
+                    <span className="hidden sm:inline text-[var(--border-strong)]" aria-hidden="true">·</span>
+                  )}
+                  <button
+                    type="button"
+                    onMouseEnter={() => {
+                      playCue('hover');
+                      setCoordsAlt(true);
+                    }}
+                    onMouseLeave={() => setCoordsAlt(false)}
+                    onClick={() => {
+                      playCue('tap');
+                      setCoordsAlt((prev) => !prev);
+                    }}
+                    aria-label={t('Alternar coordenadas y altitud de Cochabamba', 'Toggle Cochabamba coordinates and elevation')}
+                    className="hover:text-[var(--violet)] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <ScrambleText
+                      key={coordsAlt ? 'elev' : 'geo'}
+                      text={coordsAlt ? '2,558 m · Andes' : '17°23′S · 66°09′W'}
+                      mode="scramble"
+                      trigger="mount"
+                      duration={320}
+                      replayOnHover
+                    />
+                  </button>
+                </div>
               </motion.div>
 
-              <InteractiveHeroHeadline
-                align="left"
-                size="column"
-                text={t('Construir tu realidad. Hacer avanzar la vida.', 'Build Your Reality. Advance Life.')}
-              />
+              <div className="space-y-4">
+                <InteractiveHeroHeadline
+                  align="left"
+                  size="column"
+                  text={t('Construir tu realidad. Hacer avanzar la vida.', 'Build Your Reality. Advance Life.')}
+                />
+
+                <KineticLeadText
+                  text={t(
+                    'Investigamos, diseñamos y construimos productos, plataformas y soluciones tecnológicas propias para ampliar capacidades y contribuir al avance de la vida.',
+                    'We research, design, and build our own products, platforms, and technology solutions to expand human capability and contribute to the advancement of life.'
+                  )}
+                  accentWords={
+                    locale === 'es'
+                      ? ['productos', 'plataformas', 'capacidades', 'vida']
+                      : ['products', 'platforms', 'capability', 'life']
+                  }
+                  className="hidden sm:block text-[14.5px] sm:text-[16px] text-[var(--text-2)] leading-relaxed max-w-[48ch]"
+                />
+              </div>
+
+              {/* Fila única y limpia de acciones: solo 1 botón blanco sólido en toda la pantalla */}
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  to="/ecosystem"
+                  className="!h-10 !px-4.5 !text-[13px] sm:!h-11 sm:!px-6 sm:!text-[13.5px]"
+                >
+                  <span>{t('Explorar ecosistema', 'Explore ecosystem')}</span>
+                  <ArrowRight
+                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  to="/about"
+                  className="!h-10 !px-4 !text-[13px] sm:!h-11 sm:!px-5.5 sm:!text-[13.5px]"
+                >
+                  <span>{t('Conocer ByralVJ', 'About ByralVJ')}</span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('live-demos')}
+                  className="group/demos inline-flex items-center gap-1.5 h-10 sm:h-11 px-2 sm:px-3 font-mono text-[11.5px] sm:text-[12px] text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>{t('Ver demos', 'See demos')}</span>
+                  <ArrowDown
+                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover/demos:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              {/* Pestañas limpias de iniciativas en Desktop */}
+              {isDesktop && (
+                <div className="pt-2 space-y-2.5">
+                  {renderProjectTabs('desktop')}
+                  <div className="flex items-center justify-between gap-3 text-[11px] text-[var(--text-muted)] font-mono">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection('roadmap')}
+                        className="inline-flex items-center gap-1 hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <span>{t('Hoja de ruta', 'Roadmap')}</span>
+                        <ArrowDown className="w-3 h-3" aria-hidden="true" />
+                      </button>
+                      <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
+                      <Link
+                        to="/journal"
+                        onClick={() => playCue('tap')}
+                        className="inline-flex items-center gap-1 hover:text-[var(--violet)] transition-colors whitespace-nowrap"
+                      >
+                        <span>{t('Ensayos del Journal', 'Journal essays')}</span>
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <span className="hidden xl:inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]/85">
+                      <kbd className="byral-kbd px-1 py-0.5 text-[9px] leading-none">←</kbd>
+                      <kbd className="byral-kbd px-1 py-0.5 text-[9px] leading-none">→</kbd>
+                    </span>
+                  </div>
+                </div>
+              )}
             </motion.div>
 
-            {/* Bloque 2: Llamadas de acción principales + Procesador 2D interactivo */}
-            <div className="order-2 lg:col-span-6 lg:col-start-1 lg:row-start-4 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
-              <Button
-                variant="primary"
-                size="lg"
-                to="/ecosystem"
-                className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5.5 sm:!text-[13px]"
-              >
-                <span>{t('Explorar ecosistema', 'Explore ecosystem')}</span>
-                <ArrowRight
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                to="/about"
-                className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5.5 sm:!text-[13px]"
-              >
-                <span>{t('Conocer ByralVJ', 'About ByralVJ')}</span>
-                <ArrowUpRight
-                  className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Button>
-              <Button
-                variant="subtle"
-                size="lg"
-                onClick={() => scrollToSection('live-demos')}
-                className="!h-9 !px-3.5 !text-[12px] sm:!h-11 sm:!px-5 sm:!text-[13px]"
-              >
-                <span>{t('Ver demos', 'See demos')}</span>
-                <ArrowDown
-                  className="w-3.5 h-3.5 text-[var(--violet)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Button>
-              <MicrochipProcessor2D
-                activeLabel={activeHeroProject}
-                onTrigger={cycleHeroProject}
-              />
-            </div>
-
-            {/* Bloque 3: Exhibición visual 3D + Fotografías (Visible en primer pantallazo en Mobile · Derecha en Desktop) */}
-            <div className="order-3 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-6 lg:self-center space-y-2.5 lg:space-y-0">
+            {/* Columna derecha: Exhibición arquitectónica limpia */}
+            <div className="order-2 lg:col-span-6 space-y-3 lg:space-y-0">
               {!isDesktop && <div>{renderProjectTabs('mobile')}</div>}
               <HeroArchitecturePanel
                 activeId={activeHeroProject}
@@ -624,92 +720,64 @@ export function HomePage() {
                 onOpenTechnicalModal={(id) => setModalProjectId(id)}
               />
             </div>
-
-            {/* Bloque 4: Descripción principal (En sm+/Desktop; oculta en teléfono para priorizar imágenes y carrusel al pie) */}
-            <div className="hidden sm:block order-4 lg:col-span-6 lg:col-start-1 lg:row-start-3 pt-1 lg:pt-0">
-              <KineticLeadText
-                text={t(
-                  'Investigamos, diseñamos y construimos productos, plataformas y soluciones tecnológicas propias para ampliar capacidades y contribuir al avance de la vida.',
-                  'We research, design, and build our own products, platforms, and technology solutions to expand human capability and contribute to the advancement of life.'
-                )}
-                accentWords={
-                  locale === 'es'
-                    ? ['productos', 'plataformas', 'capacidades', 'vida']
-                    : ['products', 'platforms', 'capability', 'life']
-                }
-                className="text-[14px] sm:text-[16.5px] text-[var(--text-body)] leading-relaxed max-w-[49ch]"
-              />
-            </div>
-
-            {/* Bloque 5: Selector Desktop y accesos directos */}
-            <div className="hidden sm:flex order-5 lg:col-span-6 lg:col-start-1 lg:row-start-5 flex-col gap-3">
-              {isDesktop && <div className="pt-1">{renderProjectTabs('desktop')}</div>}
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[var(--text-muted)] font-mono pt-0.5">
-                {!prefersReduced && (
-                  <motion.span
-                    style={{ opacity: scrollCueOpacity }}
-                    className="inline-flex items-center gap-2 text-[var(--text-2)]"
-                  >
-                    <span className="relative h-3.5 w-[1.5px] bg-[var(--border-strong)] overflow-hidden rounded-full" aria-hidden="true">
-                      <motion.span
-                        animate={{ y: ['-100%', '130%'] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                        className="block h-2 w-full bg-[var(--violet-bright)]"
-                      />
-                    </span>
-                    <span>{t('Desliza para explorar', 'Scroll to explore')}</span>
-                  </motion.span>
-                )}
-
-                <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('live-demos')}
-                  className="group/quick inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>{t('Demos interactivas', 'Live demos')}</span>
-                  <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
-                </button>
-
-                <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('roadmap')}
-                  className="group/quick inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>{t('Hoja de ruta', 'Roadmap')}</span>
-                  <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
-                </button>
-
-                <span className="hidden xl:inline text-[var(--border-strong)]" aria-hidden="true">·</span>
-                <span className="hidden xl:inline-flex items-center gap-1.5">
-                  <kbd className="byral-kbd px-1.5 py-0.5 text-[10px] text-[var(--text-body)]">⌘K</kbd>
-                </span>
-              </div>
-            </div>
           </motion.div>
         </div>
 
-        {/* Ancla inferior discreta del Hero: micro-pista en móvil + pequeño robot compañero 2D */}
-        <div className="relative z-10 mt-auto shrink-0 max-w-[1340px] w-full mx-auto px-4 sm:px-8 pb-4 sm:pb-6 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => scrollToSection('live-demos')}
-            className="group/quick inline-flex sm:hidden items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <SiliconPinMicro2D className="w-3.5 h-3.5 text-[var(--violet)]" />
-            <span>{t('Desliza para explorar', 'Scroll to explore')}</span>
-            <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
-          </button>
+        {/* Ancla inferior serena del Hero con filete arquitectónico */}
+        <div className="relative z-10 mt-auto shrink-0 max-w-[1340px] w-full mx-auto px-4 sm:px-8 pb-4 sm:pb-6">
+          <div className="byral-hairline-divider mb-3.5 opacity-60" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => scrollToSection('live-demos')}
+              className="group/quick inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {!prefersReduced ? (
+                <motion.span
+                  style={{ opacity: isDesktop ? scrollCueOpacity : 1 }}
+                  className="relative h-3.5 w-[1.5px] bg-[var(--border-strong)] overflow-hidden rounded-full shrink-0"
+                  aria-hidden="true"
+                >
+                  <motion.span
+                    animate={{ y: ['-100%', '130%'] }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="block h-2 w-full bg-[var(--violet-bright)]"
+                  />
+                </motion.span>
+              ) : (
+                <SiliconPinMicro2D className="w-3.5 h-3.5 text-[var(--violet)]" />
+              )}
+              <span>{t('Desliza para explorar', 'Scroll to explore')}</span>
+              <ArrowDown className="w-3 h-3 transition-transform duration-200 group-hover/quick:translate-y-0.5" aria-hidden="true" />
+            </button>
 
-          <div className="ml-auto flex items-center gap-2.5">
-            <span className="hidden sm:inline font-mono text-[10.5px] text-[var(--text-muted)]">
-              {t('Asistente 2D · clic para bajar', '2D bot · click to explore')}
-            </span>
-            <MiniBot2D onClick={() => scrollToSection('live-demos')} />
+            <button
+              type="button"
+              onClick={() => {
+                const order: ProductModalId[] = ['nexo', 'byle', 'byos'];
+                playCue('switch');
+                setActiveHeroProject((curr) => order[(order.indexOf(curr) + 1) % order.length]);
+              }}
+              aria-label={t('Siguiente iniciativa del ecosistema', 'Next ecosystem initiative')}
+              className="hidden sm:inline-flex items-center gap-2 font-mono text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text)] tabular-nums tracking-[0.03em] uppercase transition-colors cursor-pointer"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--violet)]" aria-hidden="true" />
+              <span className="inline-flex overflow-hidden h-[1.3em] leading-[1.3em] items-center">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={activeHeroProject}
+                    initial={prefersReduced ? false : { y: 6, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={prefersReduced ? undefined : { y: -6, opacity: 0 }}
+                    transition={{ duration: 0.18, ease: PRECISION_EASE }}
+                    className="block"
+                  >
+                    0{ECOSYSTEM_PROJECTS.findIndex((p) => p.id === activeHeroProject) + 1}/03 · {activeHeroProject.toUpperCase()}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+              <ArrowRight className="w-3 h-3 opacity-60" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>
@@ -1160,15 +1228,13 @@ export function HomePage() {
 
       <HomeSectionCompass />
 
-      {modalProjectId && (
-        <Suspense fallback={null}>
-          <ProductDetailModal
-            projectId={modalProjectId}
-            onClose={() => setModalProjectId(null)}
-            onSelectProject={setModalProjectId}
-          />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <ProductDetailModal
+          projectId={modalProjectId}
+          onClose={() => setModalProjectId(null)}
+          onSelectProject={setModalProjectId}
+        />
+      </Suspense>
     </div>
   );
 }

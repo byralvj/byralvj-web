@@ -122,8 +122,8 @@ export function TechnologyPage() {
   > = {
     clarity: {
       label: t('Conexión cotidiana', 'Everyday connection'),
-      image: '/src/assets/images/journal_nexo_cover_1795730338109.avif',
-      alt: t('Taller artesanal local que inspira la cercanía humana dentro de NEXO', 'Local artisan workshop inspiring human connection in NEXO'),
+      image: '/src/assets/images/nexo_workspace_glass.avif',
+      alt: t('Escritorio oscuro con portátil y paneles de vidrio conectados por luz violeta', 'Dark desk with laptop and glass panels connected by violet light'),
       caption: t('Personas y oficios reales', 'Real people & local craft'),
       heading: t('Una capa para que las personas conecten', 'A layer for people to connect'),
       detail: t(
@@ -135,8 +135,8 @@ export function TechnologyPage() {
     },
     quiet: {
       label: t('Consumer + Business', 'Consumer + Business'),
-      image: '/src/assets/images/about_studio_architecture_1796571563495.avif',
-      alt: t('ByralVJ en Cochabamba al atardecer frente a las montañas', 'ByralVJ in Cochabamba facing the mountains at twilight'),
+      image: '/src/assets/images/tech_fiber_hub.avif',
+      alt: t('Procesador oscuro conectado a paneles de vidrio por fibras de luz violeta', 'Dark processor linked to glass panels by violet fiber light'),
       caption: t('Dos entornos · Un mismo núcleo', 'Two environments · One shared core'),
       heading: t('Identidad, relaciones, búsqueda y mensajería', 'Identity, relationships, search & messaging'),
       detail: t(
@@ -148,8 +148,8 @@ export function TechnologyPage() {
     },
     modest: {
       label: t('Mapa Vivo', 'Living Map'),
-      image: '/src/assets/images/about_mobile_ecology_1796571566657.avif',
-      alt: t('Manos sosteniendo dispositivo móvil oscuro frente a paisaje andino en Cochabamba', 'Hands holding dark mobile device overlooking Andean valley in Cochabamba'),
+      image: '/src/assets/images/nexo_hero_terrain.avif',
+      alt: t('Mapa isométrico del territorio con flujos de datos luminosos hacia la ciudad', 'Isometric terrain map with luminous data streams flowing toward the city'),
       caption: t('Tiempo real · Geografía · Intención', 'Real time · Geography · Intent'),
       heading: t('El territorio como parte de la experiencia', 'Territory as part of the experience'),
       detail: t(
@@ -670,10 +670,10 @@ export function TechnologyPage() {
 
               <div className="md:col-span-5 relative overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)] min-h-[220px] group">
                 <img
-                  src="/src/assets/images/journal_byle_cover_1795730338262.avif"
+                  src="/src/assets/images/byle_core_crystal.avif"
                 loading="lazy"
                 decoding="async"
-                  alt={t('Arquitectura metálica y retícula de silicio representando BYLE', 'Anodized structural blocks and silicon grid representing BYLE')}
+                  alt={t('Núcleo de cristal con módulos hexagonales y anillos violeta representando BYLE', 'Glass crystal core with hexagonal modules and violet rings representing BYLE')}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />
@@ -727,10 +727,10 @@ export function TechnologyPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
               <div className="md:col-span-5 relative overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-elevated)] min-h-[210px] group">
                 <img
-                  src="/src/assets/images/journal_byos_cover_1795730338815.avif"
+                  src="/src/assets/images/byos_spatial_portal.avif"
                 loading="lazy"
                 decoding="async"
-                  alt={t('Planos de vidrio translúcido y monolitos espaciales de BYOS', 'Translucent glass planes and architectural monoliths for BYOS')}
+                  alt={t('Persona con visor frente a un muro espacial de hexágonos violeta para BYOS', 'Person wearing a visor facing a violet hexagonal spatial wall for BYOS')}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />

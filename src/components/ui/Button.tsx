@@ -25,7 +25,7 @@ type LinkButtonProps = BaseProps & { to: string; title?: string; 'aria-label'?: 
  */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'relative overflow-hidden bg-[#111318] text-[#F6F6F2] border border-[#111318] hover:bg-[#181B24] hover:border-[var(--violet)] shadow-[0_12px_28px_-12px_rgba(17,19,24,0.35)] hover:shadow-[0_18px_40px_-10px_rgba(98,70,234,0.5)] dark:bg-[#F4F5F7] dark:text-[#08090B] dark:border-white/90 dark:hover:bg-[#FFFFFF] dark:hover:border-[var(--violet-bright)] dark:shadow-[0_14px_34px_-12px_rgba(140,124,255,0.38)] dark:hover:shadow-[0_20px_46px_-10px_rgba(140,124,255,0.68)]',
+    'relative overflow-hidden bg-[#141413] text-[#F4F3EF] border border-[#141413] hover:bg-[#1E1D1B] hover:border-[var(--violet)] shadow-[0_12px_28px_-12px_rgba(20,20,19,0.34)] hover:shadow-[0_18px_40px_-10px_rgba(98,70,234,0.45)] dark:bg-[#F4F3F0] dark:text-[#0B0C0E] dark:border-[#F4F3F0]/90 dark:hover:bg-[#FFFFFF] dark:hover:border-[var(--violet-bright)] dark:shadow-[0_14px_34px_-12px_rgba(140,124,255,0.32)] dark:hover:shadow-[0_20px_46px_-10px_rgba(140,124,255,0.58)]',
   secondary:
     'relative overflow-hidden bg-transparent text-[var(--text)] border border-[var(--border-strong)] hover:border-[var(--violet)]/85 hover:bg-[var(--violet)]/[0.06] hover:shadow-[0_12px_32px_-14px_rgba(98,70,234,0.3)] dark:bg-white/[0.025] dark:hover:bg-[var(--violet)]/[0.11]',
   subtle:
