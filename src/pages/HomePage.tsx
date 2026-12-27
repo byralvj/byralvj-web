@@ -513,18 +513,8 @@ export function HomePage() {
           />
         </motion.div>
 
-        {/* Sutil textura de malla hexagonal que ancla el escenario obsidiana */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-screen"
-          style={{
-            backgroundImage: 'url(/src/assets/images/texture_hex_mesh.avif)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            maskImage: 'radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%)',
-          }}
-        />
+        {/* Textura de malla hexagonal adaptada al tema */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 byral-hero-mesh" />
 
         {/* Iluminación atmosférica calibrada (alejada del menú superior) */}
         <motion.div

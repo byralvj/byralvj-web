@@ -45,11 +45,18 @@
   --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 20, 19, 0.07);
   --metallic-sheen: linear-gradient(180deg, #141413 0%, #262522 62%, #4739A8 100%);
   --hero-glow:
-    radial-gradient(ellipse 58% 46% at 76% 48%, rgba(98, 70, 234, 0.085) 0%, transparent 66%),
-    radial-gradient(ellipse 38% 32% at 14% 84%, rgba(120, 95, 247, 0.045) 0%, transparent 72%);
+    radial-gradient(ellipse 52% 44% at 76% 46%, rgba(98, 70, 234, 0.10) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 34% at 14% 82%, rgba(120, 95, 247, 0.055) 0%, transparent 72%),
+    radial-gradient(ellipse 64% 44% at 54% 0%, rgba(255, 255, 255, 0.6) 0%, transparent 74%);
   --page-ambient:
-    radial-gradient(ellipse 56% 42% at 88% 88%, rgba(120, 95, 247, 0.04) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 36% at 10% 74%, rgba(181, 167, 255, 0.04) 0%, transparent 70%);
+    radial-gradient(ellipse 44% 38% at 14% 10%, rgba(255, 255, 255, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 62% 48% at 84% 12%, rgba(120, 95, 247, 0.085) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 46% at 12% 80%, rgba(98, 70, 234, 0.05) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 50% at 50% 112%, rgba(181, 167, 255, 0.06) 0%, transparent 72%);
+  --page-ambient-aurora:
+    radial-gradient(ellipse 48% 40% at 72% 26%, rgba(140, 124, 255, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 36% at 24% 68%, rgba(98, 70, 234, 0.06) 0%, transparent 72%);
+  --page-grid-line: rgba(20, 20, 19, 0.032);
   --wordmark-fade: linear-gradient(180deg, rgba(20, 20, 19, 0.08) 0%, rgba(98, 70, 234, 0.05) 55%, rgba(236, 235, 229, 0) 96%);
   --scrollbar-track: #F4F3EF;
   --scrollbar-thumb: #D1CEC5;
@@ -108,11 +115,17 @@
   --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45);
   --metallic-sheen: linear-gradient(180deg, #FFFFFF 0%, #F0EFEA 58%, #B4A8FF 100%);
   --hero-glow:
-    radial-gradient(ellipse 58% 48% at 76% 48%, rgba(140, 124, 255, 0.11) 0%, transparent 66%),
-    radial-gradient(ellipse 40% 34% at 14% 86%, rgba(91, 70, 232, 0.07) 0%, transparent 72%);
+    radial-gradient(ellipse 54% 46% at 76% 46%, rgba(140, 124, 255, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 84%, rgba(91, 70, 232, 0.09) 0%, transparent 72%),
+    radial-gradient(ellipse 62% 42% at 58% 0%, rgba(120, 148, 224, 0.055) 0%, transparent 72%);
   --page-ambient:
-    radial-gradient(ellipse 54% 42% at 88% 88%, rgba(91, 70, 232, 0.055) 0%, transparent 68%),
-    radial-gradient(ellipse 44% 36% at 10% 72%, rgba(169, 157, 255, 0.035) 0%, transparent 72%);
+    radial-gradient(ellipse 62% 48% at 84% 10%, rgba(140, 124, 255, 0.13) 0%, transparent 64%),
+    radial-gradient(ellipse 54% 46% at 8% 80%, rgba(91, 70, 232, 0.10) 0%, transparent 68%),
+    radial-gradient(ellipse 66% 48% at 50% 112%, rgba(120, 148, 224, 0.06) 0%, transparent 72%);
+  --page-ambient-aurora:
+    radial-gradient(ellipse 46% 40% at 70% 28%, rgba(169, 157, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 36% at 26% 66%, rgba(91, 70, 232, 0.10) 0%, transparent 72%);
+  --page-grid-line: rgba(244, 243, 240, 0.025);
   --wordmark-fade: linear-gradient(180deg, rgba(244, 243, 240, 0.085) 0%, rgba(140, 124, 255, 0.05) 55%, rgba(9, 10, 12, 0) 96%);
   --scrollbar-track: #0B0C0E;
   --scrollbar-thumb: #272930;
@@ -401,18 +414,82 @@ html[data-reading-mode="true"] .byral-site-footer {
 
 /* Global architectural ambient backdrop (zero JS, GPU-light) */
 .byral-ambient-bg {
-  background: var(--page-ambient);
+  background-color: var(--bg);
+  background-image: var(--page-ambient);
+  isolation: isolate;
 }
 
+/* Deriva lenta de aurora violeta (solo transform, componible y pausable) */
+.byral-ambient-bg::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background-image: var(--page-ambient-aurora);
+  animation: byral-ambient-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Retícula arquitectónica + trama de puntos que se disuelve hacia los bordes */
 .byral-ambient-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.32;
-  mask-image: radial-gradient(ellipse 70% 56% at 50% 42%, black 8%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 56% at 50% 42%, black 8%, transparent 78%);
+  background-image:
+    radial-gradient(var(--dot-grid-color) 1px, transparent 1.4px),
+    linear-gradient(to right, var(--page-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--page-grid-line) 1px, transparent 1px);
+  background-size: 26px 26px, 104px 104px, 104px 104px;
+  background-position: center;
+  opacity: 0.72;
+  mask-image: radial-gradient(ellipse 82% 68% at 50% 38%, black 0%, rgba(0, 0, 0, 0.55) 55%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 68% at 50% 38%, black 0%, rgba(0, 0, 0, 0.55) 55%, transparent 88%);
+  pointer-events: none;
+}
+
+@keyframes byral-ambient-drift {
+  0% {
+    transform: translate3d(-1.6%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.2%, 1.4%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(2%, -0.6%, 0) scale(1.02);
+  }
+}
+
+/* Textura de malla hexagonal del Hero, adaptada a cada tema */
+.byral-hero-mesh {
+  background-image: url('/src/assets/images/texture_hex_mesh.avif');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.06;
+  mask-image: radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 60% at 62% 38%, black 0%, transparent 78%);
+}
+
+:root.dark .byral-hero-mesh {
+  mix-blend-mode: screen;
+  opacity: 0.09;
+}
+
+@media (max-width: 767px) {
+  .byral-ambient-bg::before {
+    animation: none;
+  }
+
+  .byral-ambient-bg::after {
+    background-size: 24px 24px, 96px 96px, 96px 96px;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .byral-ambient-bg::before {
+    animation: none;
+  }
 }
 
 /* Subtle anti-banding SVG grain overlay */
