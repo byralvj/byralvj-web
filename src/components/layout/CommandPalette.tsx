@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Compass, Copy, Globe, Keyboard, Layers, Mail, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, Copy, Globe, Keyboard, Layers, Mail, Search, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { JOURNAL_ARTICLES } from '../../content/journal';
 import { CONTACT_EMAIL } from '../../content/site';
 import { useI18n } from '../../lib/i18n';
 import { useRouter } from '../../lib/router';
 import { useSound } from '../../lib/sound';
-import { useTheme } from '../../lib/theme';
 import { useToast } from '../../lib/toast';
 
 export { ByralMark } from '../ui/ByralMark';
@@ -40,7 +39,6 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const { navigate } = useRouter();
   const { locale, toggleLocale, t } = useI18n();
-  const { isDark, toggleTheme } = useTheme();
   const { enabled: soundEnabled, toggleSound } = useSound();
   const { showToast } = useToast();
   const [query, setQuery] = useState('');
@@ -158,27 +156,6 @@ export function CommandPalette({
         run: () => navigate(`/journal/${art.slug}`),
       })),
       {
-        id: 'theme',
-        group: sysGroup,
-        label: isDark
-          ? t('Cambiar a Modo Alabastro (claro)', 'Switch to Alabastro Mode (light)')
-          : t('Cambiar a Modo Nocturno (oscuro)', 'Switch to Nocturno Mode (dark)'),
-        icon: isDark ? <Sun className="w-3.5 h-3.5 text-[var(--violet)]" /> : <Moon className="w-3.5 h-3.5 text-[var(--violet)]" />,
-        run: () => {
-          toggleTheme(
-            typeof window !== 'undefined'
-              ? { x: Math.round(window.innerWidth / 2), y: Math.round(window.innerHeight * 0.28) }
-              : undefined
-          );
-          showToast(
-            isDark ? 'Modo Alabastro' : 'Modo Nocturno',
-            isDark
-              ? t('Tonalidad clara activada.', 'Light alabaster palette enabled.')
-              : t('Tonalidad nocturna activada.', 'Dark nocturnal palette enabled.')
-          );
-        },
-      },
-      {
         id: 'lang',
         group: sysGroup,
         label: locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a Español',
@@ -214,7 +191,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [isDark, locale, navigate, showToast, soundEnabled, t, toggleLocale, toggleSound, toggleTheme]);
+  }, [locale, navigate, showToast, soundEnabled, t, toggleLocale, toggleSound]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

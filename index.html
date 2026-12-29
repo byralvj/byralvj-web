@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="/src/assets/images/og_byral_card_1796670632461.jpg" />
     <link rel="canonical" href="https://byralvj.com/" />
     <meta name="theme-color" content="#0B0C0E" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,16 +35,16 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('byral_theme');
-          var isLight = saved === 'light';
+          // Modo claro retirado: la web inicia siempre en Nocturno / Basalto.
           var root = document.documentElement;
-          root.classList.toggle('dark', !isLight);
-          root.dataset.theme = isLight ? 'alabastro' : 'nocturno';
-          root.style.colorScheme = isLight ? 'light' : 'dark';
+          root.classList.add('dark');
+          root.dataset.theme = 'nocturno';
+          root.style.colorScheme = 'dark';
+          localStorage.setItem('byral_theme', 'dark');
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', isLight ? '#F4F3EF' : '#0B0C0E');
+          if (meta) meta.setAttribute('content', '#0B0C0E');
           var favicon = document.getElementById('app-favicon');
-          if (favicon) favicon.setAttribute('href', isLight ? '/favicon-light-64.png' : '/favicon-64.png');
+          if (favicon) favicon.setAttribute('href', '/favicon-64.png');
         } catch (e) {}
       })();
     </script>

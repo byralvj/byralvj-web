@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: [
           'favicon-64.png',
           'favicon-light-64.png',
-          'byral-mark-dark.png',
-          'byral-mark-light.png',
+          'logo-byral.svg',
+          'logo-byral-light.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -176,12 +176,37 @@ export default defineConfig(() => {
             },
           ],
         },
-        devOptions: {
-          enabled: true,
-          type: 'module',
-          navigateFallback: 'index.html',
-        },
       }),
+      // En desarrollo no usamos service worker; además neutralizamos cualquier
+      // SW de una build/preview anterior que haya quedado controlando localhost.
+      {
+        name: 'byral-dev-unregister-stale-sw',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const pathname = (req.url ?? '').split('?')[0];
+            if (pathname !== '/sw.js' && pathname !== '/dev-sw.js') {
+              next();
+              return;
+            }
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(`
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+    await self.registration.unregister();
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of clients) client.navigate(client.url);
+  })());
+});
+`);
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

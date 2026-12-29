@@ -20,7 +20,7 @@ import {
   useTransform,
 } from 'motion/react';
 import React, { useEffect, useRef, useState } from 'react';
-import { ECOSYSTEM_PROJECTS, type EcosystemItem } from '../../content/site';
+import { ECOSYSTEM_PROJECTS, STATUS_LABELS, type EcosystemItem } from '../../content/site';
 import { useI18n } from '../../lib/i18n';
 import { Link } from '../../lib/router';
 import { useSound } from '../../lib/sound';
@@ -531,6 +531,26 @@ export function HeroArchitecturePanel({
           }}
           className="relative ml-auto w-[94%] sm:w-[90%] aspect-[16/9.6] overflow-hidden rounded-[18px] sm:rounded-[20px] bg-[var(--bg-inset)] shadow-[0_38px_90px_-24px_rgba(20,20,19,0.36)] dark:shadow-[0_46px_104px_-22px_rgba(0,0,0,0.94)] ring-1 ring-black/[0.08] dark:ring-white/[0.12] group-hover/stage:ring-[var(--violet)]/55 transition-[box-shadow,ring-color] duration-300 will-change-transform cursor-pointer touch-pan-y"
         >
+          {/* Estado honesto de la iniciativa, visible sobre la toma principal */}
+          <div
+            title={
+              locale === 'es'
+                ? STATUS_LABELS[project.status].meaningEs
+                : STATUS_LABELS[project.status].meaningEn
+            }
+            className="pointer-events-none absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/52 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] leading-none text-white/95 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.6)]"
+          >
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              {!prefersReduced && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--violet-soft)]/60" />
+              )}
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--violet-soft)]" />
+            </span>
+            <span>
+              {locale === 'es' ? STATUS_LABELS[project.status].es : STATUS_LABELS[project.status].en}
+            </span>
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={`${project.id}-${primaryFrame.src}`}

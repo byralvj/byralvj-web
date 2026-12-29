@@ -274,6 +274,7 @@ export function HomePage() {
   const { playCue } = useSound();
   const prefersReduced = useReducedMotion();
   const [hoveredCapIdx, setHoveredCapIdx] = useState<string | null>(null);
+  const [autoCapIdx, setAutoCapIdx] = useState('03');
   const [activePhilosophyIdx, setActivePhilosophyIdx] = useState<'01' | '02' | '03'>('01');
   const [activeHeroProject, setActiveHeroProject] = useState<ProductModalId>('nexo');
   const [modalProjectId, setModalProjectId] = useState<ProductModalId | null>(null);
@@ -348,10 +349,23 @@ export function HomePage() {
     },
   };
 
-  const activeCapPreview = capabilityPreviews[hoveredCapIdx ?? '03'] ?? capabilityPreviews['01'];
+  const previewCapIdx = hoveredCapIdx ?? autoCapIdx;
+  const activeCapPreview = capabilityPreviews[previewCapIdx] ?? capabilityPreviews['01'];
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const philosophyRef = useRef<HTMLElement>(null);
+  const capabilitiesRef = useRef<HTMLElement>(null);
+  const capabilitiesInView = useInView(capabilitiesRef, { amount: 0.22 });
+
+  // Rotación serena de la vista previa de capacidades cuando el usuario no está enfocando una fila
+  useEffect(() => {
+    if (!capabilitiesInView || prefersReduced || hoveredCapIdx) return;
+    const order = ['01', '02', '03', '04'];
+    const timer = window.setInterval(() => {
+      setAutoCapIdx((curr) => order[(order.indexOf(curr) + 1) % order.length]);
+    }, 4600);
+    return () => window.clearInterval(timer);
+  }, [capabilitiesInView, prefersReduced, hoveredCapIdx]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -516,6 +530,11 @@ export function HomePage() {
         {/* Textura de malla hexagonal adaptada al tema */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 byral-hero-mesh" />
 
+        {/* Retícula arquitectónica fina + auroras lentas + horizonte con pulso direccional */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block byral-hero-grid" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 byral-hero-aurora" />
+        <div aria-hidden="true" className="pointer-events-none hidden lg:block byral-hero-horizon" />
+
         {/* Iluminación atmosférica calibrada (alejada del menú superior) */}
         <motion.div
           style={prefersReduced || !isDesktop ? undefined : { y: glowParallaxY }}
@@ -555,7 +574,7 @@ export function HomePage() {
                 transition={{ duration: 0.42, ease: PRECISION_EASE }}
                 className="flex items-center justify-between gap-3"
               >
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs text-[var(--text-2)] min-w-0">
+                <div className="inline-flex items-center gap-2 min-w-0 rounded-full border border-[var(--border)]/80 bg-[var(--surface)]/60 pl-2.5 pr-3 py-1 font-mono text-[10.5px] sm:text-[11px] text-[var(--text-2)] shadow-[inset_0_1px_0_var(--glass-specular)]">
                   <span className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center" aria-hidden="true">
                     <span
                       className={`absolute inline-flex h-2 w-2 rounded-full bg-[var(--violet)]/35 ${
@@ -625,7 +644,7 @@ export function HomePage() {
                       ? ['productos', 'plataformas', 'capacidades', 'vida']
                       : ['products', 'platforms', 'capability', 'life']
                   }
-                  className="hidden sm:block text-[14.5px] sm:text-[16px] text-[var(--text-2)] leading-relaxed max-w-[48ch]"
+                  className="block text-[13.5px] sm:text-[16px] text-[var(--text-2)] leading-relaxed max-w-[46ch] sm:max-w-[48ch]"
                 />
               </div>
 
@@ -765,6 +784,16 @@ export function HomePage() {
                     0{ECOSYSTEM_PROJECTS.findIndex((p) => p.id === activeHeroProject) + 1}/03 · {activeHeroProject.toUpperCase()}
                   </motion.span>
                 </AnimatePresence>
+              </span>
+              <span className="hidden md:inline-flex items-center gap-1" aria-hidden="true">
+                {ECOSYSTEM_PROJECTS.map((p) => (
+                  <span
+                    key={p.id}
+                    className={`h-[2px] rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      p.id === activeHeroProject ? 'w-4 bg-[var(--violet)]' : 'w-1.5 bg-[var(--border-strong)]'
+                    }`}
+                  />
+                ))}
               </span>
               <ArrowRight className="w-3 h-3 opacity-60" aria-hidden="true" />
             </button>
@@ -983,6 +1012,17 @@ export function HomePage() {
                   )}
                 </p>
 
+                <div className="flex items-center gap-2.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--violet)] tabular-nums">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--violet)]" aria-hidden="true" />
+                    {activePhilosophyIdx}
+                  </span>
+                  <span className="h-px flex-1 bg-gradient-to-r from-[var(--violet)]/40 to-transparent" aria-hidden="true" />
+                  <span className="tabular-nums">
+                    {t('03 principios', '03 principles')}
+                  </span>
+                </div>
+
                 <PhilosophyVectorObject2D
                   activeIndex={activePhilosophyIdx}
                   onSelectIndex={setActivePhilosophyIdx}
@@ -1015,7 +1055,7 @@ export function HomePage() {
       </section>
 
       {/* Section 04: Interactive Capabilities Matrix */}
-      <section id="capabilities" className="bg-[var(--bg-elevated)] scroll-mt-16">
+      <section id="capabilities" ref={capabilitiesRef} className="bg-[var(--bg-elevated)] scroll-mt-16">
         <div className="max-w-[1340px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <StaggerGroup stagger={0.09} replay className="lg:col-span-4 space-y-4">
@@ -1104,20 +1144,22 @@ export function HomePage() {
                   </Link>
                   <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-[var(--border)]/75 bg-[var(--bg-elevated)]/70">
                     <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                      {t('Pasa el cursor sobre cada capacidad', 'Hover any capability row')}
+                      {t('Vista previa · enfoca una capacidad', 'Preview · focus a capability')}
                     </span>
                     <div className="flex items-center gap-1">
                       {['01', '02', '03', '04'].map((idx) => {
-                        const isCurrent = (hoveredCapIdx ?? '03') === idx;
+                        const isCurrent = previewCapIdx === idx;
                         return (
                           <button
                             key={idx}
                             type="button"
                             onClick={() => {
                               playCue('tap');
-                              setHoveredCapIdx(idx);
+                              setAutoCapIdx(idx);
+                              setHoveredCapIdx(null);
                             }}
                             aria-label={`${t('Vista', 'Preview')} ${idx}`}
+                            aria-pressed={isCurrent}
                             className={`px-1.5 py-0.5 rounded-[4px] font-mono text-[10px] transition-colors cursor-pointer ${
                               isCurrent
                                 ? 'bg-[var(--violet)] text-white'
@@ -1148,9 +1190,15 @@ export function HomePage() {
                       onClick={() => playCue('tap')}
                       onMouseEnter={() => {
                         setHoveredCapIdx(cap.index);
+                        setAutoCapIdx(cap.index);
                         playCue('hover');
                       }}
                       onMouseLeave={() => setHoveredCapIdx((curr) => (curr === cap.index ? null : curr))}
+                      onFocus={() => {
+                        setHoveredCapIdx(cap.index);
+                        setAutoCapIdx(cap.index);
+                      }}
+                      onBlur={() => setHoveredCapIdx((curr) => (curr === cap.index ? null : curr))}
                       className="group relative py-6 px-3.5 -mx-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-center rounded-[10px] block"
                     >
                       {isRowHovered && !prefersReduced && (

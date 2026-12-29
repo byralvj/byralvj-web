@@ -92,11 +92,9 @@ interface ThemeWaveState {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'dark';
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'light' ? 'light' : 'dark';
-  });
+  // Modo claro retirado de la interfaz: la web opera siempre en Nocturno / Basalto.
+  // Los estilos claros permanecen intactos en CSS por si se reactivan más adelante.
+  const [theme, setThemeState] = useState<ThemeMode>(() => 'dark');
   const [wave, setWave] = useState<ThemeWaveState | null>(null);
 
   const themeRef = useRef<ThemeMode>(theme);
@@ -119,7 +117,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const transitionToTheme = useCallback((next: ThemeMode, origin?: ThemeTransitionOrigin) => {
-    if (next === themeRef.current) return;
+    if (next !== 'dark' || next === themeRef.current) return;
     themeRef.current = next;
 
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -173,11 +171,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleTheme = useCallback(
-    (origin?: ThemeTransitionOrigin) => {
-      const next: ThemeMode = themeRef.current === 'dark' ? 'light' : 'dark';
-      transitionToTheme(next, origin);
+    (_origin?: ThemeTransitionOrigin) => {
+      // Sin cambio de tema: el modo claro no está disponible.
     },
-    [transitionToTheme]
+    []
   );
 
   return (

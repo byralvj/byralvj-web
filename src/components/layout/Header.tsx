@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChevronDown, Globe, Menu, Moon, Search, Sun, VolumeX, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Globe, Menu, Search, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { ECOSYSTEM_PROJECTS } from '../../content/site';
@@ -79,7 +79,7 @@ const MEGA_PREVIEWS: Record<'nexo' | 'byle' | 'byos', string> = {
 export function Header({ onOpenCommandPalette }: HeaderProps) {
   const { pathname, navigate } = useRouter();
   const { locale, t } = useI18n();
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { isDark } = useTheme();
   const { enabled: soundEnabled, volume, toggleSound, setVolume, playCue } = useSound();
   const prefersReduced = useReducedMotion();
 
@@ -347,50 +347,6 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 type="button"
                 whileHover={prefersReduced ? undefined : { scale: 1.06 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-                onClick={(e) => {
-                  playCue('switch');
-                  toggleTheme(e);
-                }}
-                onMouseEnter={() => playCue('hover')}
-                aria-label={
-                  isDark
-                    ? t('Cambiar a Modo Alabastro (claro)', 'Switch to Alabastro Mode (light)')
-                    : t('Cambiar a Modo Nocturno (oscuro)', 'Switch to Nocturno Mode (dark)')
-                }
-                title={isDark ? t('Modo Nocturno · Clic para Alabastro', 'Nocturno · Click for Alabastro') : t('Modo Alabastro · Clic para Nocturno', 'Alabastro · Click for Nocturno')}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-[7px] text-[var(--text-2)] hover:text-[var(--violet)] hover:bg-[var(--text)]/[0.045] transition-colors cursor-pointer shrink-0"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  {isDark ? (
-                    <motion.span
-                      key="moon"
-                      initial={prefersReduced ? false : { rotate: -35, scale: 0.72, opacity: 0 }}
-                      animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                      exit={prefersReduced ? undefined : { rotate: 35, scale: 0.72, opacity: 0 }}
-                      transition={{ duration: 0.16 }}
-                      className="inline-flex items-center justify-center"
-                    >
-                      <Moon className="w-[15.5px] h-[15.5px]" strokeWidth={1.65} aria-hidden="true" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="sun"
-                      initial={prefersReduced ? false : { rotate: 35, scale: 0.72, opacity: 0 }}
-                      animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                      exit={prefersReduced ? undefined : { rotate: -35, scale: 0.72, opacity: 0 }}
-                      transition={{ duration: 0.16 }}
-                      className="inline-flex items-center justify-center"
-                    >
-                      <Sun className="w-[15.5px] h-[15.5px]" strokeWidth={1.65} aria-hidden="true" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-
-              <motion.button
-                type="button"
-                whileHover={prefersReduced ? undefined : { scale: 1.06 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
                 aria-pressed={soundEnabled}
                 onClick={toggleSound}
                 onMouseEnter={() => playCue('hover')}
@@ -437,17 +393,6 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
 
             {/* Mobile Quick Controls */}
             <div className="flex sm:hidden items-center gap-0.5">
-              <button
-                type="button"
-                onClick={(e) => {
-                  playCue('switch');
-                  toggleTheme(e);
-                }}
-                aria-label={isDark ? t('Modo Alabastro', 'Light mode') : t('Modo Nocturno', 'Dark mode')}
-                className="inline-flex items-center justify-center w-9 h-9 text-[var(--violet)]"
-              >
-                {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-              </button>
               <LanguageSelector variant="compact" placement="down" />
             </div>
 
@@ -897,26 +842,8 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
 
               <div className="byral-drawer-item pt-4 border-t border-[var(--border)] space-y-3" style={{ animationDelay: '330ms' }}>
                 <p className="font-mono text-[11px] text-[var(--text-2)]">
-                  {t('Tema, idioma y sonido', 'Theme, language & audio')}
+                  {t('Idioma y sonido', 'Language & audio')}
                 </p>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    playCue('switch');
-                    toggleTheme(e);
-                  }}
-                  className="w-full flex items-center justify-between rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text)] hover:border-[var(--violet)]/45 hover:bg-[var(--violet)]/[0.05] transition-colors cursor-pointer"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    {isDark ? (
-                      <Moon className="w-3.5 h-3.5 text-[var(--violet)]" aria-hidden="true" />
-                    ) : (
-                      <Sun className="w-3.5 h-3.5 text-[var(--violet)]" aria-hidden="true" />
-                    )}
-                    <span>{theme === 'dark' ? t('Modo Nocturno', 'Nocturno Mode') : t('Modo Alabastro', 'Alabastro Mode')}</span>
-                  </span>
-                  <span className="text-[11px] text-[var(--violet)]">{t('Cambiar', 'Switch')}</span>
-                </button>
 
                 <LanguageSelector variant="drawer" />
 

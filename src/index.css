@@ -48,6 +48,10 @@
     radial-gradient(ellipse 52% 44% at 76% 46%, rgba(98, 70, 234, 0.10) 0%, transparent 66%),
     radial-gradient(ellipse 38% 34% at 14% 82%, rgba(120, 95, 247, 0.055) 0%, transparent 72%),
     radial-gradient(ellipse 64% 44% at 54% 0%, rgba(255, 255, 255, 0.6) 0%, transparent 74%);
+  --hero-grid-line: rgba(20, 20, 19, 0.045);
+  --hero-orb-a: rgba(120, 95, 247, 0.16);
+  --hero-orb-b: rgba(120, 148, 224, 0.11);
+  --hero-horizon: rgba(98, 70, 234, 0.24);
   --page-ambient:
     radial-gradient(ellipse 44% 38% at 14% 10%, rgba(255, 255, 255, 0.72) 0%, transparent 70%),
     radial-gradient(ellipse 62% 48% at 84% 12%, rgba(120, 95, 247, 0.085) 0%, transparent 64%),
@@ -118,6 +122,10 @@
     radial-gradient(ellipse 54% 46% at 76% 46%, rgba(140, 124, 255, 0.14) 0%, transparent 66%),
     radial-gradient(ellipse 40% 36% at 14% 84%, rgba(91, 70, 232, 0.09) 0%, transparent 72%),
     radial-gradient(ellipse 62% 42% at 58% 0%, rgba(120, 148, 224, 0.055) 0%, transparent 72%);
+  --hero-grid-line: rgba(244, 243, 240, 0.038);
+  --hero-orb-a: rgba(140, 124, 255, 0.20);
+  --hero-orb-b: rgba(120, 148, 224, 0.12);
+  --hero-horizon: rgba(169, 157, 255, 0.28);
   --page-ambient:
     radial-gradient(ellipse 62% 48% at 84% 10%, rgba(140, 124, 255, 0.13) 0%, transparent 64%),
     radial-gradient(ellipse 54% 46% at 8% 80%, rgba(91, 70, 232, 0.10) 0%, transparent 68%),
@@ -475,6 +483,122 @@ html[data-reading-mode="true"] .byral-site-footer {
   opacity: 0.09;
 }
 
+/* Retícula arquitectónica fina del Hero (se disuelve hacia el titular izquierdo) */
+.byral-hero-grid {
+  background-image:
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 76px 76px;
+  background-position: 50% 50%;
+  mask-image: radial-gradient(ellipse 62% 58% at 70% 44%, black 0%, rgba(0, 0, 0, 0.5) 52%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 70% 44%, black 0%, rgba(0, 0, 0, 0.5) 52%, transparent 82%);
+  opacity: 0.72;
+}
+
+/* Auroras del Hero: dos masas de luz que derivan muy despacio (solo transform) */
+.byral-hero-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.byral-hero-aurora::before,
+.byral-hero-aurora::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.byral-hero-aurora::before {
+  width: 62vmax;
+  height: 62vmax;
+  left: 36%;
+  top: -30%;
+  background: radial-gradient(circle at 50% 50%, var(--hero-orb-a) 0%, transparent 62%);
+  animation: byral-hero-orb-a 38s ease-in-out infinite alternate;
+}
+
+.byral-hero-aurora::after {
+  width: 46vmax;
+  height: 46vmax;
+  left: -18%;
+  bottom: -32%;
+  background: radial-gradient(circle at 50% 50%, var(--hero-orb-b) 0%, transparent 64%);
+  animation: byral-hero-orb-b 46s ease-in-out infinite alternate;
+}
+
+@keyframes byral-hero-orb-a {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1%, 7%, 0) scale(0.97);
+  }
+}
+
+@keyframes byral-hero-orb-b {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, -9%, 0) scale(0.95);
+  }
+}
+
+/* Línea de horizonte arquitectónica bajo la exhibición, con pulso de luz direccional */
+.byral-hero-horizon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 54%;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hero-horizon) 28%,
+    var(--hero-horizon) 68%,
+    transparent 100%
+  );
+  opacity: 0.85;
+}
+
+.byral-hero-horizon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--violet-bright), transparent);
+  animation: byral-horizon-sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes byral-horizon-sweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.95;
+  }
+  72% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(460%);
+    opacity: 0;
+  }
+}
+
 @media (max-width: 767px) {
   .byral-ambient-bg::before {
     animation: none;
@@ -484,11 +608,32 @@ html[data-reading-mode="true"] .byral-site-footer {
     background-size: 24px 24px, 96px 96px, 96px 96px;
     opacity: 0.55;
   }
+
+  .byral-hero-aurora::before,
+  .byral-hero-aurora::after,
+  .byral-hero-horizon::after {
+    animation: none;
+  }
+
+  .byral-hero-grid,
+  .byral-hero-horizon {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .byral-ambient-bg::before {
     animation: none;
+  }
+
+  .byral-hero-aurora::before,
+  .byral-hero-aurora::after,
+  .byral-hero-horizon::after {
+    animation: none;
+  }
+
+  .byral-hero-horizon::after {
+    display: none;
   }
 }
 

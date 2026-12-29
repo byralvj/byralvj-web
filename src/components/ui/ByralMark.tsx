@@ -1,5 +1,5 @@
-const darkLogoUrl = '/byral-mark-dark.png';
-const lightLogoUrl = '/byral-mark-light.png';
+const darkLogoUrl = '/logo-byral.svg';
+const lightLogoUrl = '/logo-byral-light.svg';
 import { useTheme } from '../../lib/theme';
 
 interface ByralMarkProps {
